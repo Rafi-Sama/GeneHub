@@ -1,0 +1,236 @@
+.layout {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(360px, 0.88fr) minmax(0, 1.12fr);
+}
+
+.brandPanel {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(22, 165, 150, 0.22) 0%, transparent 30%),
+    radial-gradient(circle at bottom right, rgba(34, 106, 168, 0.18) 0%, transparent 32%),
+    linear-gradient(180deg, var(--gn-navy-strong) 0%, #0a1b2c 55%, #10283d 100%);
+  color: var(--gn-white);
+}
+
+.panelGlow {
+  position: absolute;
+  inset: auto auto -12% -12%;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(22, 165, 150, 0.18) 0%, transparent 72%);
+  filter: blur(10px);
+}
+
+.panelGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92), transparent 90%);
+  opacity: 0.32;
+}
+
+.brandInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2.6rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.logoMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+}
+
+.storyBlock {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 30rem;
+}
+
+.storyBlock h1 {
+  margin: 0;
+  max-width: 11ch;
+  font-size: clamp(2.5rem, 4vw, 4.2rem);
+  line-height: 0.98;
+}
+
+.storyBlock p:last-child {
+  margin: 0;
+  max-width: 32rem;
+  color: rgba(236, 244, 248, 0.78);
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.tagRow span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(236, 244, 248, 0.9);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.signalList {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.signalCard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  padding: 0.95rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.1);
+}
+
+.signalCode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 14px;
+  background: rgba(223, 246, 241, 0.12);
+  color: rgba(223, 246, 241, 0.96);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.signalCard h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.signalCard p {
+  margin: 0;
+  color: rgba(236, 244, 248, 0.78);
+  line-height: 1.58;
+  font-size: 0.9rem;
+}
+
+.statsStrip {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: auto;
+}
+
+.stat {
+  display: grid;
+  gap: 0.28rem;
+  padding: 1rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.stat strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.stat span {
+  color: rgba(236, 244, 248, 0.74);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.contentPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.4rem;
+}
+
+.contentCard {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 34px;
+  border: 1px solid rgba(8, 23, 37, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.cardAccent {
+  height: 6px;
+  background: linear-gradient(135deg, var(--gn-primary) 0%, var(--gn-blue) 100%);
+}
+
+.cardInner {
+  padding: 2.2rem;
+}
+
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .brandInner {
+    padding: 1.6rem 1.3rem;
+  }
+
+  .contentPanel {
+    padding: 1rem;
+  }
+
+  .cardInner {
+    padding: 1.5rem;
+  }
+
+  .storyBlock h1 {
+    max-width: 100%;
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  .statsStrip {
+    grid-template-columns: 1fr;
+  }
+}

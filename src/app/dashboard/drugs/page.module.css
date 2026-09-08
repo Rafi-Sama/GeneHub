@@ -1,0 +1,1472 @@
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Page container ─────────────────────────────────────────────────────── */
+
+.container {
+  width: 100%;
+  max-width: var(--max-width-app);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--gn-border-light-strong);
+}
+
+.actionBtn { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(16,185,129,0.1); color: var(--gn-success); border: 1px solid rgba(16,185,129,0.3); padding: 0.55rem 1.1rem; border-radius: 8px; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: all 0.18s ease; white-space: nowrap; flex-shrink: 0; }
+.actionBtn:hover { background: rgba(16,185,129,0.18); transform: translateY(-1px); }
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.headerMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.eyebrow,
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  width: fit-content;
+}
+
+.eyebrow {
+  padding: 0.4rem 0.8rem;
+  color: var(--gn-primary);
+  background: var(--gn-primary-glow);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.statusPill {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--gn-border-light);
+  background: var(--gn-bg-glass);
+}
+
+.statusSuccess {
+  color: var(--gn-success);
+  border-color: rgba(16, 185, 129, 0.3) !important;
+  background: rgba(16, 185, 129, 0.1) !important;
+}
+
+.statusWarning {
+  color: var(--gn-warning);
+  border-color: rgba(234, 179, 8, 0.3) !important;
+  background: rgba(234, 179, 8, 0.09) !important;
+}
+
+.statusMuted {
+  color: var(--gn-text-secondary);
+}
+
+.statusDot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+  flex: 0 0 auto;
+}
+
+.iconSm {
+  width: 0.88rem;
+  height: 0.88rem;
+  display: inline-flex;
+}
+
+.iconSm svg {
+  width: 100%;
+  height: 100%;
+}
+
+.title {
+  margin: 0;
+  color: var(--gn-white);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  max-width: 740px;
+  margin: 0;
+  color: var(--gn-text-secondary);
+  font-size: clamp(0.875rem, 1.3vw, 1rem);
+  line-height: 1.65;
+}
+
+/* ─── Shared panel base ──────────────────────────────────────────────────── */
+
+.loadingPanel,
+.alertDanger,
+.alertInfo,
+.insightStrip,
+.controlsPanel,
+.sidebar {
+  border: 1px solid var(--gn-border-light);
+  background: var(--gn-bg-glass);
+  box-shadow: var(--gn-shadow-glass);
+}
+
+/* ─── Loading ────────────────────────────────────────────────────────────── */
+
+.loadingPanel {
+  min-height: 22rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  border-radius: 16px;
+  padding: 2.5rem;
+  text-align: left;
+}
+
+.loadingPanel h2 {
+  margin: 0 0 0.3rem;
+  color: var(--gn-white);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+
+.loadingPanel p {
+  margin: 0;
+  color: var(--gn-text-secondary);
+  font-size: 0.875rem;
+}
+
+.spinner {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  border: 3px solid rgba(16, 185, 129, 0.12);
+  border-top-color: var(--gn-primary);
+  animation: spin 0.85s linear infinite;
+  flex: 0 0 auto;
+}
+
+/* ─── Alerts ─────────────────────────────────────────────────────────────── */
+
+.alertPanel { background: linear-gradient(135deg, rgba(244,63,94,0.07) 0%, rgba(234,179,8,0.04) 100%); border: 1px solid rgba(244,63,94,0.2); border-radius: 14px; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; position: relative; overflow: hidden; flex-wrap: wrap; }
+.alertPanel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gn-danger); border-radius: 4px; }
+.alertLeft { display: flex; align-items: flex-start; gap: 1rem; flex: 1; }
+.alertIconBox { width: 40px; height: 40px; border-radius: 10px; background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.25); color: var(--gn-danger); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.alertLeft h3 { font-size: 0.9rem; font-weight: 700; color: var(--gn-white); margin: 0 0 0.25rem; }
+.alertLeft p { font-size: 0.82rem; color: var(--gn-text-secondary); margin: 0; line-height: 1.5; }
+.alertLeft strong { color: var(--gn-danger); }
+
+.alertDanger,
+.alertInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+
+.alertDanger {
+  color: var(--gn-danger);
+  border-color: rgba(244, 63, 94, 0.22) !important;
+  background: rgba(244, 63, 94, 0.07) !important;
+}
+
+.alertInfo {
+  color: var(--gn-warning);
+  border-color: rgba(234, 179, 8, 0.2) !important;
+  background: rgba(234, 179, 8, 0.07) !important;
+}
+
+.alertDanger strong,
+.alertInfo strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: currentColor;
+  font-size: 0.875rem;
+}
+
+.alertDanger p,
+.alertInfo p {
+  margin: 0;
+  color: var(--gn-text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.alertIcon {
+  width: 1.3rem;
+  height: 1.3rem;
+  display: inline-flex;
+  flex: 0 0 auto;
+  margin-top: 0.05rem;
+}
+
+.alertIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.alertDanger > div,
+.alertInfo > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.retryButton {
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  background: rgba(244, 63, 94, 0.12);
+  color: var(--gn-danger);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  align-self: center;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.retryButton:hover {
+  background: rgba(244, 63, 94, 0.2);
+}
+
+/* ─── Insight strip ──────────────────────────────────────────────────────── */
+
+.insightStrip {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1.5fr) repeat(4, minmax(6rem, 1fr));
+  border-radius: 14px;
+  overflow: hidden;
+  gap: 0;
+}
+
+.insightItem {
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(145deg, var(--gn-bg-glass-light), transparent);
+  border-right: 1px solid var(--gn-border-light);
+}
+
+.insightItem:last-child {
+  border-right: none;
+}
+
+.insightItem strong {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--gn-white);
+  font-size: 0.95rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* ─── Main layout (content + sidebar) ───────────────────────────────────── */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+/* ─── Controls panel ─────────────────────────────────────────────────────── */
+
+.controlsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+}
+
+.searchGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.searchField {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.searchField span {
+  color: var(--gn-text-muted);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.searchField input,
+.searchField select {
+  width: 100%;
+  min-height: 2.6rem;
+  border: 1px solid var(--gn-border-light-strong);
+  border-radius: 9px;
+  outline: none;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--gn-white);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.875rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.searchField select {
+  cursor: pointer;
+}
+
+.searchField input:focus,
+.searchField select:focus {
+  border-color: var(--gn-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+/* ─── Pathway tag filters ────────────────────────────────────────────────── */
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filterTag {
+  min-height: 2rem;
+  border: 1px solid var(--gn-border-light);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--gn-text-secondary);
+  padding: 0.38rem 0.8rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.filterTag:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--gn-white);
+}
+
+.filterTagActive {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--gn-success);
+}
+
+/* ─── Drug columns ───────────────────────────────────────────────────────── */
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Collapse into single full-width list when one side is empty */
+.columns:has(.drugList:only-child) {
+  grid-template-columns: 1fr;
+}
+
+.column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.columnHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--gn-border-light);
+  border-radius: 12px;
+  background: linear-gradient(145deg, var(--gn-bg-glass), transparent);
+  padding: 0.9rem 1rem;
+}
+
+.headerIcon {
+  width: 2.6rem;
+  height: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  flex: 0 0 auto;
+}
+
+.headerIcon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.headerSuccess .headerIcon {
+  color: var(--gn-success);
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.headerDanger .headerIcon {
+  color: var(--gn-danger);
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.28);
+}
+
+.columnHeader h2 {
+  margin: 0 0 0.18rem;
+  color: var(--gn-white);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.columnHeader p {
+  margin: 0;
+  color: var(--gn-text-muted);
+  font-size: 0.8rem;
+}
+
+/* ─── Drug list & cards ──────────────────────────────────────────────────── */
+
+.drugList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.drugCardButton {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  text-align: left;
+  border: 1px solid var(--gn-border-light);
+  border-left: 3px solid var(--gn-border-light);
+  border-radius: 12px;
+  background: var(--gn-bg-glass);
+  color: inherit;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  transition: background 170ms ease, box-shadow 170ms ease, transform 170ms ease;
+}
+
+.drugCardButton:hover {
+  transform: translateY(-2px);
+  background: var(--gn-bg-glass-hover);
+  box-shadow: var(--gn-shadow-glass-hover);
+}
+
+.drugCardButton:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.cardSuccess {
+  border-left-color: var(--gn-success) !important;
+}
+
+.cardDanger {
+  border-left-color: var(--gn-danger) !important;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cardTitleBlock {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.drugName {
+  margin: 0;
+  color: var(--gn-white);
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.geneTag,
+.modalGeneTag {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--gn-primary);
+  padding: 0.18rem 0.42rem;
+  font-size: 0.68rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  white-space: nowrap;
+}
+
+.geneTagDanger {
+  border-color: rgba(244, 63, 94, 0.24);
+  background: rgba(244, 63, 94, 0.1);
+  color: var(--gn-danger);
+}
+
+/* Score badge — right side of the card top row */
+.scoreBadge {
+  min-width: 3.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.06rem;
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  border-radius: 9px;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 0.4rem 0.5rem;
+  flex: 0 0 auto;
+}
+
+.scoreBadge span {
+  color: var(--gn-success);
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.scoreBadge small {
+  color: var(--gn-text-muted);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Severity badge — right side of the card top row */
+.sevBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 8px;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.65rem;
+  font-weight: 900;
+  line-height: 1.15;
+  text-transform: uppercase;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.sevBadge svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.sevHigh {
+  color: var(--gn-danger);
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  background: rgba(244, 63, 94, 0.11);
+}
+
+.sevMedium {
+  color: var(--gn-warning);
+  border: 1px solid rgba(234, 179, 8, 0.28);
+  background: rgba(234, 179, 8, 0.09);
+}
+
+.drugNote {
+  margin: 0;
+  color: var(--gn-text-secondary);
+  font-size: 0.83rem;
+  line-height: 1.5;
+  /* 3 lines max — readable without being too long */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Metric bar ─────────────────────────────────────────────────────────── */
+
+/* Bar + percentage side by side, no label text */
+.metricRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.8rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--gn-border-light);
+}
+
+.metricRow strong {
+  color: var(--gn-white);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+.metricTrack,
+.modalProgressBarTrack {
+  height: 0.36rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.38);
+}
+
+.metricFill,
+.modalProgressBarFill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.metricFillSuccess {
+  background: linear-gradient(90deg, var(--gn-success), #34d399);
+}
+
+.metricFillDanger {
+  background: linear-gradient(90deg, var(--gn-danger), #fb7185);
+}
+
+/* ─── CPIC level badge ───────────────────────────────────────────────────── */
+
+.cardBadgeRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cpicBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 5px;
+  padding: 0.18rem 0.45rem;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+/* CPIC Level A — strong evidence (green) */
+.cpicA {
+  color: var(--gn-success);
+  border-color: rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+/* CPIC Level B — moderate evidence (blue) */
+.cpicB {
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.28);
+  background: rgba(96, 165, 250, 0.08);
+}
+
+/* CPIC Level C — optional (muted) */
+.cpicC {
+  color: var(--gn-text-muted);
+  border-color: var(--gn-border-light);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* FDA label indicator */
+.fdaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  border-radius: 5px;
+  padding: 0.18rem 0.45rem;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--gn-warning);
+  border: 1px solid rgba(234, 179, 8, 0.28);
+  background: rgba(234, 179, 8, 0.08);
+}
+
+.fdaBadge svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: 0 0 auto;
+}
+
+/* Guideline citation */
+.guidelineText {
+  margin-left: auto;
+  color: var(--gn-text-muted);
+  font-size: 0.67rem;
+  line-height: 1.2;
+  font-style: italic;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 14rem;
+}
+
+/* ─── Dosing guidance row ─────────────────────────────────────────────────── */
+
+.dosingRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  border: 1px solid var(--gn-border-light);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.14);
+  padding: 0.5rem 0.65rem;
+}
+
+.dosingLabel {
+  color: var(--gn-text-muted);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.dosingValue {
+  color: var(--gn-white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ─── Pathway tags on drug card ──────────────────────────────────────────── */
+
+.pathwayTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tag {
+  border: 1px solid var(--gn-border-light);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--gn-text-muted);
+  padding: 0.22rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* ─── Empty state ────────────────────────────────────────────────────────── */
+
+.emptyState {
+  min-height: 9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1px dashed var(--gn-border-light-strong);
+  border-radius: 12px;
+  background: var(--gn-bg-glass);
+  color: var(--gn-text-muted);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.emptyState span {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: inline-flex;
+  opacity: 0.65;
+}
+
+.emptyState svg {
+  width: 100%;
+  height: 100%;
+}
+
+.emptyState p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────────────────── */
+
+.sidebar {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: 14px;
+  padding: 1.15rem;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+}
+
+.sidebarIntro {
+  margin: 0.3rem 0 0;
+  color: var(--gn-text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.pathwayGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* ─── Pathway cards (sidebar) ────────────────────────────────────────────── */
+
+.pathwayCard {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--gn-border-light);
+  border-radius: 10px;
+  background: linear-gradient(150deg, var(--gn-bg-glass-light), transparent);
+  /* Left accent stripe built into padding */
+  padding: 0.7rem 0.85rem 0.7rem 1rem;
+  transition: background 150ms ease;
+}
+
+.pathwayCard:hover {
+  background: var(--gn-bg-glass-hover);
+}
+
+.pathwayCard::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--gn-text-muted);
+  border-radius: 3px 0 0 3px;
+}
+
+.pathwayCardSuccess::before { background: var(--gn-success); }
+.pathwayCardDanger::before  { background: var(--gn-danger); }
+.pathwayCardWarning::before { background: var(--gn-warning); }
+.pathwayCardRapid::before   { background: #a78bfa; }
+.pathwayCardMuted::before   { background: var(--gn-text-muted); }
+
+/* Header: enzyme code left, phenotype badge right */
+.pathwayHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pathwayHeader strong {
+  color: var(--gn-white);
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* Phenotype classification badge */
+.phenotypeBadge {
+  flex: 0 0 auto;
+  max-width: 11rem;
+  border-radius: 5px;
+  padding: 0.17rem 0.42rem;
+  font-size: 0.58rem;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.04em;
+}
+
+.phenotypeNormal {
+  color: var(--gn-success);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.phenotypeDanger {
+  color: var(--gn-danger);
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  background: rgba(244, 63, 94, 0.1);
+}
+
+.phenotypeWarning {
+  color: var(--gn-warning);
+  border: 1px solid rgba(234, 179, 8, 0.28);
+  background: rgba(234, 179, 8, 0.09);
+}
+
+.phenotypeRapid {
+  color: #a78bfa;
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  background: rgba(167, 139, 250, 0.1);
+}
+
+/* Gene full name subtitle (italic/muted) */
+.geneFullName {
+  margin: 0.3rem 0 0;
+  color: var(--gn-text-muted);
+  font-size: 0.7rem;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+/* Diplotype code monospace */
+.diplotype {
+  display: block;
+  margin: 0.28rem 0 0.42rem;
+  color: var(--gn-primary);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  opacity: 0.85;
+}
+
+.pathwayCardDanger .diplotype  { color: var(--gn-danger); }
+.pathwayCardWarning .diplotype { color: var(--gn-warning); }
+.pathwayCardRapid .diplotype   { color: #a78bfa; }
+
+/* Description text 3-line clamp */
+.pathwayDesc {
+  margin: 0;
+  color: var(--gn-text-secondary);
+  font-size: 0.79rem;
+  line-height: 1.48;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/* ─── Drug detail modal ──────────────────────────────────────────────────── */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+  padding: 1rem;
+  animation: fadeIn 160ms ease both;
+  backdrop-filter: blur(4px);
+}
+
+.modalContent {
+  width: min(100%, 34rem);
+  max-height: min(92vh, 46rem);
+  overflow-y: auto;
+  position: relative;
+  border: 1px solid var(--gn-border-light-strong);
+  border-radius: 16px;
+  background: var(--gn-paper);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+  padding: 1.5rem;
+  animation: fadeSlideUp 180ms ease both;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gn-border-light);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--gn-text-secondary);
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.closeBtn:hover,
+.closeBtn:focus-visible {
+  color: var(--gn-white);
+  border-color: var(--gn-border-light-strong);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.closeBtn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding-right: 2.5rem;
+}
+
+.modalIconWrapper {
+  width: 2.6rem;
+  height: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  flex: 0 0 auto;
+}
+
+.modalIconWrapper svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.modalIconSuccess {
+  color: var(--gn-success);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.modalIconDanger {
+  color: var(--gn-danger);
+  border: 1px solid rgba(244, 63, 94, 0.26);
+  background: rgba(244, 63, 94, 0.1);
+}
+
+.modalTitle {
+  margin: 0 0 0.3rem;
+  color: var(--gn-white);
+  font-size: 1.4rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--gn-border-light-strong);
+}
+
+.modalEvidenceText,
+.modalNoteText {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.modalEvidenceText {
+  border: 1px solid var(--gn-border-light);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--gn-white);
+  padding: 0.75rem 0.85rem;
+}
+
+.modalNoteText {
+  color: var(--gn-text-secondary);
+}
+
+.modalDiagnosticBox {
+  border: 1px solid var(--gn-border-light);
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--gn-bg-glass-light), transparent);
+  padding: 0.95rem;
+}
+
+.modalDiagnosticHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+  color: var(--gn-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.modalProgressBarWrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3rem;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.modalProgressBarTrack {
+  height: 0.48rem;
+}
+
+.modalProgressBarWrapper strong {
+  text-align: right;
+  font-size: 0.95rem;
+}
+
+.modalFooterInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: var(--gn-text-muted);
+  text-align: center;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.modalFooterInfo svg {
+  width: 0.88rem;
+  height: 0.88rem;
+  flex: 0 0 auto;
+}
+
+/* ─── Utility ────────────────────────────────────────────────────────────── */
+
+.textDanger  { color: var(--gn-danger); }
+.textSuccess { color: var(--gn-success); }
+
+.mutedLabel {
+  display: block;
+  color: var(--gn-text-muted);
+  font-size: 0.67rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* ─── Responsive: large tablet ───────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .pathwayGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ─── Responsive: tablet ─────────────────────────────────────────────────── */
+
+@media (max-width: 860px) {
+  .insightStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .insightItem {
+    border-right: none;
+    border-bottom: 1px solid var(--gn-border-light);
+  }
+
+  .insightItem:nth-child(odd) {
+    border-right: 1px solid var(--gn-border-light);
+  }
+
+  .insightItem:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+
+  .searchGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .drugCardButton {
+    min-height: 0;
+  }
+}
+
+/* ─── Responsive: mobile ─────────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .container {
+    gap: 1rem;
+  }
+
+  .header {
+    padding-bottom: 1rem;
+  }
+
+  .headerMeta {
+    gap: 0.45rem;
+  }
+
+  .eyebrow,
+  .statusPill {
+    font-size: 0.64rem;
+  }
+
+  .insightStrip {
+    grid-template-columns: 1fr;
+  }
+
+  .insightItem {
+    border-right: none !important;
+    border-bottom: 1px solid var(--gn-border-light);
+  }
+
+  .insightItem:last-child {
+    border-bottom: none;
+  }
+
+  .pathwayGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .alertDanger {
+    flex-wrap: wrap;
+  }
+
+  .retryButton {
+    width: fit-content;
+    margin-left: auto;
+  }
+
+  /* Drug card grid: keep 2-col layout but reduce badge size */
+  .scoreBadge {
+    min-width: 3.2rem;
+    padding: 0.3rem 0.35rem;
+  }
+
+  .scoreBadge span {
+    font-size: 1rem;
+  }
+
+  /* Pathway header stays horizontal on mobile too */
+  .pathwayHeader {
+    gap: 0.4rem;
+  }
+
+  .pathwayHeader span {
+    max-width: 7rem;
+    font-size: 0.55rem;
+  }
+
+  .metricRow {
+    grid-template-columns: minmax(0, 1fr) 2.6rem;
+  }
+
+  .modalContent {
+    padding: 1.15rem;
+  }
+}
+
+.printHeader {
+  display: none;
+}
+
+/* ─── Print Styles ───────────────────────────────────────────────────────── */
+
+@media print {
+  .printHeader {
+    display: block !important;
+    text-align: center;
+    border-bottom: 3px solid #000;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .printHeader h1 {
+    font-size: 1.8rem;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+    color: #000;
+  }
+
+  .printHeaderMeta {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #000;
+  }
+
+  .printHeaderSource {
+    font-size: 0.9rem;
+    color: #444;
+    font-style: italic;
+  }
+  
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    animation: none !important;
+  }
+
+  .actionBtn,
+  .controlsPanel,
+  .searchGrid,
+  .tagList {
+    display: none !important;
+  }
+
+  .header {
+    border-bottom: 1px solid #ccc !important;
+    padding-bottom: 1rem !important;
+    margin-bottom: 2rem !important;
+  }
+
+  .title { color: #000 !important; font-size: 1.5rem !important; }
+  .subtitle { color: #333 !important; }
+
+  /* Reorganize insight strip to a clean grid */
+  .insightStrip {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 1rem !important;
+    background: none !important;
+    border: none !important;
+    margin-bottom: 2rem !important;
+  }
+  
+  .insightItem {
+    border: 2px solid #ddd !important;
+    padding: 1rem !important;
+    border-radius: 8px !important;
+    text-align: center !important;
+    break-inside: avoid;
+  }
+
+  .alertPanel {
+    background: #fff0f0 !important;
+    border: 2px solid #ff4d4d !important;
+    border-left: 8px solid #ff4d4d !important;
+    color: #000 !important;
+    margin-bottom: 2rem !important;
+    break-inside: avoid;
+  }
+
+  .columns {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .drugList {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem !important;
+  }
+
+  .columnHeader, .drugCardButton, .pathwayCard {
+    background: #fff !important;
+    border: 1px solid #aaa !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    break-inside: avoid;
+  }
+
+  .columnHeader {
+    border: none !important;
+    border-bottom: 2px solid #000 !important;
+    padding-bottom: 0.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .drugName, .columnHeader h2, .pathwayHeader strong {
+    color: #000 !important;
+  }
+  
+  .drugNote, .pathwayDesc, .dosingValue, .metricRow strong, .columnHeader p {
+    color: #111 !important;
+  }
+
+  .metricTrack {
+    background: #eee !important;
+    border: 1px solid #ccc !important;
+  }
+  
+  .layout {
+    display: block !important;
+  }
+  
+  .sidebar {
+    margin-top: 3rem !important;
+    border-top: 3px double #000 !important;
+    padding-top: 2rem !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  .sidebar h2 {
+    color: #000 !important;
+    font-size: 1.4rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .pathwayGrid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem !important;
+  }
+}
+

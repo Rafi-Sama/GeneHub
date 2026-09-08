@@ -1,0 +1,27 @@
+node_modules
+.next
+out
+dist
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coverage
+.DS_Store
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.venv/
+
+
+public/uploads/
+*.fasta
+scratch/
+*.pdf
+
+# Firebase credentials and service accounts
+*-adminsdk-*.json
+*-firebase-adminsdk-*.json
+genonexus-bce40-firebase-adminsdk-fbsvc-e583ede8cc.json

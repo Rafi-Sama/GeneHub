@@ -1,0 +1,190 @@
+/* Upgraded GenomeBrowser Styles */
+.chromoWrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+  background: rgba(4, 6, 12, 0.4);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+/* Horizontal sci-fi grid lines */
+.gridLine {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 229, 255, 0.04) 15%,
+    rgba(0, 229, 255, 0.08) 50%,
+    rgba(0, 229, 255, 0.04) 85%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.chromosomes {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.2rem;
+  height: 70%;
+  width: 100%;
+  justify-content: center;
+  z-index: 2;
+  margin-top: 1.5rem;
+}
+
+.pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  justify-content: flex-end;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.pair:hover {
+  transform: translateY(-4px);
+}
+
+.pairContainer {
+  display: flex;
+  gap: 3px;
+  height: 100%;
+  align-items: flex-end;
+  position: relative;
+}
+
+.sisterChromatid {
+  width: 12px;
+  height: 100%;
+  position: relative;
+  transition: filter 0.3s ease;
+}
+
+.pair:hover .sisterChromatid {
+  filter: brightness(1.2);
+}
+
+.selectedPair .sisterChromatid {
+  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.6)) brightness(1.2);
+}
+
+/* Scan line animation overlay on selected chromosome */
+.scanBeam {
+  position: absolute;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 10px #ffffff, 0 0 20px var(--gn-primary);
+  z-index: 5;
+  pointer-events: none;
+  animation: scanMove 3s infinite linear;
+}
+
+@keyframes scanMove {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+.chromLabel {
+  font-size: 0.72rem;
+  color: var(--gn-text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: color 0.2s ease;
+}
+
+.pair:hover .chromLabel,
+.selectedPair + .chromLabel {
+  color: var(--gn-primary);
+}
+
+/* Locus Panel Overlay with Glassmorphism */
+.locusPanelOverlay {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 30;
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.locusPanel {
+  background: rgba(10, 18, 38, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: 320px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.locusClose {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: var(--gn-text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.locusClose:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--gn-white);
+}
+
+.variantList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+/* Custom Scrollbar for Variant List */
+.variantList::-webkit-scrollbar {
+  width: 4px;
+}
+
+.variantList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.variantList::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 99px;
+}
+
+.variantList::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.4);
+}
