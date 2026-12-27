@@ -3,7 +3,7 @@
 
 services:
   - type: web
-    name: genonexus-genomics-engine
+    name: genehub-genomics-engine
     runtime: python
     plan: free
     rootDir: microservices/genomics_engine
@@ -19,7 +19,7 @@ services:
         sync: false
 
   - type: web
-    name: genonexus-epidemiology
+    name: genehub-epidemiology
     runtime: python
     plan: free
     rootDir: microservices/epidemiology

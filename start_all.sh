@@ -38,13 +38,26 @@ if [ -f "$ROOT_DIR/.env" ]; then
         export DATABASE_URL="$ENV_DB_URL"
     fi
 fi
+DB_HOST="$(python3 -c 'import os, urllib.parse as u; p = u.urlparse(os.environ.get("DATABASE_URL", "")).hostname; print(p or "127.0.0.1")' 2>/dev/null || echo 127.0.0.1)"
 DB_PORT="$(python3 -c 'import os, urllib.parse as u; p = u.urlparse(os.environ.get("DATABASE_URL", "")).port; print(p or 5432)' 2>/dev/null || echo 5432)"
+
+is_local_db() {
+    case "$DB_HOST" in
+        127.0.0.1|localhost|"::1"|"") return 0 ;;
+        *) return 1 ;;
+    esac
+}
 
 is_postgres_running() {
     (exec 3<>/dev/tcp/127.0.0.1/"$DB_PORT") 2>/dev/null && return 0 || return 1
 }
 
 ensure_database() {
+    if ! is_local_db; then
+        echo "[0/3] ✓ Using remote PostgreSQL ($DB_HOST)."
+        return 0
+    fi
+
     if is_postgres_running; then
         echo "[0/3] ✓ PostgreSQL is already running on port $DB_PORT."
         return 0

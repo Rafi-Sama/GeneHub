@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "260240899977",
+    "project_id": "genehub-151d5",
+    "storage_bucket": "genehub-151d5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:260240899977:android:4482102e26ad15575cab58",
+        "android_client_info": {
+          "package_name": "com.genehub.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "260240899977-br26prod8f4veoq3kigi79k9o26lv5kp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABE_3gIqDyTxQbFtpgza8OrWBNQnweiVA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "260240899977-br26prod8f4veoq3kigi79k9o26lv5kp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

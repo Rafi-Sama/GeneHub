@@ -12,26 +12,26 @@ Before you begin, ensure you have the following software installed on the new ma
 Open your terminal (Command Prompt, PowerShell, or Git Bash) and run:
 ```bash
 git clone <your-repository-url-here>
-cd GENO_NEXUS
+cd GENEHUB
 ```
-*(Note: If you are just transferring files via a USB drive or cloud storage instead of Git, simply copy the `GENO_NEXUS` folder and open a terminal inside that folder).*
+*(Note: If you are just transferring files via a USB drive or cloud storage instead of Git, simply copy the `GENEHUB` folder and open a terminal inside that folder).*
 
 ## 3. Environment Variables setup
 The project requires environment variables to connect to the database and manage authentication.
 1. In the root of your project, find the `.env.example` file.
 2. Duplicate this file and rename the copy to `.env.local`.
-3. Open `.env.local` and ensure `DATABASE_URL` is correct. You will need to update it with your actual PostgreSQL password. Example: `postgresql://postgres:YOUR_PASSWORD@localhost:5432/genonexus`
+3. Open `.env.local` and ensure `DATABASE_URL` is correct. You will need to update it with your actual PostgreSQL password. Example: `postgresql://postgres:YOUR_PASSWORD@localhost:5432/genehub`
 
 ## 4. Setup the Database
 Since you are using a local installation of PostgreSQL 18, follow these steps to prepare your database:
 1. Open your terminal or Command Prompt.
 2. Connect to PostgreSQL and create the database:
    ```bash
-   psql -U postgres -c "CREATE DATABASE genonexus;"
+   psql -U postgres -c "CREATE DATABASE genehub;"
    ```
 3. Import the required schema to create your tables:
    ```bash
-   psql -U postgres -d genonexus -f database/schema.sql
+   psql -U postgres -d genehub -f database/schema.sql
    ```
 
 ## 5. Install Dependencies

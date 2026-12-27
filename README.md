@@ -232,7 +232,7 @@ The specialist referral module (`/api/specialist-referrals`):
 ## 📁 Complete Application Structure
 
 ```
-GENO_NEXUS/
+GENEHUB/
 ├── START_ALL.bat                         # One-click launcher for all 3 services (Windows)
 ├── SECURITY.md                           # Security policy and vulnerability disclosure
 ├── src/
@@ -486,7 +486,7 @@ Copy `.env.example` to `.env.local` and configure:
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 
 # PostgreSQL connection
-DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/genonexus
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/genehub
 SESSION_COOKIE_NAME=geno_session
 
 # Genome Copilot — Required for AI Chatbot & Prevention Plans
@@ -514,7 +514,7 @@ GITHUB_CLIENT_SECRET=...
 HF_TOKEN=your_hf_token
 ```
 
-> **Tip**: `DATABASE_URL` defaults to `postgresql://geno:geno@localhost:5432/genonexus` in the example. Update with your actual credentials.
+> **Tip**: `DATABASE_URL` defaults to `postgresql://geno:geno@localhost:5432/genehub` in the example. Update with your actual credentials.
 
 ---
 
@@ -522,28 +522,28 @@ HF_TOKEN=your_hf_token
 
 **Step 1 — Create the database:**
 ```sql
-psql -U postgres -c "CREATE DATABASE genonexus;"
+psql -U postgres -c "CREATE DATABASE genehub;"
 ```
 
 **Step 2 — Apply the base schema:**
 ```bash
-psql -U postgres -d genonexus -f database/migrations/schema.sql
+psql -U postgres -d genehub -f database/migrations/schema.sql
 ```
 
 **Step 3 — Apply the Genomics Engine v2 migration** (seeds 10 reference genomes + HIVDB/ClinVar mutations):
 ```bash
-psql -U postgres -d genonexus -f database/migrations/genomics_engine_v2.sql
+psql -U postgres -d genehub -f database/migrations/genomics_engine_v2.sql
 ```
 
 **Step 4 — Apply all remaining migrations:**
 ```bash
-psql -U postgres -d genonexus -f database/migrations/collab_schema.sql
-psql -U postgres -d genonexus -f database/migrations/outbreak_forecasts.sql
-psql -U postgres -d genonexus -f database/migrations/private_chat.sql
-psql -U postgres -d genonexus -f database/migrations/patient_metadata.sql
-psql -U postgres -d genonexus -f database/migrations/profile_settings.sql
-psql -U postgres -d genonexus -f database/migrations/create_notifications.sql
-psql -U postgres -d genonexus -f database/migrations/view.sql
+psql -U postgres -d genehub -f database/migrations/collab_schema.sql
+psql -U postgres -d genehub -f database/migrations/outbreak_forecasts.sql
+psql -U postgres -d genehub -f database/migrations/private_chat.sql
+psql -U postgres -d genehub -f database/migrations/patient_metadata.sql
+psql -U postgres -d genehub -f database/migrations/profile_settings.sql
+psql -U postgres -d genehub -f database/migrations/create_notifications.sql
+psql -U postgres -d genehub -f database/migrations/view.sql
 ```
 
 ---
@@ -647,7 +647,7 @@ Double-click **`START_ALL.bat`** to start all 3 services in separate terminals a
 ## 🔍 PostgreSQL Management Guide
 
 ```bash
-psql -U postgres -d genonexus
+psql -U postgres -d genehub
 ```
 
 ### Useful Queries
@@ -756,7 +756,7 @@ Python tests: `microservices/genomics_engine/tests/` and `microservices/epidemio
 
 | Problem | Solution |
 |:---|:---|
-| **Database Connection Error** | Ensure `DATABASE_URL` in `.env.local` is correct. Format: `postgresql://postgres:PASSWORD@localhost:5432/genonexus` |
+| **Database Connection Error** | Ensure `DATABASE_URL` in `.env.local` is correct. Format: `postgresql://postgres:PASSWORD@localhost:5432/genehub` |
 | **`psql` is not recognized** | Add PostgreSQL `bin` folder to PATH (e.g., `C:\Program Files\PostgreSQL\18\bin`) |
 | **Port 3000 is in use** | Next.js will prompt to use 3001. Type `y` to accept |
 | **Outbreak shows `ML SERVER OFFLINE`** | Ensure Epidemiology Engine is running on port 8001 |

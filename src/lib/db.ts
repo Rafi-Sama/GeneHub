@@ -7,10 +7,17 @@ declare global {
   var __genehubPool__: Pool | undefined;
 }
 
+function shouldUseSsl(connectionString: string) {
+  return env.isProduction || /neon\.tech|sslmode=require/i.test(connectionString);
+}
+
 function createPool() {
   return new Pool({
     connectionString: env.databaseUrl,
-    ssl: env.isProduction ? { rejectUnauthorized: false } : undefined
+    ssl: shouldUseSsl(env.databaseUrl) ? { rejectUnauthorized: false } : undefined,
+    max: 10,
+    idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 10_000
   });
 }
 

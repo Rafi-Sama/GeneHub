@@ -94,7 +94,24 @@ export async function PATCH(req: NextRequest) {
       avatarUrl: avatarUrl || undefined,
     });
 
-    return NextResponse.json({ profile: updated });
+    return NextResponse.json({
+      profile: {
+        id: updated.id,
+        firstName: updated.firstName,
+        lastName: updated.lastName,
+        email: updated.email,
+        accountCategory: updated.accountCategory,
+        githubId: updated.githubId,
+        googleId: updated.googleId,
+        firebaseUid: updated.firebaseUid,
+        bio: bio !== undefined ? (bio?.trim() ?? null) : undefined,
+        jobTitle: jobTitle !== undefined ? (jobTitle?.trim() ?? null) : undefined,
+        avatarUrl: avatarUrl !== undefined ? (avatarUrl || null) : undefined,
+        phone: phone !== undefined ? (phone?.trim() ?? null) : undefined,
+        organization: organization !== undefined ? (organization?.trim() ?? null) : undefined,
+        researchOptIn: typeof researchOptIn === "boolean" ? researchOptIn : undefined,
+      },
+    });
   } catch (error) {
     console.error("PATCH /api/profile error:", error);
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });

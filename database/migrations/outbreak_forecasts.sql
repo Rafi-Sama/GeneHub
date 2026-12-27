@@ -18,6 +18,11 @@ CREATE TABLE IF NOT EXISTS outbreak_forecasts (
 CREATE INDEX IF NOT EXISTS idx_outbreak_forecasts_filters ON outbreak_forecasts(region, pathogen, horizon, created_at DESC);
 
 -- ============================================================================
--- Grant Privileges
+-- Grant Privileges (local Docker role only; skipped on managed Postgres like Neon)
 -- ============================================================================
-GRANT ALL PRIVILEGES ON TABLE outbreak_forecasts TO geno;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'geno') THEN
+    GRANT ALL PRIVILEGES ON TABLE outbreak_forecasts TO geno;
+  END IF;
+END $$;

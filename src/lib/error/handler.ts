@@ -137,7 +137,7 @@ export function redirectWithError(
 
   const params = new URLSearchParams({
     error: errorCode,
-    message: encodeURIComponent(message),
+    message,
     ...additionalParams,
   });
 

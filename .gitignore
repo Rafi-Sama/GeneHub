@@ -25,3 +25,6 @@ scratch/
 *-adminsdk-*.json
 *-firebase-adminsdk-*.json
 genonexus-bce40-firebase-adminsdk-fbsvc-e583ede8cc.json
+.neon
+.vercel
+.env*

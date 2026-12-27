@@ -94,7 +94,12 @@ VALUES
 ON CONFLICT DO NOTHING;
 
 -- ============================================================================
--- Grant Privileges
+-- Grant Privileges (local Docker role only; skipped on managed Postgres like Neon)
 -- ============================================================================
-GRANT ALL PRIVILEGES ON TABLE reference_genomes TO geno;
-GRANT ALL PRIVILEGES ON TABLE known_mutations TO geno;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'geno') THEN
+    GRANT ALL PRIVILEGES ON TABLE reference_genomes TO geno;
+    GRANT ALL PRIVILEGES ON TABLE known_mutations TO geno;
+  END IF;
+END $$;

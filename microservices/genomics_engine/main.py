@@ -529,7 +529,7 @@ async def get_chat_presence():
 # ---------------------------------------------------------------------------
 def _get_db_conn():
     """Optional PostgreSQL connection — engine degrades gracefully if unavailable."""
-    dsn = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL") or "postgresql://postgres:geno@localhost:5432/genonexus"
+    dsn = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL") or "postgresql://postgres:geno@localhost:5432/genehub"
     if not dsn:
         return None
     try:
