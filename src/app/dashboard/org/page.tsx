@@ -1,6 +1,7 @@
 "use client";
 
 import styles from "./page.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 const ORG = {
   name: "GeneHub Organization",
@@ -9,7 +10,7 @@ const ORG = {
   location: "Boston, MA",
   website: "https://genehub.ai",
   email: "research@genehub.ai",
-  avatar: "🧬",
+  avatar: "dna",
 };
 
 const STATS = {
@@ -30,7 +31,7 @@ export default function OrganizationPage() {
   return (
     <div className={styles.container}>
       <header className={styles.orgHeader}>
-        <div className={styles.orgAvatar}>{ORG.avatar}</div>
+        <div className={styles.orgAvatar}><Icon name={ORG.avatar} size={30} /></div>
         <div className={styles.orgInfo}>
           <h1 className={styles.orgName}>{ORG.name}</h1>
           <p className={styles.orgHandle}>{ORG.handle}</p>

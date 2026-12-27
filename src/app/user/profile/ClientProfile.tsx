@@ -6,6 +6,7 @@ import { ProfileInfoForm } from "./ProfileInfoForm";
 import { PrivacySettings } from "./PrivacySettings";
 import { DangerZone } from "./DangerZone";
 import styles from "./page.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 interface FileItem {
   id: string;
@@ -114,9 +115,9 @@ export function ClientProfile({ user, uploadedFiles, researchOptIn, initials, fu
         {uploadedFiles.length > 0 ? (
           <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
             {uploadedFiles.slice(0, 3).map(file => (
-              <div key={file.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "1rem", background: "rgba(255, 255, 255, 0.03)", borderRadius: "12px", border: "1px solid #1e293b" }}>
+              <div key={file.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "1rem", background: "color-mix(in srgb, var(--gn-text-primary) 3%, transparent)", borderRadius: "12px", border: "1px solid #1e293b" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-                  <span style={{ fontSize: "1.5rem" }}>🧬</span>
+                  <span style={{ fontSize: "1.5rem" }}><Icon name="dna" /></span>
                   <div>
                     <p style={{ margin: 0, fontWeight: "600", color: "var(--gn-white)" }}>{file.file_name}</p>
                     <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--gn-text-muted)" }}>
@@ -125,7 +126,7 @@ export function ClientProfile({ user, uploadedFiles, researchOptIn, initials, fu
                   </div>
                 </div>
                 <div>
-                  <span style={{ padding: "4px 10px", borderRadius: "999px", fontSize: "0.8rem", fontWeight: "600", background: file.status === "success" ? "rgba(16, 185, 129, 0.1)" : "rgba(234, 179, 8, 0.1)", color: file.status === "success" ? "#10b981" : "#eab308" }}>
+                  <span style={{ padding: "4px 10px", borderRadius: "999px", fontSize: "0.8rem", fontWeight: "600", background: file.status === "success" ? "color-mix(in srgb, var(--gn-primary) 10%, transparent)" : "rgba(234, 179, 8, 0.1)", color: file.status === "success" ? "#10b981" : "#eab308" }}>
                     {file.status === "success" ? d.analyzed : d.processing}
                   </span>
                 </div>
@@ -134,7 +135,7 @@ export function ClientProfile({ user, uploadedFiles, researchOptIn, initials, fu
           </div>
         ) : (
           <div className={styles.emptyHistory}>
-            <span className={styles.emptyIcon}>🧬</span>
+            <span className={styles.emptyIcon}><Icon name="dna" /></span>
             <p className={styles.emptyText}>{d.noFiles}</p>
             <Link href="/user/upload-dna" className={styles.uploadLink} id="profile-upload-link">
               {d.uploadFirst}

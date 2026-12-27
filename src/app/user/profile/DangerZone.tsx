@@ -8,7 +8,7 @@ const EN = {
   title: "Danger Zone",
   deleteTitle: "Delete All My Data",
   deleteDesc: "Permanently delete all your uploaded DNA files, analysis results, and account data. This action cannot be undone.",
-  deleteBtn: "🗑️ Delete My Data",
+  deleteBtn: "Delete My Data",
   typeDelete: "Please type DELETE to confirm.",
   deleteFail: "Failed to delete account",
   deleteError: "Error deleting account",
@@ -22,7 +22,7 @@ const BN = {
   title: "বিপদ অঞ্চল (Danger Zone)",
   deleteTitle: "আমার সমস্ত ডেটা মুছে ফেলুন",
   deleteDesc: "আপনার আপলোড করা সমস্ত ডিএনএ ফাইল, বিশ্লেষণের ফলাফল এবং অ্যাকাউন্ট ডেটা স্থায়ীভাবে মুছে ফেলুন। এই কাজটি আর পূর্বাবস্থায় ফেরানো যাবে না।",
-  deleteBtn: "🗑️ আমার ডেটা মুছুন",
+  deleteBtn: "আমার ডেটা মুছুন",
   typeDelete: "নিশ্চিত করতে অনুগ্রহ করে DELETE টাইপ করুন।",
   deleteFail: "অ্যাকাউন্ট মুছে ফেলতে ব্যর্থ হয়েছে",
   deleteError: "অ্যাকাউন্ট মুছে ফেলার সময় ত্রুটি হয়েছে",
@@ -105,7 +105,7 @@ export function DangerZone() {
               placeholder={d.placeholder} 
               value={confirmText}
               onChange={(e) => setConfirmText(e.target.value)}
-              style={{ padding: "0.5rem", borderRadius: "8px", border: "1px solid rgba(244, 63, 94, 0.5)", background: "#05080d", color: "#fff", outline: "none", width: "160px" }}
+              style={{ padding: "0.5rem", borderRadius: "8px", border: "1px solid color-mix(in srgb, var(--gn-danger) 50%, transparent)", background: "#05080d", color: "#fff", outline: "none", width: "160px" }}
             />
             <div style={{ display: "flex", gap: "0.5rem" }}>
               <button 

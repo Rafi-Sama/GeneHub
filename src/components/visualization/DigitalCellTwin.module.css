@@ -21,7 +21,7 @@
   transition: border-color 0.6s ease;
 }
 
-.drugState { border-color: var(--gn-warning); box-shadow: 0 0 30px rgba(234,179,8,0.15); }
+.drugState { border-color: var(--gn-warning); box-shadow: 0 0 30px color-mix(in srgb, var(--gn-warning) 15%, transparent); }
 
 .cellMembrane {
   width: 420px;
@@ -63,8 +63,8 @@
   width: 35px;
   height: 30px;
   border-radius: 50%;
-  background: rgba(139,92,246,0.4);
-  border: 1px solid rgba(139,92,246,0.7);
+  background: color-mix(in srgb, var(--gn-purple) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gn-purple) 70%, transparent);
 }
 
 .chromatinA {
@@ -93,8 +93,8 @@
 .mito {
   position: absolute;
   border-radius: 999px;
-  border: 1.5px solid rgba(16,185,129,0.6);
-  background: rgba(16,185,129,0.1);
+  border: 1.5px solid color-mix(in srgb, var(--gn-primary) 60%, transparent);
+  background: color-mix(in srgb, var(--gn-primary) 10%, transparent);
   animation: mitoFloat 6s ease-in-out infinite;
 }
 .mito1 { width: 55px; height: 22px; top: 15%; left: 12%; animation-delay: 0s; }
@@ -109,9 +109,9 @@
   left: 8%;
   width: 70px;
   height: 45px;
-  border: 1.5px solid rgba(245,158,11,0.4);
+  border: 1.5px solid color-mix(in srgb, var(--gn-warning) 40%, transparent);
   border-radius: 4px 20px 20px 4px;
-  background: rgba(245,158,11,0.05);
+  background: color-mix(in srgb, var(--gn-warning) 5%, transparent);
 }
 
 .erSmooth {
@@ -120,9 +120,9 @@
   right: 10%;
   width: 55px;
   height: 30px;
-  border: 1.5px solid rgba(245,158,11,0.3);
+  border: 1.5px solid color-mix(in srgb, var(--gn-warning) 30%, transparent);
   border-radius: 12px;
-  background: rgba(245,158,11,0.04);
+  background: color-mix(in srgb, var(--gn-warning) 4%, transparent);
 }
 
 /* Ribosomes */
@@ -151,8 +151,8 @@
   width: 48px;
   height: 8px;
   border-radius: 999px;
-  background: rgba(244,63,94,0.2);
-  border: 1px solid rgba(244,63,94,0.5);
+  background: color-mix(in srgb, var(--gn-danger) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gn-danger) 50%, transparent);
   animation: golgiPulse 2s ease-in-out infinite;
 }
 .golgiStack:nth-child(2) { width: 40px; animation-delay: 0.3s; }
@@ -175,7 +175,7 @@
 .organelleLabel {
   position: absolute;
   font-size: 0.65rem;
-  color: rgba(255,255,255,0.45);
+  color: color-mix(in srgb, var(--gn-text-primary) 45%, transparent);
   letter-spacing: 0.04em;
   pointer-events: none;
   font-weight: 500;
@@ -265,7 +265,7 @@
 
 .metricBar {
   height: 4px;
-  background: rgba(255,255,255,0.08);
+  background: color-mix(in srgb, var(--gn-text-primary) 8%, transparent);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -290,18 +290,18 @@
 }
 
 .simBtn {
-  background: linear-gradient(135deg, var(--gn-primary), var(--gn-blue));
-  color: #fff;
+  background: var(--gn-primary);
+  color: var(--gn-primary-ink);
 }
 .simBtn:hover { opacity: 0.9; transform: translateY(-1px); }
 .simBtn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
 .resetBtn {
-  background: rgba(255,255,255,0.06);
+  background: color-mix(in srgb, var(--gn-text-primary) 6%, transparent);
   border: 1px solid var(--gn-surface-border) !important;
   color: var(--gn-text-secondary);
 }
-.resetBtn:hover { background: rgba(255,255,255,0.1); color: var(--gn-white); }
+.resetBtn:hover { background: color-mix(in srgb, var(--gn-text-primary) 10%, transparent); color: var(--gn-white); }
 
 .organelleList { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--gn-border-light); display: flex; flex-direction: column; gap: 0.6rem; }
 

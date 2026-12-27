@@ -9,20 +9,23 @@ from main import app, generate_forecast_ml
 client = TestClient(app)
 
 def test_generate_forecast_ml_short():
-    # If len < 4, it repeats the last element (or returns 0 if empty)
-    assert generate_forecast_ml([10.0, 20.0, 30.0], 2) == [30, 30]
-    assert generate_forecast_ml([10.0], 3) == [10, 10, 10]
-    assert generate_forecast_ml([], 2) == [0, 0]
+    # If len < 4, it repeats the last element (or returns 0 if empty) for (forecast, lower, upper)
+    assert generate_forecast_ml([10.0, 20.0, 30.0], 2) == ([30, 30], [30, 30], [30, 30])
+    assert generate_forecast_ml([10.0], 3) == ([10, 10, 10], [10, 10, 10], [10, 10, 10])
+    assert generate_forecast_ml([], 2) == ([0, 0], [0, 0], [0, 0])
 
 def test_generate_forecast_ml_long():
-    # A linear-ish series with at least 4 elements
+    # A linear-ish series with at least 4 elements returns (future, lower, upper)
     series = [10.0, 20.0, 30.0, 40.0, 50.0, 60.0]
-    result = generate_forecast_ml(series, n_preds=3)
-    assert len(result) == 3
-    # Check that predictions are sensible (should be integers and non-negative)
-    for val in result:
-        assert isinstance(val, int)
-        assert val >= 0
+    future, lower, upper = generate_forecast_ml(series, n_preds=3)
+    assert len(future) == 3
+    assert len(lower) == 3
+    assert len(upper) == 3
+    for f, lo, hi in zip(future, lower, upper):
+        assert isinstance(f, int) and f >= 0
+        assert isinstance(lo, int) and lo >= 0
+        assert isinstance(hi, int) and hi >= 0
+        assert lo <= f <= hi
 
 def test_forecast_endpoint():
     response = client.post("/forecast", json={

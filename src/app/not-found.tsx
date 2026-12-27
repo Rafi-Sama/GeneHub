@@ -12,9 +12,6 @@ export default function NotFoundPage() {
           textAlign: "center"
         }}
       >
-        <p className="eyebrow" style={{ margin: "0 auto 1rem" }}>
-          Route not found
-        </p>
         <h1 style={{ margin: "0 0 0.75rem", color: "var(--gn-text-primary)", fontSize: "clamp(2rem, 5vw, 3.2rem)" }}>
           This GeneHub page does not exist.
         </h1>

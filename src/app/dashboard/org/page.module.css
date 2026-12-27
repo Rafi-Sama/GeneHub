@@ -25,7 +25,7 @@
   height: 100px;
   border-radius: 16px;
   background: var(--gn-primary-glow);
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 30%, transparent);
   font-size: 3rem;
   display: flex;
   align-items: center;
@@ -196,7 +196,7 @@
 
 .btnPrimary {
   background: var(--gn-primary);
-  color: #fff;
+  color: var(--gn-primary-ink);
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 6px;

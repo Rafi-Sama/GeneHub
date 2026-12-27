@@ -31,19 +31,28 @@ echo "============================================"
 echo ""
 
 # ---- 0. Database Check & Docker Startup ----
+# Extract DB port from .env DATABASE_URL (fallback 5434 if unset)
+if [ -f "$ROOT_DIR/.env" ]; then
+    ENV_DB_URL="$(sed -n 's/^DATABASE_URL=//p' "$ROOT_DIR/.env" | head -n 1 | tr -d '\r"'"'"'')"
+    if [ -n "$ENV_DB_URL" ]; then
+        export DATABASE_URL="$ENV_DB_URL"
+    fi
+fi
+DB_PORT="$(python3 -c 'import os, urllib.parse as u; p = u.urlparse(os.environ.get("DATABASE_URL", "")).port; print(p or 5432)' 2>/dev/null || echo 5432)"
+
 is_postgres_running() {
-    (exec 3<>/dev/tcp/127.0.0.1/5432) 2>/dev/null && return 0 || return 1
+    (exec 3<>/dev/tcp/127.0.0.1/"$DB_PORT") 2>/dev/null && return 0 || return 1
 }
 
 ensure_database() {
     if is_postgres_running; then
-        echo "[0/3] ✓ PostgreSQL is already running on port 5432."
+        echo "[0/3] ✓ PostgreSQL is already running on port $DB_PORT."
         return 0
     fi
 
-    echo "[0/3] PostgreSQL is not running on port 5432. Checking Docker..."
+    echo "[0/3] PostgreSQL is not running on port $DB_PORT. Checking Docker..."
     if ! command -v docker >/dev/null 2>&1; then
-        echo "⚠️  Warning: Docker is not installed. Please start PostgreSQL manually on port 5432."
+        echo "⚠️  Warning: Docker is not installed. Please start PostgreSQL manually on port $DB_PORT."
         return 1
     fi
 
@@ -79,34 +88,53 @@ ensure_database() {
         return 1
     fi
 
+    # Wait briefly if Docker just auto-started genonexus-postgres or another service
+    if is_postgres_running; then
+        echo "[0/3] ✓ PostgreSQL is already running on port $DB_PORT."
+        return 0
+    fi
+
     # Check if genonexus-postgres container exists
     if $DOCKER_BIN ps -a --format '{{.Names}}' | grep -q '^genonexus-postgres$'; then
         if [ "$($DOCKER_BIN inspect -f '{{.State.Running}}' genonexus-postgres 2>/dev/null)" != "true" ]; then
             echo "Starting existing 'genonexus-postgres' container..."
-            $DOCKER_BIN start genonexus-postgres >/dev/null
+            if ! $DOCKER_BIN start genonexus-postgres >/dev/null; then
+                echo "⚠️  Failed to start 'genonexus-postgres' (is port $DB_PORT already allocated by another container?)."
+                echo "   Skipping database wait so remaining services can start."
+                return 1
+            fi
         else
             echo "Container 'genonexus-postgres' is already running."
         fi
     else
-        echo "Creating and starting 'genonexus-postgres' container (PostgreSQL 16)..."
-        $DOCKER_BIN run -d \
+        echo "Creating and starting 'genonexus-postgres' container (PostgreSQL 16) on port $DB_PORT..."
+        if ! $DOCKER_BIN run -d \
             --name genonexus-postgres \
-            -p 5432:5432 \
+            -p "127.0.0.1:${DB_PORT}:5432" \
             -e POSTGRES_USER=geno \
             -e POSTGRES_PASSWORD=geno \
             -e POSTGRES_DB=genonexus \
             -v genonexus_postgres_data:/var/lib/postgresql/data \
-            postgres:16 >/dev/null
+            postgres:16 >/dev/null; then
+            echo "⚠️  Failed to create 'genonexus-postgres' on port $DB_PORT."
+            return 1
+        fi
     fi
 
-    echo "Waiting for PostgreSQL database to be ready..."
+    echo "Waiting for PostgreSQL database to be ready on port $DB_PORT..."
+    local READY=0
     for i in {1..30}; do
         if $DOCKER_BIN exec genonexus-postgres pg_isready -U geno -d genonexus >/dev/null 2>&1; then
-            echo "✓ PostgreSQL is ready on port 5432!"
+            echo "✓ PostgreSQL is ready on port $DB_PORT!"
+            READY=1
             break
         fi
         sleep 1
     done
+    if [ "$READY" -ne 1 ]; then
+        echo "⚠️  Timed out waiting for PostgreSQL on port $DB_PORT."
+        return 1
+    fi
 
     # Check if tables need migration/initialization
     TABLE_CHECK=$($DOCKER_BIN exec genonexus-postgres psql -U geno -d genonexus -tAc "SELECT to_regclass('public.users');" 2>/dev/null || true)
@@ -150,7 +178,7 @@ sleep 2
 
 # 3. Next.js Frontend (Port 3000)
 echo "[3/3] Starting Next.js Frontend on port 3000..."
-(cd "$ROOT_DIR" && npm run dev) &
+(cd "$ROOT_DIR" && "$ROOT_DIR/node_modules/.bin/next" dev) &
 FRONTEND_PID=$!
 sleep 3
 

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Severity = "low" | "medium" | "high";
@@ -41,7 +42,7 @@ function getDynamicTests(organism: string, lang: "en" | "bn") {
   ) {
     return [
       {
-        icon: "🔬",
+        icon: "microscope",
         name: lang === "bn" ? "আরটি-পিসিআর (RT-PCR)" : "RT-PCR Test",
         desc:
           lang === "bn"
@@ -50,7 +51,7 @@ function getDynamicTests(organism: string, lang: "en" | "bn") {
         price: "৳১,৫০০",
       },
       {
-        icon: "🫁",
+        icon: "lungs",
         name: lang === "bn" ? "বুকের এক্স-রে (Chest X-Ray)" : "Chest X-Ray",
         desc:
           lang === "bn"
@@ -59,7 +60,7 @@ function getDynamicTests(organism: string, lang: "en" | "bn") {
         price: "৳৬০০",
       },
       {
-        icon: "🩸",
+        icon: "blood",
         name: lang === "bn" ? "সিবিসি (CBC)" : "Complete Blood Count (CBC)",
         desc:
           lang === "bn"
@@ -71,7 +72,7 @@ function getDynamicTests(organism: string, lang: "en" | "bn") {
   } else if (orgLow.includes("hiv")) {
     return [
       {
-        icon: "🩸",
+        icon: "blood",
         name: lang === "bn" ? "সিডি৪ কাউন্ট (CD4 Count)" : "CD4 Count",
         desc:
           lang === "bn"
@@ -80,7 +81,7 @@ function getDynamicTests(organism: string, lang: "en" | "bn") {
         price: "৳১,৮০০",
       },
       {
-        icon: "🦠",
+        icon: "virus",
         name: lang === "bn" ? "ভাইরাল লোড (Viral Load)" : "Viral Load",
         desc:
           lang === "bn"
@@ -89,7 +90,7 @@ function getDynamicTests(organism: string, lang: "en" | "bn") {
         price: "৳৩,৫০০",
       },
       {
-        icon: "🧪",
+        icon: "flask",
         name: lang === "bn" ? "সিবিসি (CBC)" : "Complete Blood Count (CBC)",
         desc:
           lang === "bn"
@@ -101,7 +102,7 @@ function getDynamicTests(organism: string, lang: "en" | "bn") {
   } else if (orgLow.includes("homo sapiens") || orgLow.includes("brca")) {
     return [
       {
-        icon: "🧬",
+        icon: "dna",
         name: lang === "bn" ? "ম্যামোগ্রাম (Mammogram)" : "Mammogram",
         desc:
           lang === "bn"
@@ -110,7 +111,7 @@ function getDynamicTests(organism: string, lang: "en" | "bn") {
         price: "৳২,৫০০",
       },
       {
-        icon: "🔬",
+        icon: "microscope",
         name: lang === "bn" ? "ব্রেস্ট আল্ট্রাসাউন্ড" : "Breast Ultrasound",
         desc:
           lang === "bn"
@@ -119,7 +120,7 @@ function getDynamicTests(organism: string, lang: "en" | "bn") {
         price: "৳১,৫০০",
       },
       {
-        icon: "🩸",
+        icon: "blood",
         name: lang === "bn" ? "CA 15-3 টিউমার মার্কার" : "CA 15-3 Tumor Marker",
         desc:
           lang === "bn"
@@ -133,7 +134,7 @@ function getDynamicTests(organism: string, lang: "en" | "bn") {
   // Default General Tests
   return [
     {
-      icon: "🩸",
+      icon: "blood",
       name: lang === "bn" ? "সিবিসি (CBC)" : "Complete Blood Count (CBC)",
       desc:
         lang === "bn"
@@ -142,7 +143,7 @@ function getDynamicTests(organism: string, lang: "en" | "bn") {
       price: "৳৪০০",
     },
     {
-      icon: "🧪",
+      icon: "flask",
       name: lang === "bn" ? "লিপিড প্রোফাইল (Lipid Profile)" : "Lipid Profile",
       desc:
         lang === "bn"
@@ -151,7 +152,7 @@ function getDynamicTests(organism: string, lang: "en" | "bn") {
       price: "৳৮০০",
     },
     {
-      icon: "🩺",
+      icon: "stethoscope",
       name:
         lang === "bn"
           ? "ফাস্টিং ব্লাড সুগার (FBS)"
@@ -198,98 +199,98 @@ function computeOverallStatus(
 
 // ─── Config Maps ──────────────────────────────────────────────────────────────
 const EN_RISK_CONFIG = {
-  low: { label: "Typical Risk", emoji: "✅", color: "#10b981" },
-  moderate: { label: "Slightly Elevated", emoji: "⚠️", color: "#eab308" },
-  high: { label: "Pay Attention", emoji: "🔴", color: "#f43f5e" },
+  low: { label: "Typical Risk", emoji: "check", color: "#10b981" },
+  moderate: { label: "Slightly Elevated", emoji: "alert", color: "#eab308" },
+  high: { label: "Pay Attention", emoji: "alert-circle", color: "#f43f5e" },
 };
 
 const BN_RISK_CONFIG = {
-  low: { label: "স্বাভাবিক ঝুঁকি", emoji: "✅", color: "#10b981" },
-  moderate: { label: "একটু বেশি", emoji: "⚠️", color: "#eab308" },
-  high: { label: "মনোযোগ দিন", emoji: "🔴", color: "#f43f5e" },
+  low: { label: "স্বাভাবিক ঝুঁকি", emoji: "check", color: "#10b981" },
+  moderate: { label: "একটু বেশি", emoji: "alert", color: "#eab308" },
+  high: { label: "মনোযোগ দিন", emoji: "alert-circle", color: "#f43f5e" },
 };
 
 const EN_OVERALL_CONFIG_PATIENT = {
   low: {
     label: "All Clear — No Major Findings",
-    emoji: "✅",
-    bg: "rgba(16, 185, 129, 0.08)",
-    border: "rgba(16, 185, 129, 0.25)",
+    emoji: "check",
+    bg: "color-mix(in srgb, var(--gn-primary) 8%, transparent)",
+    border: "color-mix(in srgb, var(--gn-primary) 25%, transparent)",
   },
   moderate: {
     label: "Some Findings — Worth Discussing",
-    emoji: "⚠️",
+    emoji: "alert",
     bg: "rgba(234, 179, 8, 0.08)",
     border: "rgba(234, 179, 8, 0.25)",
   },
   high: {
     label: "Action Needed — Please Consult a Doctor",
-    emoji: "🔴",
-    bg: "rgba(244, 63, 94, 0.08)",
-    border: "rgba(244, 63, 94, 0.25)",
+    emoji: "alert-circle",
+    bg: "color-mix(in srgb, var(--gn-danger) 8%, transparent)",
+    border: "color-mix(in srgb, var(--gn-danger) 25%, transparent)",
   },
 };
 
 const BN_OVERALL_CONFIG_PATIENT = {
   low: {
     label: "সব ঠিক আছে — কোনো বড় ঝুঁকি নেই",
-    emoji: "✅",
-    bg: "rgba(16, 185, 129, 0.08)",
-    border: "rgba(16, 185, 129, 0.25)",
+    emoji: "check",
+    bg: "color-mix(in srgb, var(--gn-primary) 8%, transparent)",
+    border: "color-mix(in srgb, var(--gn-primary) 25%, transparent)",
   },
   moderate: {
     label: "কিছু তথ্য পাওয়া গেছে — আলোচনা করা উচিত",
-    emoji: "⚠️",
+    emoji: "alert",
     bg: "rgba(234, 179, 8, 0.08)",
     border: "rgba(234, 179, 8, 0.25)",
   },
   high: {
     label: "পদক্ষেপ নিন — অনুগ্রহ করে ডাক্তারের পরামর্শ নিন",
-    emoji: "🔴",
-    bg: "rgba(244, 63, 94, 0.08)",
-    border: "rgba(244, 63, 94, 0.25)",
+    emoji: "alert-circle",
+    bg: "color-mix(in srgb, var(--gn-danger) 8%, transparent)",
+    border: "color-mix(in srgb, var(--gn-danger) 25%, transparent)",
   },
 };
 
 const EN_OVERALL_CONFIG_COORDINATOR = {
   low: {
     label: "Typical Risk — Standard Monitoring",
-    emoji: "✅",
-    bg: "rgba(16, 185, 129, 0.08)",
-    border: "rgba(16, 185, 129, 0.25)",
+    emoji: "check",
+    bg: "color-mix(in srgb, var(--gn-primary) 8%, transparent)",
+    border: "color-mix(in srgb, var(--gn-primary) 25%, transparent)",
   },
   moderate: {
     label: "Elevated Risk — Specialist Referral Recommended",
-    emoji: "⚠️",
+    emoji: "alert",
     bg: "rgba(234, 179, 8, 0.08)",
     border: "rgba(234, 179, 8, 0.25)",
   },
   high: {
     label: "Critical Risk Found — Action Recommended",
-    emoji: "🔴",
-    bg: "rgba(244, 63, 94, 0.08)",
-    border: "rgba(244, 63, 94, 0.25)",
+    emoji: "alert-circle",
+    bg: "color-mix(in srgb, var(--gn-danger) 8%, transparent)",
+    border: "color-mix(in srgb, var(--gn-danger) 25%, transparent)",
   },
 };
 
 const BN_OVERALL_CONFIG_COORDINATOR = {
   low: {
     label: "স্বাভাবিক ঝুঁকি — নিয়মিত পর্যবেক্ষণ",
-    emoji: "✅",
-    bg: "rgba(16, 185, 129, 0.08)",
-    border: "rgba(16, 185, 129, 0.25)",
+    emoji: "check",
+    bg: "color-mix(in srgb, var(--gn-primary) 8%, transparent)",
+    border: "color-mix(in srgb, var(--gn-primary) 25%, transparent)",
   },
   moderate: {
     label: "উচ্চতর ঝুঁকি — বিশেষজ্ঞের কাছে রেফারেল সুপারিশকৃত",
-    emoji: "⚠️",
+    emoji: "alert",
     bg: "rgba(234, 179, 8, 0.08)",
     border: "rgba(234, 179, 8, 0.25)",
   },
   high: {
     label: "গুরুতর ঝুঁকি পাওয়া গেছে — পদক্ষেপ নেওয়া জরুরি",
-    emoji: "🔴",
-    bg: "rgba(244, 63, 94, 0.08)",
-    border: "rgba(244, 63, 94, 0.25)",
+    emoji: "alert-circle",
+    bg: "color-mix(in srgb, var(--gn-danger) 8%, transparent)",
+    border: "color-mix(in srgb, var(--gn-danger) 25%, transparent)",
   },
 };
 
@@ -302,7 +303,7 @@ const EN_UI_PATIENT = {
   noResultsTitle: "No Results Yet",
   noResultsDesc:
     "Your genetic analysis is not available yet. Please contact your care coordinator or doctor for details.",
-  uploadBtn: "📤 Upload DNA File",
+  uploadBtn: "Upload DNA File",
   analyzedLabel: "Analyzed file:",
   matchLabel: "Match:",
   mutationsLabel: "Variants found:",
@@ -310,8 +311,8 @@ const EN_UI_PATIENT = {
   healthInsightsHint:
     "These insights are based on your genetic file and approved by your healthcare provider.",
   nextStep: "Next Step:",
-  downloadBtn: "📄 Download PDF Report",
-  uploadNewBtn: "🧬 Upload New DNA File",
+  downloadBtn: "Download PDF Report",
+  uploadNewBtn: "Upload New DNA File",
   disclaimer:
     "Important: These results are based on genetic markers only and are not a medical diagnosis. Always consult a qualified healthcare professional before making any health decisions.",
   translateBtn: "বাংলা অনুবাদ",
@@ -329,7 +330,7 @@ const BN_UI_PATIENT = {
   noResultsTitle: "এখনও কোন ফলাফল নেই",
   noResultsDesc:
     "আপনার জেনেটিক বিশ্লেষণ এখনও প্রস্তুত নয়। বিস্তারিত জানার জন্য আপনার কেয়ার কোঅর্ডিনেটর বা ডাক্তারের সাথে যোগাযোগ করুন।",
-  uploadBtn: "📤 ডিএনএ ফাইল আপলোড করুন",
+  uploadBtn: "ডিএনএ ফাইল আপলোড করুন",
   analyzedLabel: "বিশ্লেষিত ফাইল:",
   matchLabel: "মিল:",
   mutationsLabel: "ভ্যারিয়েন্ট পাওয়া গেছে:",
@@ -337,8 +338,8 @@ const BN_UI_PATIENT = {
   healthInsightsHint:
     "এই তথ্যগুলি আপনার আপলোড করা ডিএনএ ফাইলের উপর ভিত্তি করে এবং আপনার স্বাস্থ্যসেবা প্রদানকারী দ্বারা অনুমোদিত।",
   nextStep: "পরবর্তী পদক্ষেপ:",
-  downloadBtn: "📄 পিডিএফ রিপোর্ট ডাউনলোড করুন",
-  uploadNewBtn: "🧬 নতুন ডিএনএ ফাইল আপলোড করুন",
+  downloadBtn: "পিডিএফ রিপোর্ট ডাউনলোড করুন",
+  uploadNewBtn: "নতুন ডিএনএ ফাইল আপলোড করুন",
   disclaimer:
     "গুরুত্বপূর্ণ: এই ফলাফলগুলি শুধুমাত্র জেনেটিক তথ্যের উপর ভিত্তি করে এবং এটি কোনো মেডিকেল ডায়াগনোসিস নয়। স্বাস্থ্য সংক্রান্ত কোনো সিদ্ধান্ত নেওয়ার আগে সর্বদা একজন যোগ্য চিকিৎসকের পরামর্শ নিন।",
   translateBtn: "English",
@@ -355,7 +356,7 @@ const EN_UI_COORDINATOR = {
   noResultsTitle: "No Ingested Samples Yet",
   noResultsDesc:
     "No patient DNA file has been uploaded yet, or the analysis is still in progress. Upload a patient DNA file to generate the clinical risk report.",
-  uploadBtn: "📤 Upload Patient DNA",
+  uploadBtn: "Upload Patient DNA",
   analyzedLabel: "Analyzed sample:",
   matchLabel: "Match:",
   mutationsLabel: "Pathogenic variants:",
@@ -363,8 +364,8 @@ const EN_UI_COORDINATOR = {
   healthInsightsHint:
     "These diagnostic risk assessments are generated from the query sequence aligned against reference databases.",
   nextStep: "Recommended Action:",
-  downloadBtn: "📄 Export Clinical Report (PDF)",
-  uploadNewBtn: "🧬 Upload New Patient DNA",
+  downloadBtn: "Export Clinical Report (PDF)",
+  uploadNewBtn: "Upload New Patient DNA",
   disclaimer:
     "Important: This is a decision-support report designed for clinical users. It must be interpreted in conjunction with other clinical signs and confirmatory testing.",
   translateBtn: "বাংলা অনুবাদ",
@@ -382,7 +383,7 @@ const BN_UI_COORDINATOR = {
   noResultsTitle: "এখনও কোনো নমুনা নেই",
   noResultsDesc:
     "কোনো রোগীর ডিএনএ ফাইল এখনও আপলোড করা হয়নি, অথবা বিশ্লেষণ চলছে। ক্লিনিক্যাল ঝুঁকি রিপোর্ট তৈরি করতে রোগীর ডিএনএ ফাইল আপলোড করুন।",
-  uploadBtn: "📤 রোগীর ডিএনএ আপলোড করুন",
+  uploadBtn: "রোগীর ডিএনএ আপলোড করুন",
   analyzedLabel: "বিশ্লেষিত নমুনা:",
   matchLabel: "মিল:",
   mutationsLabel: "প্যাথোজেনিক ভ্যারিয়েন্ট:",
@@ -390,8 +391,8 @@ const BN_UI_COORDINATOR = {
   healthInsightsHint:
     "এই ডায়াগনস্টিক ঝুঁকি মূল্যায়নগুলি রেফারেন্স ডেটাবেসের সাথে সিকোয়েন্স ম্যাচ করে তৈরি করা হয়েছে।",
   nextStep: "সুপারিশকৃত পদক্ষেপ:",
-  downloadBtn: "📄 ক্লিনিক্যাল রিপোর্ট এক্সপোর্ট (পিডিএফ)",
-  uploadNewBtn: "🧬 রোগীর নতুন ডিএনএ আপলোড করুন",
+  downloadBtn: "ক্লিনিক্যাল রিপোর্ট এক্সপোর্ট (পিডিএফ)",
+  uploadNewBtn: "রোগীর নতুন ডিএনএ আপলোড করুন",
   disclaimer:
     "গুরুত্বপূর্ণ: এটি ক্লিনিক্যাল ব্যবহারকারীদের জন্য ডিজাইন করা একটি সিদ্ধান্ত-সহায়তা রিপোর্ট। এটি অন্যান্য ক্লিনিক্যাল লক্ষণ এবং নিশ্চিতকরণ পরীক্ষার সাথে মিলিয়ে ব্যাখ্যা করতে হবে।",
   translateBtn: "English",
@@ -796,8 +797,8 @@ Format example:
   if (loading) {
     const loadTitle = analysing
       ? isBn
-        ? "🔬 আপনার ডিএনএ বিশ্লেষণ চলছে…"
-        : "🔬 Analysing your DNA file…"
+        ? "আপনার ডিএনএ বিশ্লেষণ চলছে…"
+        : "Analysing your DNA file…"
       : UI.loading;
     const loadHint = analysing
       ? isBn
@@ -832,9 +833,7 @@ Format example:
               animation: "spin 2s linear infinite",
               display: "inline-block",
             }}
-          >
-            🧬
-          </span>
+          ><Icon name="dna" /></span>
           <h2 className={styles.emptyTitle}>{loadTitle}</h2>
           <p className={styles.emptyDesc}>{loadHint}</p>
         </div>
@@ -865,7 +864,7 @@ Format example:
           </div>
         </div>
         <div className={styles.emptyState}>
-          <span className={styles.emptyIcon}>🧬</span>
+          <span className={styles.emptyIcon}><Icon name="dna" /></span>
           <h2 className={styles.emptyTitle}>
             {error && userRole !== 'patient' ? UI.errorTitle : UI.noResultsTitle}
           </h2>
@@ -951,7 +950,7 @@ Format example:
         className={styles.overallCard}
         style={{ background: overall.bg, borderColor: overall.border }}
       >
-        <span className={styles.overallEmoji}>{overall.emoji}</span>
+        <span className={styles.overallEmoji}><Icon name={overall.emoji} size={26} /></span>
         <div>
           <p className={styles.overallLabel}>{overall.label}</p>
           <p className={styles.overallSummary}>{overallSummary}</p>
@@ -973,7 +972,7 @@ Format example:
                 className={`${styles.riskCard} ${styles[`riskCard_${level}`]}`}
               >
                 <div className={styles.riskHeader}>
-                  <span className={styles.riskEmoji}>{cfg.emoji}</span>
+                  <span className={styles.riskEmoji}><Icon name={cfg.emoji} size={22} /></span>
                   <div>
                     <p className={styles.riskName}>{pred.disease}</p>
                     <span
@@ -1009,26 +1008,22 @@ Format example:
                       fontSize: "0.75rem",
                       padding: "0.2rem 0.5rem",
                       borderRadius: "999px",
-                      background: "rgba(255,255,255,0.06)",
+                      background: "color-mix(in srgb, var(--gn-text-primary) 6%, transparent)",
                       color: "var(--gn-text-secondary)",
                     }}
                   >
-                    🎯 {UI.confidence}: {pred.confidence}%
+                    {UI.confidence}: {pred.confidence}%
                   </span>
                   <span
                     style={{
                       fontSize: "0.75rem",
                       padding: "0.2rem 0.5rem",
                       borderRadius: "999px",
-                      background: "rgba(255,255,255,0.06)",
+                      background: "color-mix(in srgb, var(--gn-text-primary) 6%, transparent)",
                       color: "var(--gn-text-secondary)",
                     }}
                   >
-                    {pred.trend === "increasing"
-                      ? "📈"
-                      : pred.trend === "stable"
-                        ? "➡️"
-                        : "📉"}{" "}
+                    <Icon size={13} name={pred.trend === "increasing" ? "trend-up" : pred.trend === "stable" ? "arrow" : "trend-down"} />{" "}
                     {pred.trend}
                   </span>
                 </div>
@@ -1060,7 +1055,7 @@ Format example:
             {getDynamicTests(meta.organism, lang).map((test, idx) => (
               <div key={idx} className={styles.testCard}>
                 <div className={styles.testHeader}>
-                  <span className={styles.testIcon}>{test.icon}</span>
+                  <span className={styles.testIcon}><Icon name={test.icon} size={20} /></span>
                   <h3 className={styles.testName}>{test.name}</h3>
                 </div>
                 <p className={styles.testDesc}>{test.desc}</p>
@@ -1118,7 +1113,7 @@ Format example:
                 gap: "0.5rem",
               }}
             >
-              <span>🧾</span>{" "}
+              <span><Icon name="receipt" /></span>{" "}
               {lang === "bn"
                 ? "টেস্ট রসিদ ও বিল"
                 : "Clinical Test Receipt & Bill"}
@@ -1126,9 +1121,9 @@ Format example:
             <span
               style={{
                 fontSize: "0.8rem",
-                background: "rgba(16, 185, 129, 0.1)",
+                background: "color-mix(in srgb, var(--gn-primary) 10%, transparent)",
                 color: "#10b981",
-                border: "1px solid rgba(16, 185, 129, 0.2)",
+                border: "1px solid color-mix(in srgb, var(--gn-primary) 20%, transparent)",
                 padding: "4px 10px",
                 borderRadius: "999px",
                 fontWeight: "bold",
@@ -1300,7 +1295,7 @@ Format example:
 
       {/* ── Medical Disclaimer ─────────────────────────────────────── */}
       <div className={styles.disclaimer}>
-        <span>⚕️</span>
+        <span><Icon name="stethoscope" /></span>
         <p>{UI.disclaimer}</p>
       </div>
 
@@ -1318,7 +1313,7 @@ Format example:
               : "View Prevention & Wellness Plan"
         }
       >
-        <span>🔬</span>
+        <span><Icon name="microscope" /></span>
         {isCoordinator
           ? isBn
             ? "টেস্ট ও ল্যাব সাজেশন"
@@ -1371,7 +1366,7 @@ Format example:
                     style={{
                       width: 40,
                       height: 40,
-                      border: "3px solid rgba(16, 185, 129, 0.1)",
+                      border: "3px solid color-mix(in srgb, var(--gn-primary) 10%, transparent)",
                       borderLeftColor: "#10b981",
                       borderRadius: "50%",
                       animation: "spin 1s linear infinite",

@@ -69,25 +69,25 @@ function drawHelix(
     const depthR = (Math.sin(phase + Math.PI) + 1) / 2;
 
     // ── rung line ────────────────────────────────────────────────────────────
-    const lineAlpha = 0.35 + 0.45 * ((depthL + depthR) / 2);
+    const lineAlpha = 0.25 + 0.42 * ((depthL + depthR) / 2);
     const grad = ctx.createLinearGradient(xLeft, y, xRight, y);
-    grad.addColorStop(0, `rgba(22,165,150,${lineAlpha})`);
-    grad.addColorStop(1, `rgba(185,131,47,${lineAlpha})`);
+    grad.addColorStop(0, `rgba(52,211,153,${lineAlpha})`);
+    grad.addColorStop(1, `rgba(56,189,248,${lineAlpha})`);
     ctx.beginPath();
     ctx.moveTo(xLeft, y);
     ctx.lineTo(xRight, y);
     ctx.strokeStyle = grad;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.25;
     ctx.stroke();
 
     // ── left node ────────────────────────────────────────────────────────────
-    const rL = 6 + 5 * depthL;
-    const glowL = ctx.createRadialGradient(xLeft, y, 0, xLeft, y, rL * 2.5);
-    glowL.addColorStop(0, `rgba(22,165,150,${0.5 + 0.5 * depthL})`);
-    glowL.addColorStop(0.6, `rgba(22,165,150,${0.18 * depthL})`);
-    glowL.addColorStop(1, "rgba(22,165,150,0)");
+    const rL = 5 + 5 * depthL;
+    const glowL = ctx.createRadialGradient(xLeft, y, 0, xLeft, y, rL * 2.8);
+    glowL.addColorStop(0, `rgba(52,211,153,${0.48 + 0.42 * depthL})`);
+    glowL.addColorStop(0.55, `rgba(52,211,153,${0.14 * depthL})`);
+    glowL.addColorStop(1, "rgba(52,211,153,0)");
     ctx.beginPath();
-    ctx.arc(xLeft, y, rL * 2.5, 0, Math.PI * 2);
+    ctx.arc(xLeft, y, rL * 2.8, 0, Math.PI * 2);
     ctx.fillStyle = glowL;
     ctx.fill();
 
@@ -101,30 +101,30 @@ function drawHelix(
       y,
       rL
     );
-    innerL.addColorStop(0, `rgba(255,255,255,${0.55 + 0.45 * depthL})`);
-    innerL.addColorStop(0.4, `rgba(22,165,150,${0.9})`);
-    innerL.addColorStop(1, `rgba(10,80,70,1)`);
+    innerL.addColorStop(0, `rgba(255,255,255,${0.75 + 0.25 * depthL})`);
+    innerL.addColorStop(0.45, `rgba(52,211,153,0.92)`);
+    innerL.addColorStop(1, `rgba(6,78,59,0.95)`);
     ctx.fillStyle = innerL;
-    ctx.shadowColor = `rgba(22,165,150,${0.7 * depthL})`;
+    ctx.shadowColor = `rgba(52,211,153,${0.55 * depthL})`;
     ctx.shadowBlur = 12 * depthL;
     ctx.fill();
     ctx.shadowBlur = 0;
 
     // ── right node ───────────────────────────────────────────────────────────
-    const rR = 6 + 5 * depthR;
+    const rR = 5 + 5 * depthR;
     const glowR = ctx.createRadialGradient(
       xRight,
       y,
       0,
       xRight,
       y,
-      rR * 2.5
+      rR * 2.8
     );
-    glowR.addColorStop(0, `rgba(185,131,47,${0.5 + 0.5 * depthR})`);
-    glowR.addColorStop(0.6, `rgba(185,131,47,${0.18 * depthR})`);
-    glowR.addColorStop(1, "rgba(185,131,47,0)");
+    glowR.addColorStop(0, `rgba(56,189,248,${0.48 + 0.42 * depthR})`);
+    glowR.addColorStop(0.55, `rgba(56,189,248,${0.14 * depthR})`);
+    glowR.addColorStop(1, "rgba(56,189,248,0)");
     ctx.beginPath();
-    ctx.arc(xRight, y, rR * 2.5, 0, Math.PI * 2);
+    ctx.arc(xRight, y, rR * 2.8, 0, Math.PI * 2);
     ctx.fillStyle = glowR;
     ctx.fill();
 
@@ -138,11 +138,11 @@ function drawHelix(
       y,
       rR
     );
-    innerR.addColorStop(0, `rgba(255,255,255,${0.55 + 0.45 * depthR})`);
-    innerR.addColorStop(0.4, `rgba(185,131,47,0.9)`);
-    innerR.addColorStop(1, `rgba(90,55,10,1)`);
+    innerR.addColorStop(0, `rgba(255,255,255,${0.75 + 0.25 * depthR})`);
+    innerR.addColorStop(0.45, `rgba(56,189,248,0.92)`);
+    innerR.addColorStop(1, `rgba(12,74,110,0.95)`);
     ctx.fillStyle = innerR;
-    ctx.shadowColor = `rgba(185,131,47,${0.7 * depthR})`;
+    ctx.shadowColor = `rgba(56,189,248,${0.55 * depthR})`;
     ctx.shadowBlur = 12 * depthR;
     ctx.fill();
     ctx.shadowBlur = 0;

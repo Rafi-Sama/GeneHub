@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import styles from "./GenomeBrowser.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 export interface ChromosomeVariant {
   id: number;
@@ -132,7 +133,7 @@ export function GenomeBrowser({ chromosomes, highlightPosition, showAllPins }: {
   if (!chromosomes || chromosomes.length === 0) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', padding: '2rem', textAlign: 'center', color: 'var(--gn-text-muted)' }}>
-        <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🧬</div>
+        <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="dna" /></div>
         <h3>Awaiting Genomic Analysis</h3>
         <p style={{ maxWidth: '400px', marginTop: '0.5rem' }}>Upload a valid FASTA or VCF file and complete the analysis pipeline to visualize exact chromosomal variants here.</p>
       </div>
@@ -184,7 +185,7 @@ export function GenomeBrowser({ chromosomes, highlightPosition, showAllPins }: {
                     <path 
                       d={pathData} 
                       fill={`url(#grad-left-${ch.id})`}
-                      stroke={isSelected ? "var(--gn-primary)" : "rgba(255, 255, 255, 0.15)"}
+                      stroke={isSelected ? "var(--gn-primary)" : "color-mix(in srgb, var(--gn-text-primary) 15%, transparent)"}
                       strokeWidth="1.2"
                     />
 
@@ -241,7 +242,7 @@ export function GenomeBrowser({ chromosomes, highlightPosition, showAllPins }: {
                     <path 
                       d={pathData} 
                       fill={`url(#grad-left-${ch.id})`}
-                      stroke={isSelected ? "var(--gn-primary)" : "rgba(255, 255, 255, 0.15)"}
+                      stroke={isSelected ? "var(--gn-primary)" : "color-mix(in srgb, var(--gn-text-primary) 15%, transparent)"}
                       strokeWidth="1.2"
                     />
 
@@ -297,7 +298,7 @@ export function GenomeBrowser({ chromosomes, highlightPosition, showAllPins }: {
           <div className={styles.locusPanel}>
             <button className={styles.locusClose} onClick={() => setSelectedChrom(null)}>✕</button>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-              <span style={{ fontSize: '1.2rem' }}>🧬</span>
+              <span style={{ fontSize: '1.2rem' }}><Icon name="dna" /></span>
               <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--gn-white)' }}>Chromosome {selectedChrom.label}</h3>
             </div>
             
@@ -386,16 +387,16 @@ export function GenomeBrowser({ chromosomes, highlightPosition, showAllPins }: {
                                 gap: '0.3rem',
                                 padding: '4px 8px',
                                 borderRadius: '4px',
-                                background: 'rgba(6, 182, 212, 0.15)',
+                                background: 'color-mix(in srgb, var(--gn-blue) 15%, transparent)',
                                 color: 'var(--gn-primary)',
-                                border: '1px solid rgba(6, 182, 212, 0.3)',
+                                border: '1px solid color-mix(in srgb, var(--gn-blue) 30%, transparent)',
                                 textDecoration: 'none',
                                 fontWeight: 'bold',
                                 textAlign: 'center',
                                 fontSize: '0.7rem'
                               }}
                             >
-                              🌐 Download AlphaFold PDB Model
+                              Download AlphaFold PDB Model
                             </a>
                           </div>
                         )}
@@ -408,13 +409,13 @@ export function GenomeBrowser({ chromosomes, highlightPosition, showAllPins }: {
                             <div style={{ display: 'flex', color: '#888' }}>
                               <span style={{ width: '35px', color: '#555' }}>REF:</span>
                               <span>{generateContext(mut.position).left}</span>
-                              <span style={{ color: 'var(--gn-blue)', fontWeight: 'bold', background: 'rgba(59,130,246,0.15)', padding: '0 2px' }}>{mut.reference}</span>
+                              <span style={{ color: 'var(--gn-blue)', fontWeight: 'bold', background: 'color-mix(in srgb, var(--gn-blue) 15%, transparent)', padding: '0 2px' }}>{mut.reference}</span>
                               <span>{generateContext(mut.position).right}</span>
                             </div>
                             <div style={{ display: 'flex', color: '#888' }}>
                               <span style={{ width: '35px', color: '#555' }}>QRY:</span>
                               <span>{generateContext(mut.position).left}</span>
-                              <span style={{ color: mut.severity === 'pathogenic' ? 'var(--gn-danger)' : mut.severity === 'uncertain' ? 'var(--gn-warning)' : 'var(--gn-success)', fontWeight: 'bold', background: mut.severity === 'pathogenic' ? 'rgba(244,63,94,0.15)' : 'rgba(16,185,129,0.15)', padding: '0 2px' }}>{mut.query}</span>
+                              <span style={{ color: mut.severity === 'pathogenic' ? 'var(--gn-danger)' : mut.severity === 'uncertain' ? 'var(--gn-warning)' : 'var(--gn-success)', fontWeight: 'bold', background: mut.severity === 'pathogenic' ? 'color-mix(in srgb, var(--gn-danger) 15%, transparent)' : 'color-mix(in srgb, var(--gn-primary) 15%, transparent)', padding: '0 2px' }}>{mut.query}</span>
                               <span>{generateContext(mut.position).right}</span>
                             </div>
                           </div>
@@ -433,11 +434,11 @@ export function GenomeBrowser({ chromosomes, highlightPosition, showAllPins }: {
           <div className={styles.locusPanel}>
             <button className={styles.locusClose} onClick={() => setSelectedChrom(null)}>✕</button>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-              <span style={{ fontSize: '1.2rem' }}>🧬</span>
+              <span style={{ fontSize: '1.2rem' }}><Icon name="dna" /></span>
               <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--gn-white)' }}>Chromosome {selectedChrom.label}</h3>
             </div>
             <div style={{ background: 'var(--gn-bg)', border: `1px solid var(--gn-border-light-strong)`, borderRadius: '8px', padding: '1.5rem', textAlign: 'center' }}>
-              <span style={{ fontSize: '2rem', display: 'block', marginBottom: '0.5rem' }}>✅</span>
+              <span style={{ fontSize: '2rem', display: 'block', marginBottom: '0.5rem' }}><Icon name="check" /></span>
               <h4 style={{ margin: '0 0 0.5rem 0', color: 'var(--gn-success)' }}>No Variations Detected</h4>
               <p style={{ fontSize: '0.8rem', color: 'var(--gn-text-secondary)', margin: 0 }}>This chromosomal sequence perfectly matches the reference genome.</p>
             </div>

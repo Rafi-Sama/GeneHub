@@ -9,7 +9,7 @@
   font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
 }
 .spawnBtn:hover {
-  background: var(--gn-primary); color: #fff; border-color: var(--gn-primary);
+  background: var(--gn-primary); color: var(--gn-primary-ink); border-color: var(--gn-primary);
 }
 
 .pipelineList { 
@@ -26,7 +26,7 @@
   background: var(--gn-bg-glass-light); border: 1px solid var(--gn-border-light-strong);
   border-radius: 10px; padding: 0.85rem; transition: all 0.2s ease;
 }
-.pipelineCard:hover { border-color: rgba(16,185,129,0.3); }
+.pipelineCard:hover { border-color: color-mix(in srgb, var(--gn-primary) 30%, transparent); }
 .pipeTop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
 .pipeName { font-size: 0.78rem; font-weight: 600; color: var(--gn-white); }
 .pipeStatus { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -35,7 +35,7 @@
 @keyframes pipeGlow { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
 .pipeInfo { display: flex; justify-content: space-between; margin-top: 0.4rem; font-size: 0.65rem; }
 .pipeProgress { color: var(--gn-text-muted); font-weight: 600; }
-.pipeEta { color: #f59e0b; font-weight: 600; }
+.pipeEta { color: var(--gn-warning); font-weight: 600; }
 .pipeControls { display: flex; gap: 0.35rem; margin-top: 0.5rem; }
 .pipeCtrlBtn {
   background: var(--gn-bg-glass-strong); border: 1px solid var(--gn-border-light-strong);
@@ -43,9 +43,9 @@
   font-size: 0.75rem; display: flex; align-items: center; justify-content: center;
   cursor: pointer; transition: all 0.2s ease;
 }
-.pipeCtrlBtn:hover { border-color: #10b981; color: var(--gn-white); }
+.pipeCtrlBtn:hover { border-color: var(--gn-primary); color: var(--gn-white); }
 .pipeCtrlBtnDanger { composes: pipeCtrlBtn; }
-.pipeCtrlBtnDanger:hover { border-color: #f43f5e; color: #f43f5e; }
+.pipeCtrlBtnDanger:hover { border-color: var(--gn-danger); color: var(--gn-danger); }
 .stageDag { 
   display: flex; align-items: center; gap: 0; margin-top: 0.6rem; 
   overflow-x: auto; padding-bottom: 1.2rem; 
@@ -59,18 +59,18 @@
   width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
   border: 2px solid var(--gn-border-light-strong);
 }
-.stage_done { background: #10b981; border-color: #10b981; box-shadow: 0 0 5px rgba(16,185,129,0.4); }
-.stage_active { background: #3b82f6; border-color: #3b82f6; animation: stageActive 1.5s infinite; }
-@keyframes stageActive { 0%,100% { box-shadow: 0 0 4px #3b82f6; } 50% { box-shadow: 0 0 10px #3b82f6; } }
+.stage_done { background: var(--gn-primary); border-color: var(--gn-primary); box-shadow: 0 0 5px color-mix(in srgb, var(--gn-primary) 40%, transparent); }
+.stage_active { background: var(--gn-blue); border-color: var(--gn-blue); animation: stageActive 1.5s infinite; }
+@keyframes stageActive { 0%,100% { box-shadow: 0 0 4px var(--gn-blue); } 50% { box-shadow: 0 0 10px var(--gn-blue); } }
 .stage_pending { background: transparent; }
 .stageConnector {
   width: 45px; height: 2px; background: var(--gn-border-light-strong);
   position: relative; overflow: hidden; flex-shrink: 0;
 }
-.connectorDone { background: #10b981; }
+.connectorDone { background: var(--gn-primary); }
 .stageConnector::after {
   content: ""; position: absolute; top: 0; left: -45px; width: 45px; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(16,185,129,0.6), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gn-primary) 60%, transparent), transparent);
   animation: flowDash 1.5s infinite linear;
 }
 @keyframes flowDash { to { left: 45px; } }
@@ -88,8 +88,8 @@
   color: var(--gn-text-muted); text-transform: uppercase; background: var(--gn-bg-glass-strong);
   border-bottom: 1px solid var(--gn-border-light);
 }
-.pipeLogLine { padding: 0.3rem 0.6rem; font-family: monospace; font-size: 0.68rem; color: #10b981; border-bottom: 1px solid rgba(255,255,255,0.02); }
-.logError { color: #f43f5e; }
+.pipeLogLine { padding: 0.3rem 0.6rem; font-family: monospace; font-size: 0.68rem; color: var(--gn-primary); border-bottom: 1px solid color-mix(in srgb, var(--gn-text-primary) 2%, transparent); }
+.logError { color: var(--gn-danger); }
 .dataNodeMap { margin-top: 1rem; border-top: 1px solid var(--gn-border-light); padding-top: 0.85rem; flex-shrink: 0; }
 .dataNodeMap h3 { margin: 0 0 0.6rem; font-size: 0.75rem; color: var(--gn-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .nodeMapGfx {

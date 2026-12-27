@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { TEAM } from "../../collab-data";
 import { useCollabStats } from "@/hooks/useCollabStats";
 import styles from "./HypothesisDetail.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 interface ChatMessage {
   id:     number;
@@ -123,8 +124,8 @@ export default function HypothesisDetailPage({ params }: PageProps) {
   if (loading) {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", paddingBottom: "2rem" }}>
-        <div style={{ height: "36px", width: "200px", background: "rgba(255,255,255,0.06)", borderRadius: "8px", animation: "pulse 1.5s ease infinite" }} />
-        <div style={{ height: "200px", background: "rgba(255,255,255,0.03)", borderRadius: "16px", animation: "pulse 1.5s ease infinite" }} />
+        <div style={{ height: "36px", width: "200px", background: "color-mix(in srgb, var(--gn-text-primary) 6%, transparent)", borderRadius: "8px", animation: "pulse 1.5s ease infinite" }} />
+        <div style={{ height: "200px", background: "color-mix(in srgb, var(--gn-text-primary) 3%, transparent)", borderRadius: "16px", animation: "pulse 1.5s ease infinite" }} />
         <style>{`@keyframes pulse{0%,100%{opacity:0.5}50%{opacity:1}}`}</style>
       </div>
     );
@@ -133,7 +134,7 @@ export default function HypothesisDetailPage({ params }: PageProps) {
   if (notFound || !hypo) {
     return (
       <div className={styles.notFound}>
-        <span>🧬</span>
+        <span><Icon name="dna" /></span>
         <h2>Hypothesis not found</h2>
         <button onClick={() => router.back()}>← Go Back</button>
       </div>
@@ -150,13 +151,13 @@ export default function HypothesisDetailPage({ params }: PageProps) {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem" }}>
         <button
           onClick={() => router.back()}
-          style={{ display: "flex", alignItems: "center", gap: "0.5rem", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", fontSize: "0.8rem", fontWeight: 600, padding: "0.4rem 0.9rem", borderRadius: "8px", cursor: "pointer" }}
+          style={{ display: "flex", alignItems: "center", gap: "0.5rem", background: "color-mix(in srgb, var(--gn-text-primary) 5%, transparent)", border: "1px solid color-mix(in srgb, var(--gn-text-primary) 10%, transparent)", color: "#94a3b8", fontSize: "0.8rem", fontWeight: 600, padding: "0.4rem 0.9rem", borderRadius: "8px", cursor: "pointer" }}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="15 18 9 12 15 6"/></svg>
           Back to Collaboration
         </button>
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-          <span style={{ background: "rgba(16,185,129,0.1)", color: "#10b981", border: "1px solid rgba(16,185,129,0.3)", fontSize: "0.68rem", fontWeight: 700, padding: "0.2rem 0.6rem", borderRadius: "6px" }}>{hypo.id}</span>
+          <span style={{ background: "color-mix(in srgb, var(--gn-primary) 10%, transparent)", color: "#10b981", border: "1px solid color-mix(in srgb, var(--gn-primary) 30%, transparent)", fontSize: "0.68rem", fontWeight: 700, padding: "0.2rem 0.6rem", borderRadius: "6px" }}>{hypo.id}</span>
           <span style={{ background: "rgba(99,102,241,0.1)", color: "#818cf8", border: "1px solid rgba(99,102,241,0.25)", fontSize: "0.65rem", fontWeight: 700, padding: "0.2rem 0.55rem", borderRadius: "5px" }}>v{hypo.version}</span>
           <span style={{ background: `${confidenceColor}18`, color: confidenceColor, border: `1px solid ${confidenceColor}40`, fontSize: "0.65rem", fontWeight: 700, padding: "0.2rem 0.65rem", borderRadius: "999px" }}>{hypo.confidence}% Confidence</span>
         </div>
@@ -209,11 +210,11 @@ export default function HypothesisDetailPage({ params }: PageProps) {
             <div className={styles.metaRow}>
               <div className={styles.metaItem}>
                 <span className={styles.metaLabel}>Last Edited</span>
-                <span className={styles.metaValue}>✏️ {hypo.lastEdited}</span>
+                <span className={styles.metaValue}>{hypo.lastEdited}</span>
               </div>
               <div className={styles.metaItem}>
                 <span className={styles.metaLabel}>Comments</span>
-                <span className={styles.metaValue}>💬 {messages.length}</span>
+                <span className={styles.metaValue}>{messages.length}</span>
               </div>
               <div className={styles.metaItem}>
                 <span className={styles.metaLabel}>Collaborators</span>
@@ -224,7 +225,7 @@ export default function HypothesisDetailPage({ params }: PageProps) {
                       className={styles.avatar}
                       style={av !== "AI" ? { borderColor: getMemberColor(av), color: getMemberColor(av) } : {}}
                     >
-                      {av === "AI" ? "🤖" : av}
+                      {av === "AI" ? <Icon name="bot" size={14} /> : av}
                     </span>
                   ))}
                 </div>
@@ -295,7 +296,7 @@ export default function HypothesisDetailPage({ params }: PageProps) {
                   className={msg.isAI ? styles.chatAvatarAI : styles.chatAvatar}
                   style={!msg.isAI ? { borderColor: getMemberColor(msg.author), color: getMemberColor(msg.author) } : {}}
                 >
-                  {msg.isAI ? "🤖" : msg.author}
+                  {msg.isAI ? <Icon name="bot" size={16} /> : msg.author}
                 </div>
                 <div className={msg.isAI ? styles.bubbleAI : styles.bubble}>
                   <p>{msg.text}</p>

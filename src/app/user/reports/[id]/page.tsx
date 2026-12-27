@@ -53,7 +53,7 @@ interface ReportData {
 
 const EN = {
   back: "← Back to Reports",
-  download: "📄 Download PDF",
+  download: "Download PDF",
   title: "GeneHub Clinical",
   date: "Report Date",
   id: "Report ID",
@@ -91,7 +91,7 @@ const EN = {
 
 const BN = {
   back: "← রিপোর্টে ফিরে যান",
-  download: "📄 পিডিএফ ডাউনলোড করুন",
+  download: "পিডিএফ ডাউনলোড করুন",
   title: "জিনহাব ক্লিনিক্যাল",
   date: "রিপোর্টের তারিখ",
   id: "রিপোর্ট আইডি",
@@ -185,7 +185,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
     return (
       <div className={styles.page}>
         <div style={{ display: "flex", justifyContent: "center", padding: "8rem" }}>
-          <div style={{ width: 40, height: 40, border: '3px solid rgba(16, 185, 129, 0.1)', borderLeftColor: '#10b981', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
+          <div style={{ width: 40, height: 40, border: '3px solid color-mix(in srgb, var(--gn-primary) 10%, transparent)', borderLeftColor: '#10b981', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
           <style>{`@keyframes spin { 100% { transform: rotate(360deg); } }`}</style>
         </div>
       </div>
@@ -196,7 +196,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
     return (
       <div className={styles.page}>
         <Link href="/user/reports" className={styles.back}>{d.back}</Link>
-        <div style={{ padding: "2rem", color: "var(--gn-danger)", background: "rgba(244,63,94,0.1)", borderRadius: "8px" }}>
+        <div style={{ padding: "2rem", color: "var(--gn-danger)", background: "color-mix(in srgb, var(--gn-danger) 10%, transparent)", borderRadius: "8px" }}>
           <h2>{d.errTitle}</h2>
           <p>{error || d.errDesc}</p>
         </div>

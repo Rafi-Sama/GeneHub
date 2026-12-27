@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./PresenceHeader.module.css";
 import { TeamMember } from "../collab-data";
+import { Icon } from "@/components/ui/Icon";
 
 interface Props {
   members: TeamMember[];
@@ -100,7 +101,7 @@ export default function PresenceHeader({ members, alertCount, onToggleAlerts, on
             title={`Chat with ${member.name}`}
           >
             <span className={styles.memberAvatar}>
-              {member.id === "AI" ? "🤖" : (member.initials || member.name.substring(0, 2).toUpperCase())}
+              {member.id === "AI" ? <Icon name="bot" size={16} /> : (member.initials || member.name.substring(0, 2).toUpperCase())}
             </span>
             <span className={`${styles.statusDot} ${styles[`status_${member.status}`]}`} />
             {member.typing && <span className={styles.typingRing} />}

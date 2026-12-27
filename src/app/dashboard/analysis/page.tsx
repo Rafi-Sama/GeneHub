@@ -3,15 +3,16 @@
 import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import styles from "./page.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 const CATEGORY_ICONS: Record<string, string> = {
-  Pharmacogenomic: "💊",
-  Oncology: "🔬",
-  Neurology: "🧠",
-  Hematology: "🩸",
-  "Drug Resistance": "⚠️",
-  "Functional Domain": "🧬",
-  Genomic: "🔗",
+  Pharmacogenomic: "pill",
+  Oncology: "microscope",
+  Neurology: "brain",
+  Hematology: "blood",
+  "Drug Resistance": "alert",
+  "Functional Domain": "dna",
+  Genomic: "link",
 };
 
 const SEVERITY_LABELS: Record<string, string> = { high: "HIGH", medium: "MED", low: "LOW" };
@@ -117,7 +118,7 @@ export default function AnalysisPage() {
       else if (region !== "Intergenic") category = "Functional Domain";
 
       const impact = isDrSite
-        ? `⚠️ Known drug-resistance site at position ${m.position} (${region}). Clinical correlation required.`
+        ? `Known drug-resistance site at position ${m.position} (${region}). Clinical correlation required.`
         : m.in_functional_domain
           ? `Variant in ${region} gene region. ${m.type} at codon position ${m.codon_position}. AI confidence: ${(confidence * 100).toFixed(0)}%.`
           : `${m.type} in intergenic region at position ${m.position}. Likely low functional impact. AI confidence: ${(confidence * 100).toFixed(0)}%.`;
@@ -152,7 +153,7 @@ export default function AnalysisPage() {
       else if (indelRegion !== "Intergenic") indelCategory = "Functional Domain";
 
       const indelImpact = indelDrSite
-        ? `⚠️ Indel at known drug-resistance site ${m.position} (${indelRegion}). Clinical review required.`
+        ? `Indel at known drug-resistance site ${m.position} (${indelRegion}). Clinical review required.`
         : `${indelType} in ${indelRegion} at position ${m.position}. AI confidence: ${(indelConfidence * 100).toFixed(0)}%.`;
 
       return {
@@ -259,7 +260,7 @@ export default function AnalysisPage() {
   if (loading) {
     return (
       <div className={styles.container} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '80vh'}}>
-        <div style={{width: 60, height: 60, border: '4px solid rgba(16, 185, 129, 0.1)', borderLeftColor: '#10b981', borderRadius: '50%', animation: 'spin 1s linear infinite'}} />
+        <div style={{width: 60, height: 60, border: '4px solid color-mix(in srgb, var(--gn-primary) 10%, transparent)', borderLeftColor: '#10b981', borderRadius: '50%', animation: 'spin 1s linear infinite'}} />
         <h2 style={{marginTop: '2rem', color: '#10b981', letterSpacing: '0.1em'}}>SCANNING MOLECULAR DATA...</h2>
         <p style={{color: '#888', marginTop: '0.5rem'}}>Passing sequences through the Python Alignment Engine</p>
         <style>{`@keyframes spin { 100% { transform: rotate(360deg); } }`}</style>
@@ -283,23 +284,24 @@ export default function AnalysisPage() {
     const isFriendly = isMissing || isDismissed;
 
     return (
-      <div className={styles.container} style={{padding: '5rem', textAlign: 'center'}}>
-        <h2 style={{color: isFriendly ? 'var(--gn-warning)' : '#ef4444'}}>
-          {isMissing ? "Action Required" : isDismissed ? "Dashboard Ready" : "Analysis System Failure"}
+      <div className="emptyState" data-tone={isFriendly ? undefined : "danger"}>
+        <span className="emptyIcon"><Icon name={isFriendly ? "upload" : "alert"} size={24} /></span>
+        <h2>
+          {isMissing ? "Upload a sequence to analyse" : isDismissed ? "Dashboard ready" : "Analysis failed"}
         </h2>
-        <p style={{color: '#888', marginTop: '1rem', marginBottom: '2rem'}}>
-          {isDismissed ? "No active analysis. Please upload new genomic data to begin." : error}
+        <p>
+          {isMissing ? "Mutation analysis needs a local upload or a referenced NCBI link." : isDismissed ? "No active analysis. Upload new genomic data to begin." : error}
         </p>
         
-        <div style={{display: 'flex', gap: '1rem', justifyContent: 'center'}}>
-          <a href="/dashboard/upload" style={{display: 'inline-block', padding: '1rem 2rem', background: 'var(--gn-primary)', color: 'black', fontWeight: 'bold', borderRadius: '8px', textDecoration: 'none'}}>
+        <div className="emptyActions">
+          <a href="/dashboard/upload" className="buttonPrimary">
             {isMissing || isDismissed ? "Go to Upload Station" : "Upload Different File"}
           </a>
           
           {!isFriendly && currentComparisonId && (
             <button 
               onClick={handleDismiss} 
-              style={{padding: '1rem 2rem', background: 'transparent', color: '#888', border: '1px solid #333', fontWeight: 'bold', borderRadius: '8px', cursor: 'pointer', outline: 'none'}}
+              className="buttonSecondary"
             >
               Dismiss Error
             </button>
@@ -334,7 +336,7 @@ export default function AnalysisPage() {
                   <div style={{display: 'flex', alignItems: 'center'}}>
                     <span style={{
                       fontSize: '0.75rem', fontWeight: '800', letterSpacing: '0.05em', textTransform: 'uppercase', padding: '0.3rem 0.6rem', borderRadius: '4px',
-                      background: h.status === 'completed' ? 'rgba(16, 185, 129, 0.1)' : 'rgba(244, 63, 94, 0.1)',
+                      background: h.status === 'completed' ? 'color-mix(in srgb, var(--gn-primary) 10%, transparent)' : 'color-mix(in srgb, var(--gn-danger) 10%, transparent)',
                       color: h.status === 'completed' ? 'var(--gn-success)' : 'var(--gn-danger)'
                     }}>
                       {h.status}
@@ -399,10 +401,8 @@ export default function AnalysisPage() {
         <div className={styles.headerTopRow}>
           {/* Left: Title + Subtitle + Button */}
           <div className={styles.titleArea}>
-            <div className={styles.eyebrow}>
-              <span>🔬 {analysisInfo?.organism ? `${analysisInfo.organism.toUpperCase()} DETECTED` : 'VARIANT ANALYSIS MODULE'}</span>
-            </div>
             <h1 className={styles.title}>Mutation Analysis</h1>
+            {analysisInfo?.organism && <p className={styles.organismTag}>{analysisInfo.organism} detected</p>}
             <p style={{ color: 'var(--gn-text-secondary)', fontSize: '0.9rem', margin: 0, lineHeight: 1.5 }}>
               Review identified variants, severity classifications, and AI-based clinical impacts for the analyzed {analysisInfo?.organism ? <strong style={{color: 'var(--gn-white)'}}>{analysisInfo.organism}</strong> : 'genomic'} sequence.
             </p>
@@ -426,7 +426,7 @@ export default function AnalysisPage() {
                 alignItems: 'center',
                 gap: '0.5rem',
               }}
-              onMouseOver={(e) => { e.currentTarget.style.background = 'rgba(16, 185, 129, 0.12)'; e.currentTarget.style.boxShadow = '0 0 16px rgba(16,185,129,0.2)'; }}
+              onMouseOver={(e) => { e.currentTarget.style.background = 'color-mix(in srgb, var(--gn-primary) 12%, transparent)'; e.currentTarget.style.boxShadow = '0 0 16px color-mix(in srgb, var(--gn-primary) 20%, transparent)'; }}
               onMouseOut={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.boxShadow = 'none'; }}
             >
               {showHistoryView ? (
@@ -466,7 +466,7 @@ export default function AnalysisPage() {
                 <span className={styles.kpiNum}>{lowCount}</span>
                 <span className={styles.kpiLbl}>Low Risk</span>
               </div>
-              <div className={`${styles.kpiBubble}`} style={{borderColor: '#f59e0b', background: 'rgba(245,158,11,0.05)'}}>
+              <div className={`${styles.kpiBubble}`} style={{borderColor: '#f59e0b', background: 'color-mix(in srgb, var(--gn-warning) 5%, transparent)'}}>
                 <span className={styles.kpiNum} style={{color: '#f59e0b'}}>{drCount}</span>
                 <span className={styles.kpiLbl}>Drug Resist.</span>
               </div>
@@ -478,16 +478,16 @@ export default function AnalysisPage() {
       {!showHistoryView && (
         <details className={styles.guideSection} style={{ marginBottom: '1.5rem' }}>
           <summary className={styles.guideSummary}>
-            <span>🧪</span> Quick Reference — Key Genomic Terms Explained
+            <span><Icon name="flask" /></span> Quick Reference — Key Genomic Terms Explained
             <span style={{ marginLeft: 'auto', fontSize: '0.75rem', color: 'var(--gn-text-muted)', fontWeight: 400 }}>Click to expand / collapse</span>
           </summary>
           <div className={styles.guideGrid}>
 
             <div className={styles.guideItem} style={{ borderTop: '3px solid #10b981' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '1.4rem' }}>🔤</span>
+                <span style={{ fontSize: '1.4rem' }}><Icon name="type" /></span>
                 <strong style={{ color: '#10b981', fontSize: '0.95rem' }}>SNP</strong>
-                <span style={{ fontSize: '0.72rem', color: 'var(--gn-text-muted)', background: 'rgba(16,185,129,0.1)', padding: '1px 7px', borderRadius: '999px', border: '1px solid rgba(16,185,129,0.25)' }}>Single Nucleotide Polymorphism</span>
+                <span style={{ fontSize: '0.72rem', color: 'var(--gn-text-muted)', background: 'color-mix(in srgb, var(--gn-primary) 10%, transparent)', padding: '1px 7px', borderRadius: '999px', border: '1px solid color-mix(in srgb, var(--gn-primary) 25%, transparent)' }}>Single Nucleotide Polymorphism</span>
               </div>
               <p style={{ margin: 0, color: 'var(--gn-text-secondary)', fontSize: '0.85rem', lineHeight: 1.6 }}>
                 A change in <strong style={{ color: 'var(--gn-white)' }}>one single letter</strong> of the DNA code — like a typo in a sentence. Very common, but can affect how a gene works.
@@ -502,9 +502,9 @@ export default function AnalysisPage() {
 
             <div className={styles.guideItem} style={{ borderTop: '3px solid #f59e0b' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '1.4rem' }}>✂️</span>
+                <span style={{ fontSize: '1.4rem' }}><Icon name="scissors" /></span>
                 <strong style={{ color: '#f59e0b', fontSize: '0.95rem' }}>Indel</strong>
-                <span style={{ fontSize: '0.72rem', color: 'var(--gn-text-muted)', background: 'rgba(245,158,11,0.1)', padding: '1px 7px', borderRadius: '999px', border: '1px solid rgba(245,158,11,0.25)' }}>Insertion / Deletion</span>
+                <span style={{ fontSize: '0.72rem', color: 'var(--gn-text-muted)', background: 'color-mix(in srgb, var(--gn-warning) 10%, transparent)', padding: '1px 7px', borderRadius: '999px', border: '1px solid color-mix(in srgb, var(--gn-warning) 25%, transparent)' }}>Insertion / Deletion</span>
               </div>
               <p style={{ margin: 0, color: 'var(--gn-text-secondary)', fontSize: '0.85rem', lineHeight: 1.6 }}>
                 DNA letters that were <strong style={{ color: 'var(--gn-white)' }}>added or removed</strong>. Even one missing letter can shift how the entire gene is read and may greatly alter the resulting protein.
@@ -517,7 +517,7 @@ export default function AnalysisPage() {
 
             <div className={styles.guideItem} style={{ borderTop: '3px solid #818cf8' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '1.4rem' }}>🔀</span>
+                <span style={{ fontSize: '1.4rem' }}><Icon name="shuffle" /></span>
                 <strong style={{ color: '#818cf8', fontSize: '0.95rem' }}>Transition / Transversion</strong>
               </div>
               <p style={{ margin: 0, color: 'var(--gn-text-secondary)', fontSize: '0.85rem', lineHeight: 1.6 }}>
@@ -527,20 +527,20 @@ export default function AnalysisPage() {
 
             <div className={styles.guideItem} style={{ borderTop: '3px solid #22d3ee' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '1.4rem' }}>🧬</span>
+                <span style={{ fontSize: '1.4rem' }}><Icon name="dna" /></span>
                 <strong style={{ color: '#22d3ee', fontSize: '0.95rem' }}>Functional Domain</strong>
               </div>
               <p style={{ margin: 0, color: 'var(--gn-text-secondary)', fontSize: '0.85rem', lineHeight: 1.6 }}>
                 An <strong style={{ color: 'var(--gn-white)' }}>important working region</strong> of the genome — like the engine of a car. Mutations here are more likely to have a real, clinically significant effect.
               </p>
               <div style={{ marginTop: '0.6rem', fontSize: '0.75rem', color: '#22d3ee', background: 'rgba(34,211,238,0.07)', padding: '4px 8px', borderRadius: '4px', display: 'inline-block' }}>
-                ⚠️ Variants here are flagged with higher attention
+                Variants here are flagged with higher attention
               </div>
             </div>
 
             <div className={styles.guideItem} style={{ borderTop: '3px solid #64748b' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '1.4rem' }}>🔗</span>
+                <span style={{ fontSize: '1.4rem' }}><Icon name="link" /></span>
                 <strong style={{ color: '#94a3b8', fontSize: '0.95rem' }}>Intergenic Region</strong>
               </div>
               <p style={{ margin: 0, color: 'var(--gn-text-secondary)', fontSize: '0.85rem', lineHeight: 1.6 }}>
@@ -550,7 +550,7 @@ export default function AnalysisPage() {
 
             <div className={styles.guideItem} style={{ borderTop: '3px solid #f87171', background: 'rgba(248,113,113,0.04)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '1.4rem' }}>🚦</span>
+                <span style={{ fontSize: '1.4rem' }}><Icon name="traffic" /></span>
                 <strong style={{ color: '#f87171', fontSize: '0.95rem' }}>Severity Levels</strong>
               </div>
               <p style={{ margin: 0, color: 'var(--gn-text-secondary)', fontSize: '0.85rem', lineHeight: 1.6 }}>
@@ -558,7 +558,7 @@ export default function AnalysisPage() {
               </p>
               <div style={{ marginTop: '0.7rem', display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.82rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span style={{ background: 'rgba(244,63,94,0.15)', color: '#f87171', padding: '2px 10px', borderRadius: '999px', fontSize: '0.7rem', fontWeight: 700, border: '1px solid rgba(244,63,94,0.3)' }}>HIGH</span>
+                  <span style={{ background: 'color-mix(in srgb, var(--gn-danger) 15%, transparent)', color: '#f87171', padding: '2px 10px', borderRadius: '999px', fontSize: '0.7rem', fontWeight: 700, border: '1px solid color-mix(in srgb, var(--gn-danger) 30%, transparent)' }}>HIGH</span>
                   <span style={{ color: 'var(--gn-text-secondary)' }}>Potentially dangerous — needs immediate review</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -566,7 +566,7 @@ export default function AnalysisPage() {
                   <span style={{ color: 'var(--gn-text-secondary)' }}>Worth monitoring — may have moderate effects</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span style={{ background: 'rgba(16,185,129,0.15)', color: '#10b981', padding: '2px 10px', borderRadius: '999px', fontSize: '0.7rem', fontWeight: 700, border: '1px solid rgba(16,185,129,0.3)' }}>LOW</span>
+                  <span style={{ background: 'color-mix(in srgb, var(--gn-primary) 15%, transparent)', color: '#10b981', padding: '2px 10px', borderRadius: '999px', fontSize: '0.7rem', fontWeight: 700, border: '1px solid color-mix(in srgb, var(--gn-primary) 30%, transparent)' }}>LOW</span>
                   <span style={{ color: 'var(--gn-text-secondary)' }}>Likely harmless — common or in non-critical regions</span>
                 </div>
               </div>
@@ -606,7 +606,7 @@ export default function AnalysisPage() {
                 <div style={{display: 'flex', alignItems: 'center'}}>
                   <span style={{
                     fontSize: '0.75rem', fontWeight: '800', letterSpacing: '0.05em', textTransform: 'uppercase', padding: '0.3rem 0.6rem', borderRadius: '4px',
-                    background: h.status === 'completed' ? 'rgba(16, 185, 129, 0.1)' : 'rgba(244, 63, 94, 0.1)',
+                    background: h.status === 'completed' ? 'color-mix(in srgb, var(--gn-primary) 10%, transparent)' : 'color-mix(in srgb, var(--gn-danger) 10%, transparent)',
                     color: h.status === 'completed' ? 'var(--gn-success)' : 'var(--gn-danger)'
                   }}>
                     {h.status}
@@ -631,7 +631,7 @@ export default function AnalysisPage() {
                         background: variantTab === "snps" ? 'var(--gn-primary)' : 'transparent',
                         color: variantTab === "snps" ? '#000' : 'var(--gn-text-muted)'
                       }}
-                      onMouseOver={(e) => { if (variantTab !== "snps") { e.currentTarget.style.background = 'rgba(16, 185, 129, 0.15)'; e.currentTarget.style.color = 'var(--gn-primary)'; e.currentTarget.style.boxShadow = '0 0 12px rgba(16,185,129,0.2)'; }}}
+                      onMouseOver={(e) => { if (variantTab !== "snps") { e.currentTarget.style.background = 'color-mix(in srgb, var(--gn-primary) 15%, transparent)'; e.currentTarget.style.color = 'var(--gn-primary)'; e.currentTarget.style.boxShadow = '0 0 12px color-mix(in srgb, var(--gn-primary) 20%, transparent)'; }}}
                       onMouseOut={(e) => { if (variantTab !== "snps") { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--gn-text-muted)'; e.currentTarget.style.boxShadow = 'none'; }}}
                     >SNPs ({mutations.length})</button>
                     <button
@@ -640,7 +640,7 @@ export default function AnalysisPage() {
                         background: variantTab === "indels" ? '#f59e0b' : 'transparent',
                         color: variantTab === "indels" ? '#000' : 'var(--gn-text-muted)'
                       }}
-                      onMouseOver={(e) => { if (variantTab !== "indels") { e.currentTarget.style.background = 'rgba(245, 158, 11, 0.15)'; e.currentTarget.style.color = '#f59e0b'; e.currentTarget.style.boxShadow = '0 0 12px rgba(245,158,11,0.2)'; }}}
+                      onMouseOver={(e) => { if (variantTab !== "indels") { e.currentTarget.style.background = 'color-mix(in srgb, var(--gn-warning) 15%, transparent)'; e.currentTarget.style.color = '#f59e0b'; e.currentTarget.style.boxShadow = '0 0 12px color-mix(in srgb, var(--gn-warning) 20%, transparent)'; }}}
                       onMouseOut={(e) => { if (variantTab !== "indels") { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--gn-text-muted)'; e.currentTarget.style.boxShadow = 'none'; }}}
                     >Indels ({indels.length})</button>
                   </div>
@@ -688,7 +688,7 @@ export default function AnalysisPage() {
                         <td><code className={styles.code} style={{color: '#f87171'}}>{mut.variant}</code></td>
                         <td>
                           <span className={styles.categoryPill}>
-                            {CATEGORY_ICONS[mut.category] ?? '🔗'} {mut.functional_region}
+                            <Icon name={CATEGORY_ICONS[mut.category] ?? 'link'} size={13} /> {mut.functional_region}
                           </span>
                         </td>
                         <td>
@@ -728,7 +728,7 @@ export default function AnalysisPage() {
                         <td><span className={styles.geneLabel}>pos.{indel.position}</span></td>
                         <td><code className={styles.code} style={{color: indel.type === 'Insertion' ? '#34d399' : '#f87171'}}>{indel.type}</code></td>
                         <td><code className={styles.code}>{indel.base}</code></td>
-                        <td><span className={styles.categoryPill}>🧬 {indel.functional_region}</span></td>
+                        <td><span className={styles.categoryPill}>{indel.functional_region}</span></td>
                         <td>
                           <div style={{display:'flex', alignItems:'center', gap:'0.4rem'}}>
                             <div style={{width:40, height:5, background:'#1e293b', borderRadius:3, overflow:'hidden'}}>
@@ -762,17 +762,17 @@ export default function AnalysisPage() {
                  </div>
                  
                  <div style={{display: 'flex', flexDirection: 'column', gap: '0.6rem'}}>
-                    <div style={{display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '0.4rem'}}>
+                    <div style={{display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid color-mix(in srgb, var(--gn-text-primary) 5%, transparent)', paddingBottom: '0.4rem'}}>
                       <span style={{color: 'var(--gn-text-muted)', fontSize: '0.8rem'}}>Ts/Tv Ratio</span>
                       <span style={{color: parseFloat(tsTvRatio) > 2.0 ? 'var(--gn-success)' : 'var(--gn-warning)', fontWeight: 700, fontSize: '0.8rem'}} title="Expected ~2.1 for WGS">
                         {tsTvRatio}
                       </span>
                     </div>
-                    <div style={{display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '0.4rem'}}>
+                    <div style={{display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid color-mix(in srgb, var(--gn-text-primary) 5%, transparent)', paddingBottom: '0.4rem'}}>
                       <span style={{color: 'var(--gn-text-muted)', fontSize: '0.8rem'}}>Mutations / kb</span>
                       <span style={{color: 'var(--gn-text-secondary)', fontSize: '0.8rem'}}>{mutFreq}</span>
                     </div>
-                    <div style={{display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '0.4rem'}}>
+                    <div style={{display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid color-mix(in srgb, var(--gn-text-primary) 5%, transparent)', paddingBottom: '0.4rem'}}>
                       <span style={{color: 'var(--gn-text-muted)', fontSize: '0.8rem'}}>Indel Bias (Ins/Del)</span>
                       <span style={{color: 'var(--gn-text-secondary)', fontSize: '0.8rem'}}>{indelRatio}</span>
                     </div>
@@ -788,7 +788,7 @@ export default function AnalysisPage() {
               <section className={styles.detailCard}>
                 <div className={styles.detailTopBar}>
                   <span className={styles.categoryTag}>
-                    {CATEGORY_ICONS[selectedGene.category]} {selectedGene.category}
+                    <Icon name={CATEGORY_ICONS[selectedGene.category]} size={14} /> {selectedGene.category}
                   </span>
                   <span className={`${styles.severityBadge} ${styles[`badge_${selectedGene.severity}`]}`}>
                     {SEVERITY_LABELS[selectedGene.severity]}
@@ -825,16 +825,16 @@ export default function AnalysisPage() {
                 {selectedGene.raw.ai_explanation && (
                   <div style={{
                     marginTop: '1rem',
-                    background: 'rgba(6, 182, 212, 0.04)',
-                    border: '1px solid rgba(6, 182, 212, 0.18)',
+                    background: 'color-mix(in srgb, var(--gn-blue) 4%, transparent)',
+                    border: '1px solid color-mix(in srgb, var(--gn-blue) 18%, transparent)',
                     borderRadius: '8px',
                     padding: '1rem',
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem' }}>
                       <span style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--gn-primary)' }}>
-                        🧠 AI Pathogenicity Explanation
+                        AI Pathogenicity Explanation
                       </span>
-                      <span style={{ fontSize: '0.6rem', color: 'var(--gn-text-muted)', background: 'rgba(6,182,212,0.1)', padding: '1px 6px', borderRadius: 4 }}>
+                      <span style={{ fontSize: '0.6rem', color: 'var(--gn-text-muted)', background: 'color-mix(in srgb, var(--gn-blue) 10%, transparent)', padding: '1px 6px', borderRadius: 4 }}>
                         Tree Interpreter + ESM-2
                       </span>
                     </div>
@@ -853,17 +853,17 @@ export default function AnalysisPage() {
                           .sort(([, a], [, b]) => b - a)
                           .map(([feature, pct]) => {
                             const barColor = pct >= 40
-                              ? 'rgba(244,63,94,0.85)'
+                              ? 'color-mix(in srgb, var(--gn-danger) 85%, transparent)'
                               : pct >= 20
                               ? 'rgba(251,191,36,0.85)'
-                              : 'rgba(6,182,212,0.7)';
+                              : 'color-mix(in srgb, var(--gn-blue) 70%, transparent)';
                             return (
                               <div key={feature}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.2rem' }}>
                                   <span style={{ fontSize: '0.68rem', color: 'var(--gn-text-muted)' }}>{feature}</span>
                                   <span style={{ fontSize: '0.68rem', color: 'var(--gn-text-secondary)', fontWeight: 600 }}>{pct}%</span>
                                 </div>
-                                <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 4, overflow: 'hidden' }}>
+                                <div style={{ width: '100%', height: 6, background: 'color-mix(in srgb, var(--gn-text-primary) 6%, transparent)', borderRadius: 4, overflow: 'hidden' }}>
                                   <div style={{
                                     width: `${pct}%`,
                                     height: '100%',
@@ -884,7 +884,7 @@ export default function AnalysisPage() {
 
                 {selectedGene.severity === "high" && (
                   <div className={styles.urgentAlert}>
-                    <span>⚠️</span>
+                    <span><Icon name="alert" /></span>
                     <span>Immediate clinical review recommended for this variant.</span>
                   </div>
                 )}
@@ -898,7 +898,7 @@ export default function AnalysisPage() {
                     <div style={{ display: 'flex', color: '#888' }}>
                       <span style={{ width: '40px', color: '#555' }}>REF:</span>
                       <span>{generateContext(selectedGene.raw.position).left}</span>
-                      <span style={{ color: 'var(--gn-blue)', fontWeight: 'bold', background: 'rgba(59,130,246,0.15)', padding: '0 2px' }}>{selectedGene.raw.reference}</span>
+                      <span style={{ color: 'var(--gn-blue)', fontWeight: 'bold', background: 'color-mix(in srgb, var(--gn-blue) 15%, transparent)', padding: '0 2px' }}>{selectedGene.raw.reference}</span>
                       <span>{generateContext(selectedGene.raw.position).right}</span>
                     </div>
                     <div style={{ display: 'flex', color: '#888' }}>
@@ -907,7 +907,7 @@ export default function AnalysisPage() {
                       <span style={{ 
                         color: selectedGene.severity === 'pathogenic' ? 'var(--gn-danger)' : selectedGene.severity === 'medium' ? 'var(--gn-warning)' : 'var(--gn-success)', 
                         fontWeight: 'bold', 
-                        background: selectedGene.severity === 'pathogenic' ? 'rgba(244,63,94,0.15)' : 'rgba(16,185,129,0.15)', 
+                        background: selectedGene.severity === 'pathogenic' ? 'color-mix(in srgb, var(--gn-danger) 15%, transparent)' : 'color-mix(in srgb, var(--gn-primary) 15%, transparent)', 
                         padding: '0 2px' 
                       }}>
                         {selectedGene.raw.query}

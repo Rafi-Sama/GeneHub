@@ -10,7 +10,7 @@
   padding: 2.5rem 1.5rem;
   background: rgba(4, 6, 12, 0.4);
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid color-mix(in srgb, var(--gn-text-primary) 5%, transparent);
   box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
   overflow: hidden;
 }
@@ -130,20 +130,21 @@
 }
 
 .locusPanel {
-  background: rgba(10, 18, 38, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  background: var(--gn-bg-glass-strong);
+  border: 1px solid var(--gn-surface-border-strong);
+  border-radius: var(--border-radius-lg);
   padding: 1.5rem;
   width: 320px;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 0 1px rgba(255, 255, 255, 0.2);
+  backdrop-filter: var(--gn-blur-lg);
+  -webkit-backdrop-filter: var(--gn-blur-lg);
+  box-shadow: var(--shadow-popover);
 }
 
 .locusClose {
   position: absolute;
   top: 1rem;
   right: 1rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--gn-text-primary) 5%, transparent);
   border: none;
   color: var(--gn-text-muted);
   cursor: pointer;
@@ -158,7 +159,7 @@
 }
 
 .locusClose:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--gn-text-primary) 15%, transparent);
   color: var(--gn-white);
 }
 
@@ -181,7 +182,7 @@
 }
 
 .variantList::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--gn-text-primary) 15%, transparent);
   border-radius: 99px;
 }
 

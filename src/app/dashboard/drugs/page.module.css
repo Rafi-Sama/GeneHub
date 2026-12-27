@@ -44,8 +44,8 @@
   border-bottom: 1px solid var(--gn-border-light-strong);
 }
 
-.actionBtn { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(16,185,129,0.1); color: var(--gn-success); border: 1px solid rgba(16,185,129,0.3); padding: 0.55rem 1.1rem; border-radius: 8px; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: all 0.18s ease; white-space: nowrap; flex-shrink: 0; }
-.actionBtn:hover { background: rgba(16,185,129,0.18); transform: translateY(-1px); }
+.actionBtn { display: inline-flex; align-items: center; gap: 0.45rem; background: color-mix(in srgb, var(--gn-primary) 10%, transparent); color: var(--gn-success); border: 1px solid color-mix(in srgb, var(--gn-primary) 30%, transparent); padding: 0.55rem 1.1rem; border-radius: 8px; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: all 0.18s ease; white-space: nowrap; flex-shrink: 0; }
+.actionBtn:hover { background: color-mix(in srgb, var(--gn-primary) 18%, transparent); transform: translateY(-1px); }
 
 .headerContent {
   display: flex;
@@ -67,7 +67,7 @@
   gap: 0.4rem;
   border-radius: 999px;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   width: fit-content;
 }
@@ -76,7 +76,7 @@
   padding: 0.4rem 0.8rem;
   color: var(--gn-primary);
   background: var(--gn-primary-glow);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 25%, transparent);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -89,14 +89,14 @@
 
 .statusSuccess {
   color: var(--gn-success);
-  border-color: rgba(16, 185, 129, 0.3) !important;
-  background: rgba(16, 185, 129, 0.1) !important;
+  border-color: color-mix(in srgb, var(--gn-primary) 30%, transparent) !important;
+  background: color-mix(in srgb, var(--gn-primary) 10%, transparent) !important;
 }
 
 .statusWarning {
   color: var(--gn-warning);
-  border-color: rgba(234, 179, 8, 0.3) !important;
-  background: rgba(234, 179, 8, 0.09) !important;
+  border-color: color-mix(in srgb, var(--gn-warning) 30%, transparent) !important;
+  background: color-mix(in srgb, var(--gn-warning) 9%, transparent) !important;
 }
 
 .statusMuted {
@@ -125,11 +125,11 @@
 
 .title {
   margin: 0;
-  color: var(--gn-white);
-  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  color: var(--gn-text-primary);
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
   line-height: 1.05;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-weight: 650;
+  letter-spacing: -0.035em;
 }
 
 .subtitle {
@@ -183,7 +183,7 @@
   width: 3rem;
   height: 3rem;
   border-radius: 999px;
-  border: 3px solid rgba(16, 185, 129, 0.12);
+  border: 3px solid color-mix(in srgb, var(--gn-primary) 12%, transparent);
   border-top-color: var(--gn-primary);
   animation: spin 0.85s linear infinite;
   flex: 0 0 auto;
@@ -191,10 +191,9 @@
 
 /* ─── Alerts ─────────────────────────────────────────────────────────────── */
 
-.alertPanel { background: linear-gradient(135deg, rgba(244,63,94,0.07) 0%, rgba(234,179,8,0.04) 100%); border: 1px solid rgba(244,63,94,0.2); border-radius: 14px; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; position: relative; overflow: hidden; flex-wrap: wrap; }
-.alertPanel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gn-danger); border-radius: 4px; }
+.alertPanel { background: linear-gradient(135deg, color-mix(in srgb, var(--gn-danger) 9%, transparent) 0%, color-mix(in srgb, var(--gn-warning) 4%, transparent) 100%); backdrop-filter: var(--gn-blur-md); -webkit-backdrop-filter: var(--gn-blur-md); border: 1px solid var(--risk-high-border); border-radius: var(--border-radius-lg); padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; position: relative; overflow: hidden; flex-wrap: wrap; box-shadow: var(--gn-shadow-glass); }
 .alertLeft { display: flex; align-items: flex-start; gap: 1rem; flex: 1; }
-.alertIconBox { width: 40px; height: 40px; border-radius: 10px; background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.25); color: var(--gn-danger); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.alertIconBox { width: 40px; height: 40px; border-radius: 10px; background: color-mix(in srgb, var(--gn-danger) 10%, transparent); border: 1px solid color-mix(in srgb, var(--gn-danger) 25%, transparent); color: var(--gn-danger); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .alertLeft h3 { font-size: 0.9rem; font-weight: 700; color: var(--gn-white); margin: 0 0 0.25rem; }
 .alertLeft p { font-size: 0.82rem; color: var(--gn-text-secondary); margin: 0; line-height: 1.5; }
 .alertLeft strong { color: var(--gn-danger); }
@@ -210,14 +209,14 @@
 
 .alertDanger {
   color: var(--gn-danger);
-  border-color: rgba(244, 63, 94, 0.22) !important;
-  background: rgba(244, 63, 94, 0.07) !important;
+  border-color: color-mix(in srgb, var(--gn-danger) 22%, transparent) !important;
+  background: color-mix(in srgb, var(--gn-danger) 7%, transparent) !important;
 }
 
 .alertInfo {
   color: var(--gn-warning);
-  border-color: rgba(234, 179, 8, 0.2) !important;
-  background: rgba(234, 179, 8, 0.07) !important;
+  border-color: color-mix(in srgb, var(--gn-warning) 20%, transparent) !important;
+  background: color-mix(in srgb, var(--gn-warning) 7%, transparent) !important;
 }
 
 .alertDanger strong,
@@ -256,13 +255,13 @@
 }
 
 .retryButton {
-  border: 1px solid rgba(244, 63, 94, 0.35);
-  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid color-mix(in srgb, var(--gn-danger) 35%, transparent);
+  background: color-mix(in srgb, var(--gn-danger) 12%, transparent);
   color: var(--gn-danger);
   border-radius: 8px;
   padding: 0.5rem 0.9rem;
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 700;
   white-space: nowrap;
   flex: 0 0 auto;
   align-self: center;
@@ -271,7 +270,7 @@
 }
 
 .retryButton:hover {
-  background: rgba(244, 63, 94, 0.2);
+  background: color-mix(in srgb, var(--gn-danger) 20%, transparent);
 }
 
 /* ─── Insight strip ──────────────────────────────────────────────────────── */
@@ -346,7 +345,7 @@
 .searchField span {
   color: var(--gn-text-muted);
   font-size: 0.67rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -358,7 +357,7 @@
   border: 1px solid var(--gn-border-light-strong);
   border-radius: 9px;
   outline: none;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--gn-bg-soft);
   color: var(--gn-white);
   padding: 0.6rem 0.85rem;
   font-size: 0.875rem;
@@ -387,7 +386,7 @@
   min-height: 2rem;
   border: 1px solid var(--gn-border-light);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
+  background: color-mix(in srgb, var(--gn-text-primary) 3%, transparent);
   color: var(--gn-text-secondary);
   padding: 0.38rem 0.8rem;
   font-size: 0.74rem;
@@ -398,13 +397,13 @@
 
 .filterTag:hover {
   transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: color-mix(in srgb, var(--gn-text-primary) 16%, transparent);
   color: var(--gn-white);
 }
 
 .filterTagActive {
-  border-color: rgba(16, 185, 129, 0.4);
-  background: rgba(16, 185, 129, 0.15);
+  border-color: color-mix(in srgb, var(--gn-primary) 40%, transparent);
+  background: color-mix(in srgb, var(--gn-primary) 15%, transparent);
   color: var(--gn-success);
 }
 
@@ -456,14 +455,14 @@
 
 .headerSuccess .headerIcon {
   color: var(--gn-success);
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  background: color-mix(in srgb, var(--gn-primary) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 28%, transparent);
 }
 
 .headerDanger .headerIcon {
   color: var(--gn-danger);
-  background: rgba(244, 63, 94, 0.12);
-  border: 1px solid rgba(244, 63, 94, 0.28);
+  background: color-mix(in srgb, var(--gn-danger) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gn-danger) 28%, transparent);
 }
 
 .columnHeader h2 {
@@ -495,7 +494,6 @@
   gap: 0.7rem;
   text-align: left;
   border: 1px solid var(--gn-border-light);
-  border-left: 3px solid var(--gn-border-light);
   border-radius: 12px;
   background: var(--gn-bg-glass);
   color: inherit;
@@ -516,11 +514,11 @@
 }
 
 .cardSuccess {
-  border-left-color: var(--gn-success) !important;
+  border-color: var(--risk-low-border) !important;
 }
 
 .cardDanger {
-  border-left-color: var(--gn-danger) !important;
+  border-color: var(--risk-high-border) !important;
 }
 
 .cardTop {
@@ -542,7 +540,7 @@
   color: var(--gn-white);
   font-size: 1rem;
   line-height: 1.2;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0;
   overflow-wrap: anywhere;
 }
@@ -552,22 +550,22 @@
   display: inline-flex;
   width: fit-content;
   max-width: 100%;
-  border: 1px solid rgba(16, 185, 129, 0.24);
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 24%, transparent);
   border-radius: 6px;
-  background: rgba(16, 185, 129, 0.1);
+  background: color-mix(in srgb, var(--gn-primary) 10%, transparent);
   color: var(--gn-primary);
   padding: 0.18rem 0.42rem;
   font-size: 0.68rem;
   font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   overflow-wrap: anywhere;
   white-space: nowrap;
 }
 
 .geneTagDanger {
-  border-color: rgba(244, 63, 94, 0.24);
-  background: rgba(244, 63, 94, 0.1);
+  border-color: color-mix(in srgb, var(--gn-danger) 24%, transparent);
+  background: color-mix(in srgb, var(--gn-danger) 10%, transparent);
   color: var(--gn-danger);
 }
 
@@ -578,9 +576,9 @@
   flex-direction: column;
   align-items: center;
   gap: 0.06rem;
-  border: 1px solid rgba(16, 185, 129, 0.22);
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 22%, transparent);
   border-radius: 9px;
-  background: rgba(16, 185, 129, 0.1);
+  background: color-mix(in srgb, var(--gn-primary) 10%, transparent);
   padding: 0.4rem 0.5rem;
   flex: 0 0 auto;
 }
@@ -588,14 +586,14 @@
 .scoreBadge span {
   color: var(--gn-success);
   font-size: 1.2rem;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
 }
 
 .scoreBadge small {
   color: var(--gn-text-muted);
   font-size: 0.58rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -608,7 +606,7 @@
   border-radius: 8px;
   padding: 0.35rem 0.55rem;
   font-size: 0.65rem;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.15;
   text-transform: uppercase;
   flex: 0 0 auto;
@@ -623,14 +621,14 @@
 
 .sevHigh {
   color: var(--gn-danger);
-  border: 1px solid rgba(244, 63, 94, 0.28);
-  background: rgba(244, 63, 94, 0.11);
+  border: 1px solid color-mix(in srgb, var(--gn-danger) 28%, transparent);
+  background: color-mix(in srgb, var(--gn-danger) 11%, transparent);
 }
 
 .sevMedium {
   color: var(--gn-warning);
-  border: 1px solid rgba(234, 179, 8, 0.28);
-  background: rgba(234, 179, 8, 0.09);
+  border: 1px solid color-mix(in srgb, var(--gn-warning) 28%, transparent);
+  background: color-mix(in srgb, var(--gn-warning) 9%, transparent);
 }
 
 .drugNote {
@@ -660,7 +658,7 @@
 .metricRow strong {
   color: var(--gn-white);
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
   text-align: right;
 }
 
@@ -680,7 +678,7 @@
 }
 
 .metricFillSuccess {
-  background: linear-gradient(90deg, var(--gn-success), #34d399);
+  background: linear-gradient(90deg, var(--gn-success), var(--gn-primary-strong));
 }
 
 .metricFillDanger {
@@ -703,7 +701,7 @@
   border-radius: 5px;
   padding: 0.18rem 0.45rem;
   font-size: 0.62rem;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -713,8 +711,8 @@
 /* CPIC Level A — strong evidence (green) */
 .cpicA {
   color: var(--gn-success);
-  border-color: rgba(16, 185, 129, 0.3);
-  background: rgba(16, 185, 129, 0.1);
+  border-color: color-mix(in srgb, var(--gn-primary) 30%, transparent);
+  background: color-mix(in srgb, var(--gn-primary) 10%, transparent);
 }
 
 /* CPIC Level B — moderate evidence (blue) */
@@ -728,7 +726,7 @@
 .cpicC {
   color: var(--gn-text-muted);
   border-color: var(--gn-border-light);
-  background: rgba(255, 255, 255, 0.03);
+  background: color-mix(in srgb, var(--gn-text-primary) 3%, transparent);
 }
 
 /* FDA label indicator */
@@ -739,13 +737,13 @@
   border-radius: 5px;
   padding: 0.18rem 0.45rem;
   font-size: 0.62rem;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--gn-warning);
-  border: 1px solid rgba(234, 179, 8, 0.28);
-  background: rgba(234, 179, 8, 0.08);
+  border: 1px solid color-mix(in srgb, var(--gn-warning) 28%, transparent);
+  background: color-mix(in srgb, var(--gn-warning) 8%, transparent);
 }
 
 .fdaBadge svg {
@@ -775,14 +773,14 @@
   gap: 0.18rem;
   border: 1px solid var(--gn-border-light);
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.14);
+  background: var(--gn-bg-soft);
   padding: 0.5rem 0.65rem;
 }
 
 .dosingLabel {
   color: var(--gn-text-muted);
   font-size: 0.62rem;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -805,7 +803,7 @@
 .tag {
   border: 1px solid var(--gn-border-light);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
+  background: color-mix(in srgb, var(--gn-text-primary) 3%, transparent);
   color: var(--gn-text-muted);
   padding: 0.22rem 0.55rem;
   font-size: 0.7rem;
@@ -879,32 +877,38 @@
 .pathwayCard {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--gn-border-light);
-  border-radius: 10px;
-  background: linear-gradient(150deg, var(--gn-bg-glass-light), transparent);
-  /* Left accent stripe built into padding */
-  padding: 0.7rem 0.85rem 0.7rem 1rem;
-  transition: background 150ms ease;
+  border: 1px solid var(--gn-surface-border);
+  border-radius: var(--border-radius-md);
+  background: var(--gn-chip);
+  padding: 0.8rem 0.95rem;
+  box-shadow: var(--gn-rim);
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 
 .pathwayCard:hover {
-  background: var(--gn-bg-glass-hover);
+  background: var(--gn-chip-hover);
+  border-color: var(--gn-surface-border-strong);
 }
 
-.pathwayCard::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 3px;
-  background: var(--gn-text-muted);
-  border-radius: 3px 0 0 3px;
+.pathwayCardSuccess {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gn-success) 7%, transparent), var(--gn-chip));
+  border-color: var(--risk-low-border);
 }
-
-.pathwayCardSuccess::before { background: var(--gn-success); }
-.pathwayCardDanger::before  { background: var(--gn-danger); }
-.pathwayCardWarning::before { background: var(--gn-warning); }
-.pathwayCardRapid::before   { background: #a78bfa; }
-.pathwayCardMuted::before   { background: var(--gn-text-muted); }
+.pathwayCardDanger {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gn-danger) 7%, transparent), var(--gn-chip));
+  border-color: var(--risk-high-border);
+}
+.pathwayCardWarning {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gn-warning) 7%, transparent), var(--gn-chip));
+  border-color: var(--risk-moderate-border);
+}
+.pathwayCardRapid {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gn-purple) 7%, transparent), var(--gn-chip));
+  border-color: color-mix(in srgb, var(--gn-purple) 26%, transparent);
+}
+.pathwayCardMuted {
+  border-color: var(--gn-surface-border);
+}
 
 /* Header: enzyme code left, phenotype badge right */
 .pathwayHeader {
@@ -917,7 +921,7 @@
 .pathwayHeader strong {
   color: var(--gn-white);
   font-size: 0.92rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: 0.01em;
 }
@@ -929,7 +933,7 @@
   border-radius: 5px;
   padding: 0.17rem 0.42rem;
   font-size: 0.58rem;
-  font-weight: 900;
+  font-weight: 700;
   text-align: center;
   text-transform: uppercase;
   white-space: nowrap;
@@ -940,20 +944,20 @@
 
 .phenotypeNormal {
   color: var(--gn-success);
-  border: 1px solid rgba(16, 185, 129, 0.28);
-  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 28%, transparent);
+  background: color-mix(in srgb, var(--gn-primary) 10%, transparent);
 }
 
 .phenotypeDanger {
   color: var(--gn-danger);
-  border: 1px solid rgba(244, 63, 94, 0.28);
-  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid color-mix(in srgb, var(--gn-danger) 28%, transparent);
+  background: color-mix(in srgb, var(--gn-danger) 10%, transparent);
 }
 
 .phenotypeWarning {
   color: var(--gn-warning);
-  border: 1px solid rgba(234, 179, 8, 0.28);
-  background: rgba(234, 179, 8, 0.09);
+  border: 1px solid color-mix(in srgb, var(--gn-warning) 28%, transparent);
+  background: color-mix(in srgb, var(--gn-warning) 9%, transparent);
 }
 
 .phenotypeRapid {
@@ -1038,7 +1042,7 @@
   justify-content: center;
   border: 1px solid var(--gn-border-light);
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, var(--gn-text-primary) 4%, transparent);
   color: var(--gn-text-secondary);
   cursor: pointer;
   transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
@@ -1048,7 +1052,7 @@
 .closeBtn:focus-visible {
   color: var(--gn-white);
   border-color: var(--gn-border-light-strong);
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--gn-text-primary) 8%, transparent);
 }
 
 .closeBtn svg {
@@ -1080,14 +1084,14 @@
 
 .modalIconSuccess {
   color: var(--gn-success);
-  border: 1px solid rgba(16, 185, 129, 0.26);
-  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 26%, transparent);
+  background: color-mix(in srgb, var(--gn-primary) 12%, transparent);
 }
 
 .modalIconDanger {
   color: var(--gn-danger);
-  border: 1px solid rgba(244, 63, 94, 0.26);
-  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid color-mix(in srgb, var(--gn-danger) 26%, transparent);
+  background: color-mix(in srgb, var(--gn-danger) 10%, transparent);
 }
 
 .modalTitle {
@@ -1117,7 +1121,7 @@
 .modalEvidenceText {
   border: 1px solid var(--gn-border-light);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.03);
+  background: color-mix(in srgb, var(--gn-text-primary) 3%, transparent);
   color: var(--gn-white);
   padding: 0.75rem 0.85rem;
 }
@@ -1140,7 +1144,7 @@
   margin-bottom: 0.65rem;
   color: var(--gn-text-secondary);
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .modalProgressBarWrapper {
@@ -1185,7 +1189,7 @@
   display: block;
   color: var(--gn-text-muted);
   font-size: 0.67rem;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -1375,7 +1379,7 @@
     margin-bottom: 2rem !important;
   }
 
-  .title { color: #000 !important; font-size: 1.5rem !important; }
+  .title { color: #000 !important; font-size: clamp(1.6rem, 2.6vw, 2.15rem); }
   .subtitle { color: #333 !important; }
 
   /* Reorganize insight strip to a clean grid */
@@ -1398,8 +1402,7 @@
 
   .alertPanel {
     background: #fff0f0 !important;
-    border: 2px solid #ff4d4d !important;
-    border-left: 8px solid #ff4d4d !important;
+    border: 2px solid var(--gn-danger) !important;
     color: #000 !important;
     margin-bottom: 2rem !important;
     break-inside: avoid;

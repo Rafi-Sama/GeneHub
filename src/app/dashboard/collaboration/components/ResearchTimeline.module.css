@@ -23,7 +23,7 @@
   padding: 0.35rem 0.75rem; border-radius: 6px; cursor: pointer; transition: all 0.2s;
 }
 .contribBtn:hover {
-  color: var(--gn-white); border-color: #10b981; background: rgba(16,185,129,0.1);
+  color: var(--gn-white); border-color: var(--gn-primary); background: color-mix(in srgb, var(--gn-primary) 10%, transparent);
 }
 .timelineScroll {
   display: flex; gap: 1.25rem; overflow-x: auto; padding: 0.5rem 0 1rem;
@@ -72,8 +72,8 @@
   color: var(--gn-text-muted); padding: 0.25rem 0.6rem; border-radius: 6px;
   font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
 }
-.contribTab:hover { border-color: #10b981; color: var(--gn-white); }
-.activeTab { background: rgba(16,185,129,0.15); border-color: #10b981; color: #10b981; }
+.contribTab:hover { border-color: var(--gn-primary); color: var(--gn-white); }
+.activeTab { background: color-mix(in srgb, var(--gn-primary) 15%, transparent); border-color: var(--gn-primary); color: var(--gn-primary); }
 .contribTitle { font-size: 0.75rem; color: var(--gn-white); font-weight: 600; }
 @keyframes slideDown {
   from { opacity: 0; transform: translateY(-10px); }
@@ -108,8 +108,8 @@
 .level_0 { background: var(--gn-bg-glass-strong); }
 .level_1 { background: #064e3b; }
 .level_2 { background: #047857; }
-.level_3 { background: #10b981; }
-.level_4 { background: #34d399; }
+.level_3 { background: var(--gn-primary); }
+.level_4 { background: var(--gn-primary-strong); }
 
 .contribLegend {
   display: flex;

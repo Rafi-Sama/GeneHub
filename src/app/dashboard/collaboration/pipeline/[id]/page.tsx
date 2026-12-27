@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 import { useCollabStats } from "@/hooks/useCollabStats";
 import { useCollabWebSocket } from "@/hooks/useCollabWebSocket";
+import { Icon } from "@/components/ui/Icon";
 
 interface PipelineStage { name: string; status: string; }
 
@@ -27,11 +28,11 @@ const STATUS_COLORS: Record<string, string> = {
 };
 
 const STATUS_ICONS: Record<string, string> = {
-  running:   "⚡",
-  completed: "✅",
-  failed:    "❌",
-  paused:    "⏸",
-  queued:    "🕐",
+  running:   "zap",
+  completed: "check",
+  failed:    "x",
+  paused:    "pause",
+  queued:    "clock",
 };
 
 const STAGE_COLORS: Record<string, string> = {
@@ -67,7 +68,7 @@ export default function PipelineDetailPage({ params }: PageProps) {
   if (loading && !pipe) {
     return (
       <div style={{ display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", flex:1, gap:"1rem", color:"#475569" }}>
-        <span style={{ fontSize:"3rem", animation:"spin 1.5s linear infinite", display:"inline-block" }}>⚡</span>
+        <span style={{ fontSize:"3rem", animation:"spin 1.5s linear infinite", display:"inline-block" }}><Icon name="zap" /></span>
         <h2 style={{ margin:0, color:"#94a3b8" }}>Loading pipeline…</h2>
         <style>{`@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`}</style>
       </div>
@@ -77,12 +78,12 @@ export default function PipelineDetailPage({ params }: PageProps) {
   if (!pipe) {
     return (
       <div style={{ display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", flex:1, gap:"1rem", color:"#475569" }}>
-        <span style={{ fontSize:"3rem" }}>⚡</span>
+        <span style={{ fontSize:"3rem" }}><Icon name="zap" /></span>
         <h2 style={{ margin:0, color:"#94a3b8" }}>Pipeline not found</h2>
         <p style={{ margin:0, fontSize:"0.85rem", color:"#475569", maxWidth:"320px", textAlign:"center" }}>
           This pipeline may have been from a previous session. Dynamic pipelines live only in the active server session.
         </p>
-        <button onClick={() => router.back()} style={{ background:"rgba(255,255,255,0.06)", border:"1px solid rgba(255,255,255,0.12)", color:"#94a3b8", padding:"0.5rem 1.25rem", borderRadius:"8px", cursor:"pointer" }}>← Go Back</button>
+        <button onClick={() => router.back()} style={{ background:"color-mix(in srgb, var(--gn-text-primary) 6%, transparent)", border:"1px solid color-mix(in srgb, var(--gn-text-primary) 12%, transparent)", color:"#94a3b8", padding:"0.5rem 1.25rem", borderRadius:"8px", cursor:"pointer" }}>← Go Back</button>
       </div>
     );
   }
@@ -98,16 +99,16 @@ export default function PipelineDetailPage({ params }: PageProps) {
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:"0.75rem" }}>
         <button
           onClick={() => router.back()}
-          style={{ display:"flex", alignItems:"center", gap:"0.5rem", background:"rgba(255,255,255,0.05)", border:"1px solid rgba(255,255,255,0.1)", color:"#94a3b8", fontSize:"0.8rem", fontWeight:600, padding:"0.4rem 0.9rem", borderRadius:"8px", cursor:"pointer" }}
+          style={{ display:"flex", alignItems:"center", gap:"0.5rem", background:"color-mix(in srgb, var(--gn-text-primary) 5%, transparent)", border:"1px solid color-mix(in srgb, var(--gn-text-primary) 10%, transparent)", color:"#94a3b8", fontSize:"0.8rem", fontWeight:600, padding:"0.4rem 0.9rem", borderRadius:"8px", cursor:"pointer" }}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="15 18 9 12 15 6"/></svg>
           Back to Collaboration
         </button>
         <div style={{ display:"flex", alignItems:"center", gap:"0.5rem" }}>
           <span style={{ background:`${color}18`, color, border:`1px solid ${color}40`, fontSize:"0.65rem", fontWeight:800, padding:"0.2rem 0.6rem", borderRadius:"4px", textTransform:"uppercase", letterSpacing:"0.07em" }}>
-            {STATUS_ICONS[pipe.status]} {pipe.status}
+            <Icon name={STATUS_ICONS[pipe.status]} size={14} /> {pipe.status}
           </span>
-          {pipe.eta && <span style={{ fontSize:"0.7rem", color:"#f59e0b", background:"rgba(245,158,11,0.1)", border:"1px solid rgba(245,158,11,0.25)", padding:"0.2rem 0.6rem", borderRadius:"6px", fontWeight:600 }}>ETA: {pipe.eta}</span>}
+          {pipe.eta && <span style={{ fontSize:"0.7rem", color:"#f59e0b", background:"color-mix(in srgb, var(--gn-warning) 10%, transparent)", border:"1px solid color-mix(in srgb, var(--gn-warning) 25%, transparent)", padding:"0.2rem 0.6rem", borderRadius:"6px", fontWeight:600 }}>ETA: {pipe.eta}</span>}
         </div>
       </div>
 
@@ -118,10 +119,10 @@ export default function PipelineDetailPage({ params }: PageProps) {
         <div style={{ display:"flex", flexDirection:"column", gap:"1.25rem" }}>
 
           {/* Header card */}
-          <div className="pdc" style={{ background:"rgba(255,255,255,0.025)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:"16px", padding:"1.75rem", borderLeft:`3px solid ${color}`, backdropFilter:"blur(12px)" }}>
+          <div className="pdc" style={{ background:"color-mix(in srgb, var(--gn-text-primary) 2%, transparent)", border:"1px solid color-mix(in srgb, var(--gn-text-primary) 8%, transparent)", borderRadius:"16px", padding:"1.75rem", borderLeft:`3px solid ${color}`, backdropFilter:"blur(12px)" }}>
             <h1 style={{ margin:"0 0 0.4rem", fontSize:"1.35rem", fontWeight:700, color:"#f8fafc", lineHeight:1.3 }}>{pipe.name}</h1>
             <div style={{ fontSize:"0.72rem", color:"#475569", marginBottom:"1.5rem" }}>
-              Pipeline ID: <code style={{ color:"#94a3b8", background:"rgba(255,255,255,0.05)", padding:"0.1rem 0.4rem", borderRadius:"4px" }}>{pipe.id}</code>
+              Pipeline ID: <code style={{ color:"#94a3b8", background:"color-mix(in srgb, var(--gn-text-primary) 5%, transparent)", padding:"0.1rem 0.4rem", borderRadius:"4px" }}>{pipe.id}</code>
             </div>
 
             {/* Progress bar */}
@@ -130,13 +131,13 @@ export default function PipelineDetailPage({ params }: PageProps) {
                 <span>Overall Progress</span>
                 <span style={{ color, fontWeight:700 }}>{pipe.progress}%</span>
               </div>
-              <div style={{ height:"7px", background:"rgba(255,255,255,0.07)", borderRadius:"999px", overflow:"hidden" }}>
+              <div style={{ height:"7px", background:"color-mix(in srgb, var(--gn-text-primary) 7%, transparent)", borderRadius:"999px", overflow:"hidden" }}>
                 <div style={{ height:"100%", width:`${pipe.progress}%`, background:color, borderRadius:"999px", transition:"width 0.6s ease" }} />
               </div>
             </div>
 
             {/* Stats */}
-            <div style={{ display:"flex", gap:"2rem", paddingTop:"1.1rem", borderTop:"1px solid rgba(255,255,255,0.06)" }}>
+            <div style={{ display:"flex", gap:"2rem", paddingTop:"1.1rem", borderTop:"1px solid color-mix(in srgb, var(--gn-text-primary) 6%, transparent)" }}>
               <div>
                 <div style={{ fontSize:"0.6rem", color:"#475569", textTransform:"uppercase", letterSpacing:"0.06em", marginBottom:"0.2rem" }}>Stages Done</div>
                 <div style={{ fontSize:"1.15rem", fontWeight:700, color:"#10b981" }}>{doneStages}/{pipe.stages.length}</div>
@@ -155,7 +156,7 @@ export default function PipelineDetailPage({ params }: PageProps) {
           </div>
 
           {/* Stage list */}
-          <div className="pdc" style={{ background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:"14px", padding:"1.5rem", animationDelay:"60ms" }}>
+          <div className="pdc" style={{ background:"color-mix(in srgb, var(--gn-text-primary) 2%, transparent)", border:"1px solid color-mix(in srgb, var(--gn-text-primary) 7%, transparent)", borderRadius:"14px", padding:"1.5rem", animationDelay:"60ms" }}>
             <h3 style={{ margin:"0 0 1rem", fontSize:"0.78rem", fontWeight:700, color:"#f1f5f9", textTransform:"uppercase", letterSpacing:"0.06em", display:"flex", alignItems:"center", gap:"0.5rem" }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               Execution Stages
@@ -166,7 +167,7 @@ export default function PipelineDetailPage({ params }: PageProps) {
                 const info = STAGE_DESCRIPTIONS[stage.name] || { title: stage.name, desc: "Processing genomic data..." };
                 
                 return (
-                  <div key={i} style={{ display:"flex", alignItems:"center", gap:"0.9rem", padding:"0.7rem 1rem", background:"rgba(255,255,255,0.02)", border:`1px solid ${sc}25`, borderRadius:"10px", borderLeft:`3px solid ${sc}` }}>
+                  <div key={i} style={{ display:"flex", alignItems:"center", gap:"0.9rem", padding:"0.7rem 1rem", background:"color-mix(in srgb, var(--gn-text-primary) 2%, transparent)", border:`1px solid ${sc}25`, borderRadius:"10px", borderLeft:`3px solid ${sc}` }}>
                     <div style={{ width:9, height:9, borderRadius:"50%", background:sc, flexShrink:0, boxShadow: stage.status === "active" ? `0 0 8px ${sc}` : "none" }} />
                     <div style={{ flex:1, display:"flex", flexDirection:"column", gap:"0.2rem" }}>
                       <span style={{ fontSize:"0.85rem", color:"#f1f5f9", fontWeight:600 }}>{info.title}</span>
@@ -182,8 +183,8 @@ export default function PipelineDetailPage({ params }: PageProps) {
 
         {/* RIGHT ── logs */}
         <div style={{ display:"flex", flexDirection:"column", gap:"1.25rem" }}>
-          <div className="pdc" style={{ background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:"14px", overflow:"hidden", animationDelay:"80ms" }}>
-            <div style={{ padding:"1rem 1.25rem", borderBottom:"1px solid rgba(255,255,255,0.06)", background:"rgba(255,255,255,0.02)" }}>
+          <div className="pdc" style={{ background:"color-mix(in srgb, var(--gn-text-primary) 2%, transparent)", border:"1px solid color-mix(in srgb, var(--gn-text-primary) 7%, transparent)", borderRadius:"14px", overflow:"hidden", animationDelay:"80ms" }}>
+            <div style={{ padding:"1rem 1.25rem", borderBottom:"1px solid color-mix(in srgb, var(--gn-text-primary) 6%, transparent)", background:"color-mix(in srgb, var(--gn-text-primary) 2%, transparent)" }}>
               <h3 style={{ margin:0, fontSize:"0.78rem", fontWeight:700, color:"#f1f5f9", display:"flex", alignItems:"center", gap:"0.5rem" }}>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 Execution Logs
@@ -200,8 +201,8 @@ export default function PipelineDetailPage({ params }: PageProps) {
                   fontSize:"0.7rem",
                   padding:"0.45rem 0.7rem",
                   borderRadius:"6px",
-                  background: log.includes("ERROR") ? "rgba(244,63,94,0.06)" : "rgba(255,255,255,0.02)",
-                  border: log.includes("ERROR") ? "1px solid rgba(244,63,94,0.18)" : "1px solid rgba(255,255,255,0.04)",
+                  background: log.includes("ERROR") ? "color-mix(in srgb, var(--gn-danger) 6%, transparent)" : "color-mix(in srgb, var(--gn-text-primary) 2%, transparent)",
+                  border: log.includes("ERROR") ? "1px solid color-mix(in srgb, var(--gn-danger) 18%, transparent)" : "1px solid color-mix(in srgb, var(--gn-text-primary) 4%, transparent)",
                   color: log.includes("ERROR") ? "#f43f5e" : log.includes("completed") ? "#10b981" : "#64748b",
                   lineHeight:1.5,
                 }}>
@@ -213,8 +214,8 @@ export default function PipelineDetailPage({ params }: PageProps) {
 
           {/* Results Card */}
           {pipe.status === "completed" && pipe.result && (
-            <div className="pdc" style={{ background:"rgba(16, 185, 129, 0.05)", border:"1px solid rgba(16, 185, 129, 0.2)", borderRadius:"14px", overflow:"hidden", animationDelay:"120ms" }}>
-              <div style={{ padding:"1rem 1.25rem", borderBottom:"1px solid rgba(16, 185, 129, 0.1)", background:"rgba(16, 185, 129, 0.08)" }}>
+            <div className="pdc" style={{ background:"color-mix(in srgb, var(--gn-primary) 5%, transparent)", border:"1px solid color-mix(in srgb, var(--gn-primary) 20%, transparent)", borderRadius:"14px", overflow:"hidden", animationDelay:"120ms" }}>
+              <div style={{ padding:"1rem 1.25rem", borderBottom:"1px solid color-mix(in srgb, var(--gn-primary) 10%, transparent)", background:"color-mix(in srgb, var(--gn-primary) 8%, transparent)" }}>
                 <h3 style={{ margin:0, fontSize:"0.85rem", fontWeight:700, color:"#10b981", display:"flex", alignItems:"center", gap:"0.5rem" }}>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                   Discovered Variants ({pipe.result.organism})
@@ -222,12 +223,12 @@ export default function PipelineDetailPage({ params }: PageProps) {
               </div>
               <div style={{ padding: "1rem", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                 {pipe.result.mutations.map((m: any, i: number) => (
-                  <div key={i} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"0.6rem 0.8rem", background:"rgba(0,0,0,0.2)", borderRadius:"8px", border:"1px solid rgba(255,255,255,0.05)" }}>
+                  <div key={i} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"0.6rem 0.8rem", background:"rgba(0,0,0,0.2)", borderRadius:"8px", border:"1px solid color-mix(in srgb, var(--gn-text-primary) 5%, transparent)" }}>
                     <div style={{ display:"flex", flexDirection:"column", gap:"0.2rem" }}>
                       <span style={{ fontSize:"0.8rem", color:"#f8fafc", fontWeight:600 }}>Pos: {m.position} ({m.gene})</span>
                       <span style={{ fontSize:"0.65rem", color:"#94a3b8", fontFamily:"monospace" }}>{m.reference} → {m.query}</span>
                     </div>
-                    <span style={{ fontSize:"0.65rem", fontWeight:700, textTransform:"uppercase", letterSpacing:"0.05em", color: m.severity === "high" ? "#f43f5e" : m.severity === "medium" ? "#f59e0b" : "#10b981", background: m.severity === "high" ? "rgba(244,63,94,0.15)" : m.severity === "medium" ? "rgba(245,158,11,0.15)" : "rgba(16,185,129,0.15)", padding:"0.2rem 0.5rem", borderRadius:"4px" }}>
+                    <span style={{ fontSize:"0.65rem", fontWeight:700, textTransform:"uppercase", letterSpacing:"0.05em", color: m.severity === "high" ? "#f43f5e" : m.severity === "medium" ? "#f59e0b" : "#10b981", background: m.severity === "high" ? "color-mix(in srgb, var(--gn-danger) 15%, transparent)" : m.severity === "medium" ? "color-mix(in srgb, var(--gn-warning) 15%, transparent)" : "color-mix(in srgb, var(--gn-primary) 15%, transparent)", padding:"0.2rem 0.5rem", borderRadius:"4px" }}>
                       {m.severity} RISK
                     </span>
                   </div>

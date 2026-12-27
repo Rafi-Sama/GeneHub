@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import styles from "./ImpactStrip.module.css";
 import { ImpactStatsData } from "@/hooks/useCollabStats";
+import { Icon } from "@/components/ui/Icon";
 
 interface Props {
   stats: ImpactStatsData | null;
@@ -33,11 +34,11 @@ const SKELETON_COLORS = ["#10b981", "#6366f1", "#f59e0b", "#ec4899", "#06b6d4"];
 export default function ImpactStrip({ stats, loading }: Props) {
   const statList = stats
     ? [
-        { label: "Active Researchers", value: stats.activeResearchers, icon: "👥", color: "#10b981", suffix: "" },
-        { label: "Shared Datasets",    value: stats.sharedDatasets,    icon: "📊", color: "#6366f1", suffix: "" },
-        { label: "Pipelines Executed", value: stats.pipelinesExecuted, icon: "⚡", color: "#f59e0b", suffix: "" },
-        { label: "Variants Identified",value: stats.variantsIdentified,icon: "🧬", color: "#ec4899", suffix: "" },
-        { label: "Collab Score",       value: stats.collabScore,       icon: "🏆", color: "#06b6d4", suffix: "%" },
+        { label: "Active Researchers", value: stats.activeResearchers, icon: "users", color: "#10b981", suffix: "" },
+        { label: "Shared Datasets",    value: stats.sharedDatasets,    icon: "chart", color: "#6366f1", suffix: "" },
+        { label: "Pipelines Executed", value: stats.pipelinesExecuted, icon: "zap", color: "#f59e0b", suffix: "" },
+        { label: "Variants Identified",value: stats.variantsIdentified,icon: "dna", color: "#ec4899", suffix: "" },
+        { label: "Collab Score",       value: stats.collabScore,       icon: "trophy", color: "#06b6d4", suffix: "%" },
       ]
     : null;
 
@@ -69,7 +70,7 @@ export default function ImpactStrip({ stats, loading }: Props) {
             <div key={i} className={styles.impactCard}>
               <div className={styles.impactTopRow}>
                 <div className={styles.impactIcon} style={{ background: `${stat.color}15`, color: stat.color }}>
-                  {stat.icon}
+                  <Icon name={stat.icon} />
                 </div>
                 <span className={styles.impactValue} style={{ color: stat.color }}>
                   <AnimatedCounter target={stat.value} suffix={stat.suffix} />

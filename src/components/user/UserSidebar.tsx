@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "@/components/dashboard/Sidebar.module.css";
@@ -13,7 +13,8 @@ const Icons = {
   Reports: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>,
   Specialists: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>,
   ChevronDown: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>,
-  ChevronLeft: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  ChevronLeft: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>,
+  Close: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
 };
 
 interface UserSidebarProps {
@@ -43,6 +44,7 @@ export function UserSidebar({ userRole = "patient" }: UserSidebarProps) {
   ];
 
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [openCategories, setOpenCategories] = useState<Record<string, boolean>>({
     MENU: true,
   });
@@ -54,57 +56,106 @@ export function UserSidebar({ userRole = "patient" }: UserSidebarProps) {
     }));
   };
 
+  useEffect(() => {
+    const handleToggle = () => setIsMobileOpen((prev) => !prev);
+    const handleClose = () => setIsMobileOpen(false);
+
+    window.addEventListener("toggleMobileSidebar", handleToggle);
+    window.addEventListener("closeMobileSidebar", handleClose);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("toggleMobileSidebar", handleToggle);
+      window.removeEventListener("closeMobileSidebar", handleClose);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    setIsMobileOpen(false);
+  }, [pathname]);
+
   return (
-    <aside className={`${styles.sidebar} ${isCollapsed ? styles.collapsed : ""}`}>
-      <div className={styles.brand}>
-        <Image src="/dna-icon.svg" alt="GeneHub" width={24} height={24} className={styles.logo} />
-        {!isCollapsed && <h2 className={styles.brandTitle}>GeneHub</h2>}
-        <button 
-          className={styles.collapseIcon} 
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          aria-label="Toggle Sidebar"
-        >
-          {Icons.ChevronLeft}
-        </button>
-      </div>
+    <>
+      {isMobileOpen && (
+        <div 
+          className={styles.mobileBackdrop} 
+          onClick={() => setIsMobileOpen(false)} 
+          aria-label="Close menu"
+        />
+      )}
+      <aside 
+        className={`${styles.sidebar} ${isCollapsed ? styles.collapsed : ""} ${isMobileOpen ? styles.mobileOpen : ""}`}
+        aria-label="Patient Portal Navigation"
+      >
+        <div className={styles.brand}>
+          <div className={styles.brandLeft}>
+            <Image src="/dna-icon.svg" alt="GeneHub" width={26} height={26} className={styles.logo} />
+            {(!isCollapsed || isMobileOpen) && <span className={styles.brandTitle}>GeneHub</span>}
+          </div>
+          <button 
+            className={styles.collapseIcon} 
+            onClick={() => setIsCollapsed(!isCollapsed)}
+            aria-label="Toggle Sidebar"
+          >
+            {Icons.ChevronLeft}
+          </button>
+          <button 
+            className={styles.mobileCloseBtn}
+            onClick={() => setIsMobileOpen(false)}
+            aria-label="Close Sidebar"
+          >
+            {Icons.Close}
+          </button>
+        </div>
 
-      <nav className={styles.nav}>
-        {menuCategories.map((category) => {
-          const isOpen = openCategories[category.title];
+        <nav className={styles.nav}>
+          {menuCategories.map((category) => {
+            const isOpen = openCategories[category.title];
 
-          return (
-            <div key={category.title} className={styles.categoryBlock}>
-              <button 
-                className={styles.sectionTitle} 
-                onClick={() => !isCollapsed && toggleCategory(category.title)}
-                title={isCollapsed ? category.title : ""}
-              >
-                {!isCollapsed && <span className={styles.sectionTitleText}>{category.title}</span>}
-                {!isCollapsed && (
-                  <span className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ""}`}>
-                    {Icons.ChevronDown}
-                  </span>
-                )}
-                {isCollapsed && <span className={styles.collapsedCategoryDivider} />}
-              </button>
-              
-              <ul className={`${styles.menu} ${!isOpen && !isCollapsed ? styles.menuClosed : ""}`}>
-                {category.items.map((item) => {
-                  const isActive = pathname === item.href;
-                  return (
-                    <li key={item.href}>
-                      <Link href={item.href} className={`${styles.link} ${isActive ? styles.active : ""}`} title={item.label}>
-                        <span className={styles.icon}>{item.icon}</span>
-                        {!isCollapsed && <span className={styles.linkText}>{item.label}</span>}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          );
-        })}
-      </nav>
-    </aside>
+            return (
+              <div key={category.title} className={styles.categoryBlock}>
+                <button 
+                  className={styles.sectionTitle} 
+                  onClick={() => (!isCollapsed || isMobileOpen) && toggleCategory(category.title)}
+                  title={isCollapsed && !isMobileOpen ? category.title : ""}
+                >
+                  {(!isCollapsed || isMobileOpen) && <span className={styles.sectionTitleText}>{category.title}</span>}
+                  {(!isCollapsed || isMobileOpen) && (
+                    <span className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ""}`}>
+                      {Icons.ChevronDown}
+                    </span>
+                  )}
+                  {isCollapsed && !isMobileOpen && <span className={styles.collapsedCategoryDivider} />}
+                </button>
+                
+                <ul className={`${styles.menu} ${!isOpen && (!isCollapsed || isMobileOpen) ? styles.menuClosed : ""}`}>
+                  {category.items.map((item) => {
+                    const isActive = pathname === item.href;
+                    return (
+                      <li key={item.href}>
+                        <Link 
+                          href={item.href} 
+                          className={`${styles.link} ${isActive ? styles.active : ""}`} 
+                          title={item.label}
+                          onClick={() => setIsMobileOpen(false)}
+                        >
+                          <span className={styles.icon}>{item.icon}</span>
+                          {(!isCollapsed || isMobileOpen) && <span className={styles.linkText}>{item.label}</span>}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
+        </nav>
+      </aside>
+    </>
   );
 }

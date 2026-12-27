@@ -9,12 +9,12 @@
 }
 .presenceHeader::after {
   content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(16,185,129,0.4), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gn-primary) 40%, transparent), transparent);
 }
 .presenceLeft { display: flex; align-items: center; gap: 1rem; }
 .pulseNode {
-  width: 12px; height: 12px; border-radius: 50%; background: #10b981;
-  box-shadow: 0 0 10px rgba(16,185,129,0.5), 0 0 20px rgba(16,185,129,0.3);
+  width: 12px; height: 12px; border-radius: 50%; background: var(--gn-primary);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--gn-primary) 50%, transparent), 0 0 20px color-mix(in srgb, var(--gn-primary) 30%, transparent);
   animation: pulse 2s infinite ease-in-out;
 }
 @keyframes pulse {
@@ -30,11 +30,11 @@
 }
 .onlineBadge {
   display: flex; align-items: center; gap: 0.4rem;
-  font-size: 0.7rem; color: #10b981; font-weight: 600;
-  background: rgba(16,185,129,0.08); padding: 0.2rem 0.6rem; border-radius: 999px;
-  border: 1px solid rgba(16,185,129,0.2);
+  font-size: 0.7rem; color: var(--gn-primary); font-weight: 600;
+  background: color-mix(in srgb, var(--gn-primary) 8%, transparent); padding: 0.2rem 0.6rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 20%, transparent);
 }
-.onlineDot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; animation: pulse 2s infinite; }
+.onlineDot { width: 6px; height: 6px; border-radius: 50%; background: var(--gn-primary); animation: pulse 2s infinite; }
 .teamPresence { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .memberNode {
   position: relative; width: 40px; height: 40px; border-radius: 50%;
@@ -50,13 +50,13 @@
   width: 11px; height: 11px; border-radius: 50%;
   border: 2px solid var(--gn-surface);
 }
-.status_online { background: #10b981; box-shadow: 0 0 6px #10b981; }
-.status_offline { background: #64748b; }
-.status_active { background: #06b6d4; box-shadow: 0 0 6px #06b6d4; animation: pulse 2s infinite; }
-.status_busy { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+.status_online { background: var(--gn-primary); box-shadow: 0 0 6px var(--gn-primary); }
+.status_offline { background: var(--gn-text-muted); }
+.status_active { background: var(--gn-blue); box-shadow: 0 0 6px var(--gn-blue); animation: pulse 2s infinite; }
+.status_busy { background: var(--gn-warning); box-shadow: 0 0 6px var(--gn-warning); }
 .typingRing {
   position: absolute; inset: -4px; border-radius: 50%;
-  border: 2px solid transparent; border-top-color: #10b981;
+  border: 2px solid transparent; border-top-color: var(--gn-primary);
   animation: spin 1s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -71,13 +71,13 @@
 .memberRole { font-size: 0.6rem; color: var(--gn-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
 .tooltipDivider { width: 100%; height: 1px; background: var(--gn-border-light-strong); margin: 0.35rem 0; }
 .viewingLabel { display: block; font-size: 0.55rem; color: var(--gn-text-muted); text-transform: uppercase; margin-bottom: 0.1rem; }
-.viewingDataset { font-size: 0.7rem; color: #06b6d4; font-weight: 600; }
+.viewingDataset { font-size: 0.7rem; color: var(--gn-blue); font-weight: 600; }
 .inviteBtn {
   background: transparent; border: 1px dashed var(--gn-border-light-strong);
   color: var(--gn-text-muted); height: 40px; padding: 0 1rem; border-radius: 999px;
   font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
 }
-.inviteBtn:hover { border-color: #10b981; color: var(--gn-white); }
+.inviteBtn:hover { border-color: var(--gn-primary); color: var(--gn-white); }
 .alertToggleBtn {
   position: relative; background: var(--gn-bg-glass-strong);
   border: 1px solid var(--gn-border-light-strong);
@@ -85,10 +85,10 @@
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; transition: all 0.2s ease;
 }
-.alertToggleBtn:hover { border-color: #f59e0b; color: #f59e0b; }
+.alertToggleBtn:hover { border-color: var(--gn-warning); color: var(--gn-warning); }
 .alertBadgeCount {
   position: absolute; top: -4px; right: -4px;
-  background: #f43f5e; color: #fff; font-size: 0.6rem; font-weight: 700;
+  background: var(--gn-danger); color: #fff; font-size: 0.6rem; font-weight: 700;
   width: 18px; height: 18px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   animation: badgePop 0.3s ease;

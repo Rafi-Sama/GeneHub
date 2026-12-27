@@ -28,8 +28,8 @@
 }
 
 .title {
-  font-size: clamp(1.6rem, 4vw, 2.1rem);
-  font-weight: 800;
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  font-weight: 650;
   color: var(--gn-text-primary);
   margin: 0;
 }
@@ -47,28 +47,28 @@
   gap: 1.5rem;
   padding: 2rem;
   border-radius: var(--border-radius-xl);
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(14, 165, 233, 0.06) 100%);
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gn-primary) 8%, transparent) 0%, color-mix(in srgb, var(--gn-blue) 6%, transparent) 100%);
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 20%, transparent);
 }
 
 .avatarLarge {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gn-primary) 0%, var(--gn-blue) 100%);
+  background: var(--gn-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.5rem;
-  font-weight: 800;
-  color: white;
+  font-weight: 700;
+  color: var(--gn-primary-ink);
   flex-shrink: 0;
-  border: 3px solid rgba(16, 185, 129, 0.3);
+  border: 3px solid color-mix(in srgb, var(--gn-primary) 30%, transparent);
 }
 
 .identityName {
   font-size: 1.3rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--gn-text-primary);
   margin: 0 0 0.2rem;
 }
@@ -116,13 +116,13 @@
   font-weight: 600;
   color: var(--gn-primary);
   background: var(--gn-primary-glow);
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 30%, transparent);
   cursor: pointer;
   transition: background 150ms;
 }
 
 .editBtn:hover {
-  background: rgba(16, 185, 129, 0.2);
+  background: color-mix(in srgb, var(--gn-primary) 20%, transparent);
 }
 
 /* ─── Info Grid ──────────────────────────────────────────────────────────── */
@@ -265,8 +265,8 @@
 .dangerSection {
   padding: 1.75rem;
   border-radius: var(--border-radius-xl);
-  background: rgba(244, 63, 94, 0.04);
-  border: 1px solid rgba(244, 63, 94, 0.15);
+  background: color-mix(in srgb, var(--gn-danger) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gn-danger) 15%, transparent);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -301,8 +301,8 @@
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--gn-danger);
-  background: rgba(244, 63, 94, 0.08);
-  border: 1px solid rgba(244, 63, 94, 0.3);
+  background: color-mix(in srgb, var(--gn-danger) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gn-danger) 30%, transparent);
   cursor: pointer;
   white-space: nowrap;
   transition: background 150ms, border-color 150ms;
@@ -310,8 +310,8 @@
 }
 
 .deleteBtn:hover {
-  background: rgba(244, 63, 94, 0.15);
-  border-color: rgba(244, 63, 94, 0.5);
+  background: color-mix(in srgb, var(--gn-danger) 15%, transparent);
+  border-color: color-mix(in srgb, var(--gn-danger) 50%, transparent);
 }
 
 @media (max-width: 640px) {

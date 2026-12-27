@@ -2,6 +2,7 @@
 
 import { useState, useTransition, useEffect } from "react";
 import styles from "./page.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 export interface Settings {
   emailNotifications: boolean;
@@ -63,10 +64,10 @@ export function SettingsClient({ initialSettings, userName, userEmail }: Props) 
   }
 
   const toggles = [
-    { key: "emailNotifications" as const, label: "Email Notifications", desc: "Receive email summaries for analysis completions and platform updates.", icon: "📧" },
-    { key: "securityAlerts" as const, label: "Security Alerts", desc: "Get instant email alerts for suspicious login attempts or account changes.", icon: "🔔" },
-    { key: "autoAnalysis" as const, label: "Auto-Analyze Uploads", desc: "Automatically process uploaded VCF/FASTA files with the AI Copilot.", icon: "🧬" },
-    { key: "dataSharing" as const, label: "Anonymous Data Contribution", desc: "Share anonymized genomic markers to improve community AI models.", icon: "🌐" },
+    { key: "emailNotifications" as const, label: "Email Notifications", desc: "Receive email summaries for analysis completions and platform updates.", icon: "mail" },
+    { key: "securityAlerts" as const, label: "Security Alerts", desc: "Get instant email alerts for suspicious login attempts or account changes.", icon: "bell" },
+    { key: "autoAnalysis" as const, label: "Auto-Analyze Uploads", desc: "Automatically process uploaded VCF/FASTA files with the AI Copilot.", icon: "dna" },
+    { key: "dataSharing" as const, label: "Anonymous Data Contribution", desc: "Share anonymized genomic markers to improve community AI models.", icon: "globe" },
   ];
 
   return (
@@ -77,15 +78,11 @@ export function SettingsClient({ initialSettings, userName, userEmail }: Props) 
       {/* Header */}
       <header className={styles.header}>
         <div className={styles.headerLeft}>
-          <div className={styles.eyebrow}>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
-            Platform Configuration
-          </div>
           <h1 className={styles.title}>Settings</h1>
           <p className={styles.subtitle}>Configure your GeneHub workspace preferences, security settings, and notification policies.</p>
         </div>
         <button className={styles.saveBtn} onClick={save} disabled={!dirty || isPending}>
-          {isPending ? "Saving…" : dirty ? "💾 Save Changes" : "✓ Saved"}
+          {isPending ? "Saving…" : dirty ? "Save Changes" : "✓ Saved"}
         </button>
       </header>
 
@@ -95,7 +92,7 @@ export function SettingsClient({ initialSettings, userName, userEmail }: Props) 
           {/* Preferences */}
           <section className={styles.card}>
             <div className={styles.cardHeader}>
-              <div className={styles.cardIcon} style={{ background: "rgba(16,185,129,0.1)", borderColor: "rgba(16,185,129,0.25)" }}>
+              <div className={styles.cardIcon} style={{ background: "color-mix(in srgb, var(--gn-primary) 10%, transparent)", borderColor: "color-mix(in srgb, var(--gn-primary) 25%, transparent)" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gn-primary)" strokeWidth="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
               </div>
               <div>
@@ -108,7 +105,7 @@ export function SettingsClient({ initialSettings, userName, userEmail }: Props) 
               {toggles.map(t => (
                 <div key={t.key} className={styles.toggleRow}>
                   <div className={styles.toggleLeft}>
-                    <span className={styles.toggleIcon}>{t.icon}</span>
+                    <span className={styles.toggleIcon}><Icon name={t.icon} /></span>
                     <div>
                       <div className={styles.toggleLabel}>{t.label}</div>
                       <div className={styles.toggleDesc}>{t.desc}</div>
@@ -126,7 +123,7 @@ export function SettingsClient({ initialSettings, userName, userEmail }: Props) 
           {/* Danger Zone */}
           <section className={styles.card}>
             <div className={styles.cardHeader}>
-              <div className={styles.cardIcon} style={{ background: "rgba(244,63,94,0.08)", borderColor: "rgba(244,63,94,0.25)" }}>
+              <div className={styles.cardIcon} style={{ background: "color-mix(in srgb, var(--gn-danger) 8%, transparent)", borderColor: "color-mix(in srgb, var(--gn-danger) 25%, transparent)" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" strokeWidth="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               </div>
               <div>
@@ -158,7 +155,7 @@ export function SettingsClient({ initialSettings, userName, userEmail }: Props) 
           {/* Account Overview */}
           <section className={styles.card}>
             <div className={styles.cardHeader}>
-              <div className={styles.cardIcon} style={{ background: "rgba(59,130,246,0.1)", borderColor: "rgba(59,130,246,0.25)" }}>
+              <div className={styles.cardIcon} style={{ background: "color-mix(in srgb, var(--gn-blue) 10%, transparent)", borderColor: "color-mix(in srgb, var(--gn-blue) 25%, transparent)" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               </div>
               <div>
@@ -175,7 +172,7 @@ export function SettingsClient({ initialSettings, userName, userEmail }: Props) 
           {/* Theme */}
           <section className={styles.card}>
             <div className={styles.cardHeader}>
-              <div className={styles.cardIcon} style={{ background: "rgba(245,158,11,0.1)", borderColor: "rgba(245,158,11,0.25)" }}>
+              <div className={styles.cardIcon} style={{ background: "color-mix(in srgb, var(--gn-warning) 10%, transparent)", borderColor: "color-mix(in srgb, var(--gn-warning) 25%, transparent)" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
               </div>
               <div>
@@ -185,8 +182,8 @@ export function SettingsClient({ initialSettings, userName, userEmail }: Props) 
             </div>
             <div className={styles.themeGrid}>
               {[
-                { val: "dark",  label: "🌙 Dark",  sub: "Emerald Dark" },
-                { val: "light", label: "☀️ Light", sub: "Professional Light" },
+                { val: "dark",  label: "Dark",  sub: "Emerald Dark" },
+                { val: "light", label: "Light", sub: "Professional Light" },
               ].map(t => (
                 <button key={t.val} className={`${styles.themeTile} ${settings.theme === t.val ? styles.themeTileActive : ""}`} onClick={() => update("theme", t.val)}>
                   <div className={`${styles.themePreview} ${t.val === "dark" ? styles.previewDark : styles.previewLight}`}>

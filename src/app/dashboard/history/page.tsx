@@ -3,6 +3,7 @@
 import { useCollabStats } from "@/hooks/useCollabStats";
 import styles from "./page.module.css";
 import { useRouter } from "next/navigation";
+import { Icon } from "@/components/ui/Icon";
 
 export default function HistoryPage() {
   const { streams, loading } = useCollabStats();
@@ -55,36 +56,36 @@ export default function HistoryPage() {
             
             let actionText = 'Activity';
             let iconClass = styles.iconNote;
-            let iconSvg = '📝';
+            let iconSvg = 'edit';
             let badgeClass = '';
             let badgeText = '';
 
             if (isUpload) {
               actionText = "Sequence Uploaded";
               iconClass = styles.iconUpload;
-              iconSvg = '📤';
+              iconSvg = 'upload';
               badgeClass = styles.badgeUpload;
               badgeText = 'DATA';
             } else if (isAlert) {
               actionText = "Urgent Alert";
               iconClass = styles.iconAlert;
-              iconSvg = '⚠️';
+              iconSvg = 'alert';
               badgeClass = styles.badgeAlert;
               badgeText = 'URGENT';
             } else if (stream.type === 'data') {
               actionText = "Data Operation";
               iconClass = styles.iconAnalysis;
-              iconSvg = '🧬';
+              iconSvg = 'dna';
               badgeClass = styles.badgeAnalysis;
               badgeText = 'GENOMICS';
             } else if (stream.type === 'pipeline') {
               actionText = "Pipeline Executed";
               iconClass = styles.iconPipeline;
-              iconSvg = '⚡';
+              iconSvg = 'zap';
             } else if (stream.desc.includes('Detected')) {
                actionText = "Sequence Analysis";
                iconClass = styles.iconAnalysis;
-               iconSvg = '🧬';
+               iconSvg = 'dna';
                badgeClass = styles.badgeAnalysis;
                badgeText = 'GENOMICS';
             }
@@ -97,7 +98,7 @@ export default function HistoryPage() {
                 title="View Full Details"
               >
                 <div className={`${styles.iconWrapper} ${iconClass}`}>
-                  {iconSvg}
+                  <Icon name={iconSvg} />
                 </div>
                 <div className={styles.content}>
                   <div className={styles.action}>

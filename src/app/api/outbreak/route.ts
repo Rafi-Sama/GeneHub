@@ -160,7 +160,8 @@ export async function GET(req: NextRequest) {
     let alertStats = [];
 
     try {
-      const pyRes = await fetch("http://127.0.0.1:8001/forecast", {
+      const epidemiologyBaseUrl = (process.env.EPIDEMIOLOGY_API_URL || "http://127.0.0.1:8001").replace(/\/+$/, "");
+      const pyRes = await fetch(`${epidemiologyBaseUrl}/forecast`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 
@@ -177,10 +178,10 @@ export async function GET(req: NextRequest) {
         futurePointsUpper = pyJson.future_points_upper || [];
         alertStats = pyJson.alert_stats || [];
       } else {
-        console.warn("Python microservice returned an error. Make sure it is running on port 8001.");
+        console.warn(`Epidemiology microservice returned ${pyRes.status} from ${epidemiologyBaseUrl}.`);
       }
     } catch (e) {
-      console.warn("Could not connect to Python microservice on port 8001. Fallback data used.", e);
+      console.warn("Could not connect to epidemiology microservice. Fallback data used.", e);
     }
 
     // 3. Fallback alert stats if microservice didn't provide them

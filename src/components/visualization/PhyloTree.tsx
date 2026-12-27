@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import styles from "./PhyloTree.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 interface TreeNode {
   id: string;
@@ -88,7 +89,7 @@ function TreeNodeView({ node, depth, timeline, onToggle, onSelect, selected }: {
       >
         {node.children.length > 0 && <span className={`${styles.toggle} ${node.expanded ? styles.toggleOpen : ""}`}>▶</span>}
         <span className={styles.nodeIcon} style={{ background: node.color + "33", border: `1px solid ${node.color}66`, color: node.color }}>
-          {node.type === "mutation" ? "⚡" : "🧬"}
+          <Icon name={node.type === "mutation" ? "zap" : "dna"} size={13} />
         </span>
         <span className={styles.nodeLabel} style={{ color: node.type === "mutation" ? node.color : "var(--gn-text-primary)" }}>{node.label}</span>
         <span className={styles.nodeTime}>{node.time}%</span>
@@ -123,7 +124,7 @@ export function PhyloTree() {
         <div className={styles.infoCard}>
           {selected ? (
             <>
-              <div className={styles.infoIcon} style={{ background: selected.color + "22", color: selected.color }}>{selected.type === "mutation" ? "⚡" : "🧬"}</div>
+              <div className={styles.infoIcon} style={{ background: selected.color + "22", color: selected.color }}><Icon name={selected.type === "mutation" ? "zap" : "dna"} size={22} /></div>
               <h3 className={styles.infoTitle}>{selected.label}</h3>
               <p className={styles.infoDesc}>{selected.info}</p>
               <div className={styles.infoRow}><span>Type</span><span style={{ color: selected.color }}>{selected.type === "mutation" ? "Mutation Event" : "Taxonomic Split"}</span></div>

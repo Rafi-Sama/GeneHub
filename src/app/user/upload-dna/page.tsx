@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 const ACCEPTED_FORMATS = [".fasta", ".fa", ".vcf", ".fna", ".zip"];
 const MAX_SIZE_MB = 100;
@@ -29,7 +30,7 @@ const EN = {
   selectRef: "Select Reference Genome",
   refDesc: "Select an NCBI reference genome below. Our system will analyze your uploaded DNA against this reference sequence.",
   profileTitle: "Patient Profile Required",
-  profileRequired: "⚠ Required for BRCA Analysis",
+  profileRequired: "Required for BRCA Analysis",
   profileDesc: "Because you selected a BRCA reference genome, please fill in this profile. This is required by the CanRisk clinical model to calculate accurate cancer risk percentages.",
   age: "Age",
   sex: "Biological Sex",
@@ -63,7 +64,7 @@ const BN = {
   selectRef: "রেফারেন্স জিনোম নির্বাচন করুন",
   refDesc: "নিচে একটি এনসিবিআই (NCBI) রেফারেন্স জিনোম নির্বাচন করুন। আমাদের সিস্টেম এই রেফারেন্স সিকোয়েন্সের বিপরীতে আপনার আপলোড করা ডিএনএ বিশ্লেষণ করবে।",
   profileTitle: "রোগীর প্রোফাইল তথ্য আবশ্যক",
-  profileRequired: "⚠ BRCA বিশ্লেষণের জন্য আবশ্যক",
+  profileRequired: "BRCA বিশ্লেষণের জন্য আবশ্যক",
   profileDesc: "যেহেতু আপনি একটি BRCA রেফারেন্স জিনোম নির্বাচন করেছেন, অনুগ্রহ করে এই প্রোফাইলটি পূরণ করুন। সঠিক ক্যান্সারের ঝুঁকির হার গণনা করতে CanRisk ক্লিনিক্যাল মডেলের জন্য এটি প্রয়োজনীয়।",
   age: "বয়স",
   sex: "শারীরবৃত্তীয় লিঙ্গ",
@@ -323,7 +324,7 @@ export default function UploadDnaPage() {
       {done ? (
         /* ── Success State ─────────────────────────────────────────── */
         <div className={styles.successCard}>
-          <span className={styles.successIcon}>✅</span>
+          <span className={styles.successIcon}><Icon name="check" /></span>
           <h2 className={styles.successTitle}>{d.successTitle}</h2>
           <p className={styles.successDesc}>
             {lang === "bn" ? (
@@ -333,7 +334,7 @@ export default function UploadDnaPage() {
             )}
           </p>
           <div className={styles.successActions}>
-            <Link href="/user/results" style={{ background: "rgba(59, 130, 246, 0.15)", color: "var(--gn-blue)", border: '1px solid rgba(59, 130, 246, 0.3)', padding: "0.85rem 1.6rem", borderRadius: "999px", fontWeight: "700", fontSize: "0.95rem", textDecoration: "none", transition: "all 0.2s" }}>
+            <Link href="/user/results" style={{ background: "color-mix(in srgb, var(--gn-blue) 15%, transparent)", color: "var(--gn-blue)", border: '1px solid color-mix(in srgb, var(--gn-blue) 30%, transparent)', padding: "0.85rem 1.6rem", borderRadius: "999px", fontWeight: "700", fontSize: "0.95rem", textDecoration: "none", transition: "all 0.2s" }}>
               {d.viewResults}
             </Link>
             <button onClick={reset} className={styles.btnSecondary} id="upload-another">
@@ -350,7 +351,7 @@ export default function UploadDnaPage() {
               {/* Pending DNA Ingestion Requests */}
               <div>
                 <h3 style={{ fontSize: "1.1rem", fontWeight: "600", color: "var(--gn-primary)", display: 'flex', alignItems: 'center', gap: '0.5rem', margin: '0 0 1rem 0' }}>
-                  <span style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '6px', borderRadius: '8px' }}>📋</span>
+                  <span style={{ background: 'color-mix(in srgb, var(--gn-primary) 10%, transparent)', padding: '6px', borderRadius: '8px' }}><Icon name="clipboard" /></span>
                   {lang === "bn" ? "বুক করা ডিএনএ বিশ্লেষণ অনুরোধসমূহ" : "Booked DNA Ingestion Requests"}
                 </h3>
                 {dnaAppointments.length === 0 ? (
@@ -371,8 +372,8 @@ export default function UploadDnaPage() {
                         style={{
                           padding: '0.85rem 1rem',
                           borderRadius: '10px',
-                          border: `1px solid ${selectedDnaAppointmentId === appt.id ? 'var(--gn-primary)' : 'rgba(255, 255, 255, 0.05)'}`,
-                          background: selectedDnaAppointmentId === appt.id ? 'rgba(16, 185, 129, 0.05)' : 'rgba(255, 255, 255, 0.01)',
+                          border: `1px solid ${selectedDnaAppointmentId === appt.id ? 'var(--gn-primary)' : 'color-mix(in srgb, var(--gn-text-primary) 5%, transparent)'}`,
+                          background: selectedDnaAppointmentId === appt.id ? 'color-mix(in srgb, var(--gn-primary) 5%, transparent)' : 'color-mix(in srgb, var(--gn-text-primary) 1%, transparent)',
                           cursor: 'pointer',
                           display: 'flex',
                           justifyContent: 'space-between',
@@ -437,7 +438,7 @@ export default function UploadDnaPage() {
 
             {file ? (
               <div className={styles.filePreview}>
-                <span className={styles.fileIcon}>🧬</span>
+                <span className={styles.fileIcon}><Icon name="dna" /></span>
                 <div className={styles.fileInfo}>
                   <p className={styles.fileName}>{file.name}</p>
                   <p className={styles.fileSize}>{formatBytes(file.size)}</p>
@@ -453,7 +454,7 @@ export default function UploadDnaPage() {
               </div>
             ) : (
               <div className={styles.dropContent}>
-                <span className={styles.dropIcon}>📂</span>
+                <span className={styles.dropIcon}><Icon name="folder" /></span>
                 <p className={styles.dropTitle}>
                   {dragOver ? (lang === "bn" ? "এখানে ফাইলটি ছেড়ে দিন!" : "Drop it here!") : d.dragDrop}
                 </p>
@@ -476,7 +477,7 @@ export default function UploadDnaPage() {
           <div style={{ background: "#090e17", border: "1px solid #1e293b", borderRadius: "16px", padding: "1.5rem", boxShadow: "0 10px 25px -5px rgba(0,0,0,0.3)", marginTop: "1.5rem" }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <h3 style={{ fontSize: "1.1rem", fontWeight: "600", color: "var(--gn-primary)", display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
-                <span style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '6px', borderRadius: '8px' }}>🧬</span>
+                <span style={{ background: 'color-mix(in srgb, var(--gn-primary) 10%, transparent)', padding: '6px', borderRadius: '8px' }}><Icon name="dna" /></span>
                 {d.selectRef}
               </h3>
             </div>
@@ -499,7 +500,7 @@ export default function UploadDnaPage() {
                     padding: '1rem 1.25rem',
                     borderRadius: '12px',
                     border: `2px solid ${linkUrl === opt.url ? 'var(--gn-primary)' : '#1e293b'}`,
-                    background: linkUrl === opt.url ? 'rgba(16, 185, 129, 0.05)' : '#05080d',
+                    background: linkUrl === opt.url ? 'color-mix(in srgb, var(--gn-primary) 5%, transparent)' : '#05080d',
                     cursor: 'pointer',
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -528,7 +529,7 @@ export default function UploadDnaPage() {
           {/* ── Error ──────────────────────────────────────────────── */}
           {error && (
             <div className={styles.errorBanner} role="alert">
-              ⚠️ {error}
+              {error}
             </div>
           )}
 
@@ -556,7 +557,7 @@ export default function UploadDnaPage() {
             <div style={{ marginTop: "1.5rem", background: "#090e17", border: (patientAge && patientSex) ? '1px solid rgba(129, 140, 248, 0.5)' : '1px solid rgba(248, 113, 113, 0.5)', borderRadius: "16px", padding: "1.5rem", boxShadow: "0 10px 25px -5px rgba(0,0,0,0.3)" }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
                 <h3 style={{ fontSize: "1.05rem", fontWeight: "700", color: "#818cf8", display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
-                  <span style={{ background: 'rgba(129, 140, 248, 0.15)', padding: '6px', borderRadius: '8px' }}>🧬</span>
+                  <span style={{ background: 'rgba(129, 140, 248, 0.15)', padding: '6px', borderRadius: '8px' }}><Icon name="dna" /></span>
                   {d.profileTitle}
                   {(!patientAge || !patientSex) && <span style={{ fontSize: '0.7rem', background: 'rgba(248,113,113,0.15)', color: '#f87171', padding: '2px 8px', borderRadius: '999px', border: '1px solid rgba(248,113,113,0.3)', marginLeft: '0.4rem' }}>{d.profileRequired}</span>}
                 </h3>
@@ -636,7 +637,7 @@ export default function UploadDnaPage() {
 
       {/* ── Privacy Assurance ───────────────────────────────────────── */}
       <div className={styles.privacyNote}>
-        <span>🔐</span>
+        <span><Icon name="lock-key" /></span>
         <p>
           {d.privacy}
         </p>

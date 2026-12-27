@@ -32,7 +32,7 @@ export function GlobalChatManager() {
         
         if (!userId || !active) return;
 
-        const wsBase = process.env.NEXT_PUBLIC_PYTHON_WS_URL || "ws://127.0.0.1:8000";
+        const wsBase = (process.env.NEXT_PUBLIC_PYTHON_WS_URL || "ws://127.0.0.1:8000").replace(/\/+$/, "");
         const socket = new WebSocket(`${wsBase}/ws/chat/${userId}`);
         wsRef.current = socket;
 
@@ -138,8 +138,7 @@ export function GlobalChatManager() {
           onClick={(e) => { e.stopPropagation(); setToast(null); }}
           style={{ background: "none", border: "none", color: "var(--gn-text-muted)", cursor: "pointer", fontSize: "1rem", padding: "0" }}
         >
-          ✖
-        </button>
+          </button>
       </div>
       <div style={{ color: "var(--gn-text-primary)", fontSize: "0.9rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", paddingLeft: "16px" }}>
         {toast.content}

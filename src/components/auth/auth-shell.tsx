@@ -46,7 +46,6 @@ export function AuthShell({ children }: AuthShellProps) {
           </Link>
 
           <div className={styles.storyBlock}>
-            <p className="eyebrow">Secure access</p>
             <h1>Access the GeneHub platform.</h1>
             <p>One account for genomic uploads, medication safety review, and real-time outbreak surveillance.</p>
           </div>

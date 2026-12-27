@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef, use, useCallback } from "react";
 import styles from "../Chat.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 interface Message {
   id: string;
@@ -326,7 +327,7 @@ export default function ChatRoom({ params }: { params: Promise<{ userId: string 
             <polyline points="13 2 13 9 20 9"></polyline>
           </svg>
           <span>{file.name}</span>
-          <button className={styles.cancelAttachBtn} onClick={() => setFile(null)}>✖</button>
+          <button className={styles.cancelAttachBtn} onClick={() => setFile(null)} aria-label="Remove attachment"><Icon name="x" size={16} /></button>
         </div>
       )}
 

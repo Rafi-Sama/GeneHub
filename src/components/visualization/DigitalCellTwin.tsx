@@ -126,7 +126,7 @@ export function DigitalCellTwin() {
         <div className={styles.actions}>
           {!drugApplied ? (
             <button className={styles.simBtn} onClick={runSim} disabled={simRunning}>
-              {simRunning ? "Simulating…" : "⚡ Apply Drug Interaction"}
+              {simRunning ? "Simulating…" : "Apply Drug Interaction"}
             </button>
           ) : (
             <button className={styles.resetBtn} onClick={resetSim}>↺ Reset to Baseline</button>

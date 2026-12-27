@@ -4,12 +4,13 @@ import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import styles from "./page.module.css";
 import { GenomeBrowser } from "@/components/visualization/GenomeBrowser";
+import { Icon } from "@/components/ui/Icon";
 
 const TABS = [
   {
     id: "chromosome",
     label: "Chromosome Map Viewer",
-    icon: "🧬",
+    icon: "dna",
     sub: "Explore chromosome mutations & risk loci",
   }
 ];
@@ -37,8 +38,7 @@ function VisualizationContent() {
       {/* Header */}
       <header className={styles.header}>
         <div className={styles.titleArea}>
-          <div className={styles.eyebrow}>🧬 Molecular Visualization Engine</div>
-          <h1 className={styles.title}>{activeTabData.icon} {activeTabData.label}</h1>
+          <h1 className={styles.title}>{activeTabData.label}</h1>
           <p className={styles.subtitle}>{activeTabData.sub}</p>
         </div>
       </header>
@@ -109,9 +109,9 @@ function VisualizationContent() {
                     <span className={styles.blinkDot} style={{ color: 'var(--gn-success)', textShadow: '0 0 8px var(--gn-success)' }}>●</span>
                     <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--gn-text-secondary)', letterSpacing: '0.05em' }}>SYSTEM ACTIVE</span>
                   </span>
-                  <div style={{ width: '1px', height: '12px', background: 'rgba(255,255,255,0.15)' }} />
+                  <div style={{ width: '1px', height: '12px', background: 'color-mix(in srgb, var(--gn-text-primary) 15%, transparent)' }} />
                   <span style={{ fontSize: '0.72rem', color: 'var(--gn-text-muted)', fontWeight: 500 }}>
-                    💡 Click on any chromosome strand to view alignments
+                    Click on any chromosome strand to view alignments
                   </span>
                 </div>
 
@@ -119,7 +119,7 @@ function VisualizationContent() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                   {highlightPosition !== undefined ? (
                     <>
-                      <div style={{ display: 'flex', alignItems: 'center', background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '6px', padding: '0.35rem 0.75rem', gap: '8px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', background: 'color-mix(in srgb, var(--gn-primary) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--gn-primary) 30%, transparent)', borderRadius: '6px', padding: '0.35rem 0.75rem', gap: '8px' }}>
                         <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--gn-success)', letterSpacing: '0.05em' }}>
                           FOCUS: POS {highlightPosition}
                         </span>
@@ -161,12 +161,12 @@ function VisualizationContent() {
                           transition: 'all 0.2s ease',
                         }}
                       >
-                        {showAllPins ? "🌐 Hide Overall Map" : "🔍 Show Overall Map"}
+                        {showAllPins ? "Hide Overall Map" : "Show Overall Map"}
                       </button>
                     </>
                   ) : (
                     <span style={{ fontSize: '0.72rem', color: 'var(--gn-primary)', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                      🌐 Overall Genome View
+                      Overall Genome View
                     </span>
                   )}
                 </div>
@@ -188,8 +188,8 @@ export default function VisualizationPage() {
   return (
     <Suspense fallback={
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '80vh' }}>
-        <div style={{ width: 60, height: 60, border: '4px solid rgba(16, 185, 129, 0.1)', borderLeftColor: '#10b981', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
-        <h2 style={{ marginTop: '2rem', color: '#10b981', letterSpacing: '0.1em' }}>LOADING VISUALIZATION...</h2>
+        <div style={{ width: 60, height: 60, border: '4px solid color-mix(in srgb, var(--gn-primary) 14%, transparent)', borderLeftColor: 'var(--gn-primary)', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
+        <h2 style={{ marginTop: '2rem', color: 'var(--gn-primary)', letterSpacing: '0.06em' }}>LOADING VISUALIZATION...</h2>
         <style>{`@keyframes spin { 100% { transform: rotate(360deg); } }`}</style>
       </div>
     }>

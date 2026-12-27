@@ -490,7 +490,6 @@ export function LoginForm({
       <AuthTabs />
 
       <div className={styles.headerBlock}>
-        <p className={styles.kicker}>Welcome back</p>
         <h1 className={styles.title}>Sign in to GeneHub</h1>
         <p className={styles.subtitle}>Access your secure workspace for uploads, reports, and medication-safety review.</p>
       </div>
@@ -646,7 +645,6 @@ export function RegisterForm({ error, status, message }: FormMessageProps) {
       <AuthTabs />
 
       <div className={styles.headerBlock}>
-        <p className={styles.kicker}>Launch your workspace</p>
         <h1 className={styles.title}>Create your account</h1>
         <p className={styles.subtitle}>Open a secure GeneHub workspace for uploads, reports, and governed access.</p>
       </div>

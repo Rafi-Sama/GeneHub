@@ -3,16 +3,23 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "bash ./start_all.sh",
+    "dev:web": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "jest"
+    "test": "jest",
+    "check:types": "tsc --noEmit",
+    "check:test": "jest --passWithNoTests",
+    "check:py:genomics": "cd microservices/genomics_engine && ../../.venv/bin/python -m pytest -q",
+    "check:py:epidemiology": "cd microservices/epidemiology && ../../.venv/bin/python -m pytest -q",
+    "check": "pnpm run check:types && pnpm run check:test && pnpm run check:py:genomics && pnpm run check:py:epidemiology"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.106.1",
     "firebase": "^12.11.0",
     "firebase-admin": "^13.8.0",
+    "lucide-react": "^1.88.0",
     "next": "^15.0.0",
     "nodemailer": "^8.0.2",
     "otplib": "^12.0.1",

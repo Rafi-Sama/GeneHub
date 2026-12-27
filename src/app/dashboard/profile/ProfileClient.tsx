@@ -147,7 +147,7 @@ export default function ProfileClient({ profile: initial }: { profile: Profile }
       <div className={styles.tabs}>
         {(["info", "security"] as const).map(tab => (
           <button key={tab} className={`${styles.tab} ${activeTab === tab ? styles.tabActive : ""}`} onClick={() => setActiveTab(tab)}>
-            {tab === "info" ? "👤 Profile Info" : "🔐 Security"}
+            {tab === "info" ? "Profile Info" : "Security"}
           </button>
         ))}
       </div>
@@ -160,10 +160,10 @@ export default function ProfileClient({ profile: initial }: { profile: Profile }
               <div className={styles.cardHeader}>
                 <h2 className={styles.cardTitle}>Personal Information</h2>
                 {!editing
-                  ? <button className={styles.editBtn} onClick={() => setEditing(true)}>✏️ Edit</button>
+                  ? <button className={styles.editBtn} onClick={() => setEditing(true)}>Edit</button>
                   : <div className={styles.btnRow}>
                       <button className={styles.cancelBtn} onClick={() => { setEditing(false); setForm({ firstName: profile.firstName, lastName: profile.lastName, bio: profile.bio, jobTitle: profile.jobTitle, phone: profile.phone, organization: profile.organization, accountCategory: profile.accountCategory, avatarUrl: profile.avatarUrl }); }}>Cancel</button>
-                      <button className={styles.saveBtn} onClick={saveProfile} disabled={isPending}>{isPending ? "Saving…" : "💾 Save"}</button>
+                      <button className={styles.saveBtn} onClick={saveProfile} disabled={isPending}>{isPending ? "Saving…" : "Save"}</button>
                     </div>
                 }
               </div>
@@ -268,7 +268,7 @@ export default function ProfileClient({ profile: initial }: { profile: Profile }
                 </div>
               )}
               <button className={styles.saveBtn} onClick={changePassword} disabled={isPending || !pwForm.next}>
-                {isPending ? "Updating…" : "🔐 Update Password"}
+                {isPending ? "Updating…" : "Update Password"}
               </button>
             </div>
 

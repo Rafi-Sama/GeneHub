@@ -1,52 +1,54 @@
 .container {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: linear-gradient(
-    180deg,
-    var(--gn-navy-strong) 0%,
-    #0b1e2f 54%,
-    #122c41 100%
-  );
+  background:
+    radial-gradient(60% 50% at 20% 10%, var(--gn-ambient-1), transparent 70%),
+    radial-gradient(50% 45% at 85% 90%, var(--gn-ambient-2), transparent 70%),
+    var(--gn-bg);
   padding: 1.5rem;
 }
 
 .content {
   max-width: 500px;
   width: 100%;
-  padding: 2rem;
-  border-radius: 16px;
-  background: var(--gn-paper-strong);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  padding: 2.25rem;
+  border-radius: var(--border-radius-xl);
+  border: 1px solid var(--gn-surface-border-strong);
+  background: var(--gn-bg-glass-strong);
+  backdrop-filter: var(--gn-blur-lg);
+  -webkit-backdrop-filter: var(--gn-blur-lg);
+  box-shadow: var(--shadow-popover);
   text-align: center;
 }
 
 .title {
-  margin: 0 0 1rem 0;
-  font-size: 1.5rem;
-  font-weight: 700;
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
   color: var(--gn-text-primary);
 }
 
 .message {
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 1.5rem;
   color: var(--gn-text-secondary);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .details {
   margin: 1.5rem 0;
   padding: 1rem;
-  border-radius: 8px;
-  background: rgba(220, 53, 69, 0.1);
-  border: 1px solid rgba(220, 53, 69, 0.3);
+  border-radius: var(--border-radius-md);
+  background: var(--risk-high-bg);
+  border: 1px solid var(--risk-high-border);
   cursor: pointer;
 }
 
 .details summary {
-  color: #dc3545;
-  font-weight: 500;
+  color: var(--gn-danger);
+  font-weight: 550;
   user-select: none;
 }
 
@@ -57,30 +59,33 @@
 .errorText {
   margin-top: 0.75rem;
   padding: 0.75rem;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--border-radius-sm);
+  background: var(--gn-bg-soft);
+  border: 1px solid var(--gn-surface-border);
   overflow-x: auto;
-  font-size: 0.85rem;
-  color: #f8f9fa;
+  font-size: 0.82rem;
+  color: var(--gn-text-primary);
   text-align: left;
 }
 
 .button {
-  padding: 0.7rem 1.5rem;
-  border: none;
-  border-radius: 8px;
-  background: var(--gn-blue);
-  color: white;
-  font-size: 0.95rem;
+  min-height: 42px;
+  padding: 0.65rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--gn-inverse-bg);
+  color: var(--gn-inverse-text);
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 200ms ease;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) ease;
 }
 
 .button:hover {
-  background: var(--gn-blue-dark, #1e5a8e);
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 
 .button:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
 }

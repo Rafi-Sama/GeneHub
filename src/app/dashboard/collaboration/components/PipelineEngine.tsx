@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import styles from "./PipelineEngine.module.css";
 import { Pipeline } from "../collab-data";
+import { Icon } from "@/components/ui/Icon";
 
 interface Props {
   pipelines: Pipeline[];
@@ -53,7 +54,7 @@ export default function PipelineEngine({ pipelines, onToggle, onSpawn }: Props) 
           <h2>Pipeline Engine</h2>
         </div>
         <button className={styles.spawnBtn} onClick={onSpawn} title="Launch Demo Pipeline">
-          🚀 Launch Pipeline
+          Launch Pipeline
         </button>
       </div>
 
@@ -92,8 +93,8 @@ export default function PipelineEngine({ pipelines, onToggle, onSpawn }: Props) 
             <div className={styles.pipeControls} onClick={e => e.stopPropagation()}>
               {pipe.status === "running" && (
                 <>
-                  <button className={styles.pipeCtrlBtn} onClick={() => onToggle(pipe.id, "pause")} title="Pause">⏸</button>
-                  <button className={styles.pipeCtrlBtnDanger} onClick={() => onToggle(pipe.id, "stop")} title="Stop">⏹</button>
+                  <button className={styles.pipeCtrlBtn} onClick={() => onToggle(pipe.id, "pause")} title="Pause" aria-label="Pause"><Icon name="pause" size={14} /></button>
+                  <button className={styles.pipeCtrlBtnDanger} onClick={() => onToggle(pipe.id, "stop")} title="Stop" aria-label="Stop"><Icon name="stop" size={14} /></button>
                 </>
               )}
               {pipe.status === "paused" && (
@@ -104,8 +105,7 @@ export default function PipelineEngine({ pipelines, onToggle, onSpawn }: Props) 
                 onClick={() => router.push(`/dashboard/collaboration/pipeline/${pipe.id}`)}
                 title="View Logs"
               >
-                📋
-              </button>
+                </button>
             </div>
 
             {/* Stage DAG */}

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 interface SpecialistRec {
   name: string;
@@ -394,7 +395,7 @@ export default function ClientSpecialists({
           <h1 className={styles.title}>{d.title}</h1>
         </div>
         <div className={styles.emptyState}>
-          <span className={styles.emptyIcon}>🏥</span>
+          <span className={styles.emptyIcon}><Icon name="hospital" /></span>
           <h2 className={styles.emptyTitle}>{d.analysisRequired}</h2>
           <p className={styles.emptyDesc}>{d.analysisRequiredDesc}</p>
           <Link href="/user/results" className={styles.btnPrimary}>
@@ -412,7 +413,7 @@ export default function ClientSpecialists({
           <h1 className={styles.title}>{d.title}</h1>
         </div>
         <div className={styles.emptyState}>
-          <span className={styles.emptyIcon}>⚠️</span>
+          <span className={styles.emptyIcon}><Icon name="alert" /></span>
           <h2 className={styles.emptyTitle}>{d.failedTitle}</h2>
           <p className={styles.emptyDesc}>
             {error || "Could not generate recommendations."}
@@ -438,8 +439,8 @@ export default function ClientSpecialists({
       {!isCoordinator && referrals.length > 0 && (
         <div
           style={{
-            background: "rgba(16, 185, 129, 0.1)",
-            border: "1px solid rgba(16, 185, 129, 0.3)",
+            background: "color-mix(in srgb, var(--gn-primary) 10%, transparent)",
+            border: "1px solid color-mix(in srgb, var(--gn-primary) 30%, transparent)",
             borderRadius: "12px",
             padding: "1.5rem",
             marginBottom: "2rem",
@@ -456,7 +457,7 @@ export default function ClientSpecialists({
               gap: "0.5rem",
             }}
           >
-            <span>📋</span>{" "}
+            <span><Icon name="clipboard" /></span>{" "}
             {lang === "bn"
               ? "আপনার কেয়ার কোঅর্ডিনেটরের রেফারেল"
               : "Referrals from your Care Coordinator"}
@@ -471,7 +472,7 @@ export default function ClientSpecialists({
                   background: "rgba(0,0,0,0.2)",
                   padding: "1rem",
                   borderRadius: "8px",
-                  border: "1px solid rgba(255,255,255,0.05)",
+                  border: "1px solid color-mix(in srgb, var(--gn-text-primary) 5%, transparent)",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
@@ -481,7 +482,7 @@ export default function ClientSpecialists({
                   <h4
                     style={{
                       margin: "0 0 0.25rem 0",
-                      color: "#fff",
+                      color: "var(--gn-text-primary)",
                       fontSize: "1rem",
                     }}
                   >
@@ -531,13 +532,13 @@ export default function ClientSpecialists({
                       background: appointments.some(
                         (a) => a.doctor_name === ref.specialist_name,
                       )
-                        ? "rgba(14, 165, 233, 0.2)"
-                        : "var(--gn-blue)",
+                        ? "var(--gn-primary-glow)"
+                        : "var(--gn-primary)",
                       color: appointments.some(
                         (a) => a.doctor_name === ref.specialist_name,
                       )
-                        ? "#0ea5e9"
-                        : "#fff",
+                        ? "var(--gn-primary)"
+                        : "var(--gn-primary-ink)",
                       border: "none",
                       padding: "0.5rem 1rem",
                       borderRadius: "6px",
@@ -581,14 +582,14 @@ export default function ClientSpecialists({
             style={{
               fontSize: "1.1rem",
               fontWeight: "600",
-              color: "#0ea5e9",
+              color: "var(--gn-primary)",
               marginBottom: "1rem",
               display: "flex",
               alignItems: "center",
               gap: "0.5rem",
             }}
           >
-            <span>📅</span>{" "}
+            <span><Icon name="calendar" /></span>{" "}
             {lang === "bn"
               ? "আপনার বুক করা অ্যাপয়েন্টমেন্টসমূহ"
               : "Your Scheduled Appointments"}
@@ -603,7 +604,7 @@ export default function ClientSpecialists({
                   background: "rgba(0,0,0,0.2)",
                   padding: "1rem",
                   borderRadius: "8px",
-                  border: "1px solid rgba(255,255,255,0.05)",
+                  border: "1px solid color-mix(in srgb, var(--gn-text-primary) 5%, transparent)",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
@@ -613,7 +614,7 @@ export default function ClientSpecialists({
                   <h4
                     style={{
                       margin: "0 0 0.25rem 0",
-                      color: "#fff",
+                      color: "var(--gn-text-primary)",
                       fontSize: "1rem",
                     }}
                   >
@@ -632,7 +633,7 @@ export default function ClientSpecialists({
                 <div style={{ textAlign: "right" }}>
                   <span
                     style={{
-                      background: "#0ea5e9",
+                      background: "var(--gn-primary)",
                       color: "#000",
                       padding: "0.25rem 0.75rem",
                       borderRadius: "999px",
@@ -668,7 +669,7 @@ export default function ClientSpecialists({
         {recommendations.map((rec, idx) => (
           <div key={idx} className={styles.hospitalCard}>
             <div className={styles.cardHeader}>
-              <div className={styles.hospitalIcon}>🩺</div>
+              <div className={styles.hospitalIcon}><Icon name="stethoscope" /></div>
               <div className={styles.hospitalInfo}>
                 <h3 className={styles.doctorName}>
                   {lang === "bn" ? rec.nameBn : rec.name}
@@ -678,10 +679,10 @@ export default function ClientSpecialists({
                 </p>
                 <div className={styles.metaInfo}>
                   <p className={styles.metaItem}>
-                    🏥 {lang === "bn" ? rec.hospitalNameBn : rec.hospitalName}
+                    {lang === "bn" ? rec.hospitalNameBn : rec.hospitalName}
                   </p>
                   <p className={styles.metaItem}>
-                    🕒 {lang === "bn" ? rec.hoursBn : rec.hours}
+                    {lang === "bn" ? rec.hoursBn : rec.hours}
                   </p>
                 </div>
               </div>
@@ -702,7 +703,7 @@ export default function ClientSpecialists({
                     background: referrals.some(
                       (r) => r.specialist_name === rec.name,
                     )
-                      ? "rgba(16, 185, 129, 0.2)"
+                      ? "color-mix(in srgb, var(--gn-primary) 20%, transparent)"
                       : "var(--gn-primary)",
                     color: referrals.some(
                       (r) => r.specialist_name === rec.name,
@@ -761,15 +762,15 @@ export default function ClientSpecialists({
                         a.doctor_name ===
                         (lang === "bn" ? rec.nameBn : rec.name),
                     )
-                      ? "rgba(14, 165, 233, 0.2)"
-                      : "var(--gn-blue)",
+                      ? "var(--gn-primary-glow)"
+                      : "var(--gn-primary)",
                     color: appointments.some(
                       (a) =>
                         a.doctor_name ===
                         (lang === "bn" ? rec.nameBn : rec.name),
                     )
-                      ? "#0ea5e9"
-                      : "#fff",
+                      ? "var(--gn-primary)"
+                      : "var(--gn-primary-ink)",
                     border: "none",
                     padding: "0.75rem 1rem",
                     borderRadius: "8px",
@@ -831,7 +832,7 @@ export default function ClientSpecialists({
             <h3
               style={{
                 margin: "0 0 0.5rem 0",
-                color: "#fff",
+                color: "var(--gn-text-primary)",
                 fontSize: "1.25rem",
                 fontWeight: "800",
               }}
@@ -883,11 +884,11 @@ export default function ClientSpecialists({
                   min={new Date().toISOString().split("T")[0]}
                   onChange={(e) => setBookingDate(e.target.value)}
                   style={{
-                    background: "rgba(255,255,255,0.05)",
+                    background: "color-mix(in srgb, var(--gn-text-primary) 5%, transparent)",
                     border: "1px solid var(--gn-surface-border-strong)",
                     padding: "0.75rem",
                     borderRadius: "8px",
-                    color: "#fff",
+                    color: "var(--gn-text-primary)",
                     fontSize: "0.95rem",
                     outline: "none",
                   }}
@@ -914,34 +915,34 @@ export default function ClientSpecialists({
                   value={bookingTime}
                   onChange={(e) => setBookingTime(e.target.value)}
                   style={{
-                    background: "rgba(255,255,255,0.05)",
+                    background: "color-mix(in srgb, var(--gn-text-primary) 5%, transparent)",
                     border: "1px solid var(--gn-surface-border-strong)",
                     padding: "0.75rem",
                     borderRadius: "8px",
-                    color: "#fff",
+                    color: "var(--gn-text-primary)",
                     fontSize: "0.95rem",
                     outline: "none",
                   }}
                 >
-                  <option style={{ background: "#111" }} value="10:00 AM">
+                  <option value="10:00 AM">
                     10:00 AM
                   </option>
-                  <option style={{ background: "#111" }} value="11:00 AM">
+                  <option value="11:00 AM">
                     11:00 AM
                   </option>
-                  <option style={{ background: "#111" }} value="12:00 PM">
+                  <option value="12:00 PM">
                     12:00 PM
                   </option>
-                  <option style={{ background: "#111" }} value="02:00 PM">
+                  <option value="02:00 PM">
                     02:00 PM
                   </option>
-                  <option style={{ background: "#111" }} value="03:00 PM">
+                  <option value="03:00 PM">
                     03:00 PM
                   </option>
-                  <option style={{ background: "#111" }} value="04:00 PM">
+                  <option value="04:00 PM">
                     04:00 PM
                   </option>
-                  <option style={{ background: "#111" }} value="05:00 PM">
+                  <option value="05:00 PM">
                     05:00 PM
                   </option>
                 </select>
@@ -969,9 +970,9 @@ export default function ClientSpecialists({
                   disabled={bookingLoading}
                   style={{
                     flex: 1,
-                    background: "var(--gn-blue)",
+                    background: "var(--gn-primary)",
                     border: "none",
-                    color: "#fff",
+                    color: "var(--gn-primary-ink)",
                     padding: "0.75rem",
                     borderRadius: "8px",
                     fontWeight: "700",

@@ -211,7 +211,7 @@ export default function ActivityStream({
                   {stream.type}
                 </span>
                 {stream.region && (
-                  <span className={styles.regionBadge}>📍 {stream.region}</span>
+                  <span className={styles.regionBadge}>{stream.region}</span>
                 )}
                 <span className={styles.expandHint}>→ View Details</span>
               </div>

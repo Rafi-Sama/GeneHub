@@ -1,0 +1,33 @@
+# Render Blueprint — Free Tier deployment for GeneHub Python microservices
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: genonexus-genomics-engine
+    runtime: python
+    plan: free
+    rootDir: microservices/genomics_engine
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+
+  - type: web
+    name: genonexus-epidemiology
+    runtime: python
+    plan: free
+    rootDir: microservices/epidemiology
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: ALLOWED_ORIGINS
+        sync: false

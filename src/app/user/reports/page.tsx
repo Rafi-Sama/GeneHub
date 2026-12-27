@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 interface Report {
   id: string;
@@ -137,7 +138,7 @@ export default function ReportsPage() {
           <p className={styles.subtitle}>{d.loading}</p>
         </div>
         <div style={{ display: "flex", justifyContent: "center", padding: "4rem" }}>
-          <div style={{ width: 40, height: 40, border: '3px solid rgba(16, 185, 129, 0.1)', borderLeftColor: '#10b981', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
+          <div style={{ width: 40, height: 40, border: '3px solid color-mix(in srgb, var(--gn-primary) 10%, transparent)', borderLeftColor: '#10b981', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
           <style>{`@keyframes spin { 100% { transform: rotate(360deg); } }`}</style>
         </div>
       </div>
@@ -169,7 +170,7 @@ export default function ReportsPage() {
 
       {reports.length === 0 ? (
         <div className={styles.emptyState}>
-          <div className={styles.emptyIcon}>📄</div>
+          <div className={styles.emptyIcon}><Icon name="doc" /></div>
           <h2 className={styles.emptyTitle}>{d.emptyTitle}</h2>
           <p className={styles.emptyDesc}>
             {d.emptyDesc}
@@ -193,7 +194,7 @@ export default function ReportsPage() {
             return (
               <Link key={report.id} href={`/user/reports/${report.id}`} className={styles.reportCard}>
                 <div className={styles.cardHeader}>
-                  <div className={styles.reportIcon}>🧬</div>
+                  <div className={styles.reportIcon}><Icon name="dna" /></div>
                   <span className={styles.statusBadge}>
                     {report.status === "completed" && lang === "bn" ? "সম্পন্ন" : report.status}
                   </span>

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 interface ClientDashboardProps {
   firstName: string;
@@ -13,10 +14,10 @@ interface ClientDashboardProps {
 }
 
 const EN_PATIENT = {
-  welcome: "Welcome back 👋",
+  welcome: "Welcome back",
   hello: "Hello",
   sub: "Your personal genetic health dashboard. View your approved genetic health insights, lifestyle recommendations, and referred specialists.",
-  uploadDnaBtn: "📊 View My Insights",
+  uploadDnaBtn: "View My Insights",
   filesUploaded: "My DNA Samples",
   analysesCompleted: "Reports Completed",
   markersChecked: "Health Markers Checked",
@@ -50,10 +51,10 @@ const EN_PATIENT = {
 };
 
 const BN_PATIENT = {
-  welcome: "স্বাগতম 👋",
+  welcome: "স্বাগতম",
   hello: "হ্যালো",
   sub: "আপনার ব্যক্তিগত জেনেটিক স্বাস্থ্য ড্যাশবোর্ড। আপনার অনুমোদিত জেনেটিক স্বাস্থ্য সংক্রান্ত তথ্য, জীবনযাত্রার সুপারিশ এবং রেফার করা স্পেশালিস্টদের তালিকা দেখুন।",
-  uploadDnaBtn: "📊 আমার ফলাফল দেখুন",
+  uploadDnaBtn: "আমার ফলাফল দেখুন",
   filesUploaded: "আমার ডিএনএ নমুনা",
   analysesCompleted: "রিপোর্ট সম্পন্ন হয়েছে",
   markersChecked: "পরীক্ষিত হেলথ মার্কার",
@@ -87,10 +88,10 @@ const BN_PATIENT = {
 };
 
 const EN_COORDINATOR = {
-  welcome: "Welcome back 👋",
+  welcome: "Welcome back",
   hello: "Hello, Coordinator",
   sub: "Clinical Ingestion Portal. Ingest patient genomic files, run variant calling/alignment pipelines, and coordinate specialist referrals.",
-  uploadDnaBtn: "🧬 Upload Patient DNA",
+  uploadDnaBtn: "Upload Patient DNA",
   filesUploaded: "Patient Samples Ingested",
   analysesCompleted: "Diagnostic Reports Ready",
   markersChecked: "Pathogenic Markers Checked",
@@ -124,10 +125,10 @@ const EN_COORDINATOR = {
 };
 
 const BN_COORDINATOR = {
-  welcome: "স্বাগতম 👋",
+  welcome: "স্বাগতম",
   hello: "হ্যালো, কোঅর্ডিনেটর",
   sub: "ক্লিনিক্যাল ইনটেক পোর্টাল। রোগীর জিনোমিক ফাইল আপলোড করুন, ভ্যারিয়েন্ট কলিং/অ্যালাইনমেন্ট পাইপলাইন চালান এবং স্পেশালিস্ট রেফারেল পরিচালনা করুন।",
-  uploadDnaBtn: "🧬 রোগীর ডিএনএ আপলোড করুন",
+  uploadDnaBtn: "রোগীর ডিএনএ আপলোড করুন",
   filesUploaded: "রোগীর নমুনা আপলোড করা হয়েছে",
   analysesCompleted: "ডায়াগনস্টিক রিপোর্ট প্রস্তুত",
   markersChecked: "পরীক্ষিত প্যাথোজেনিক মার্কার",
@@ -241,7 +242,6 @@ export function ClientDashboard({ firstName, filesCount, analysesCount, markersC
       {/* ── Welcome Hero ──────────────────────────────────────────────── */}
       <section className={styles.hero}>
         <div className={styles.heroContent}>
-          <p className={styles.heroGreeting}>{d.welcome}</p>
           <h1 className={styles.heroTitle}>{d.hello}, {firstName}!</h1>
           <p className={styles.heroSub}>
             {d.sub}
@@ -259,7 +259,7 @@ export function ClientDashboard({ firstName, filesCount, analysesCount, markersC
       {/* ── Quick Stats ───────────────────────────────────────────────── */}
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>
-          <span className={styles.statIcon}>🧬</span>
+          <span className={styles.statIcon}><Icon name="dna" /></span>
           <span className={styles.statLabel}>{d.filesUploaded}</span>
           <span className={styles.statValue}>{filesCount}</span>
           <span className={styles.statSub}>
@@ -267,7 +267,7 @@ export function ClientDashboard({ firstName, filesCount, analysesCount, markersC
           </span>
         </div>
         <div className={styles.statCard}>
-          <span className={styles.statIcon}>📊</span>
+          <span className={styles.statIcon}><Icon name="chart" /></span>
           <span className={styles.statLabel}>{d.analysesCompleted}</span>
           <span className={styles.statValue}>{analysesCount}</span>
           <span className={styles.statSub}>
@@ -275,7 +275,7 @@ export function ClientDashboard({ firstName, filesCount, analysesCount, markersC
           </span>
         </div>
         <div className={styles.statCard}>
-          <span className={styles.statIcon}>✅</span>
+          <span className={styles.statIcon}><Icon name="check" /></span>
           <span className={styles.statLabel}>{d.markersChecked}</span>
           <span className={styles.statValue}>{markersChecked}</span>
           <span className={styles.statSub}>
@@ -283,7 +283,7 @@ export function ClientDashboard({ firstName, filesCount, analysesCount, markersC
           </span>
         </div>
         <div className={styles.statCard}>
-          <span className={styles.statIcon}>🔒</span>
+          <span className={styles.statIcon}><Icon name="lock" /></span>
           <span className={styles.statLabel}>{d.privacyStatus}</span>
           <span className={styles.statValue} style={{ fontSize: "1rem" }}>{d.protected}</span>
           <span className={styles.statSub}>{d.dataEncrypted}</span>
@@ -296,7 +296,7 @@ export function ClientDashboard({ firstName, filesCount, analysesCount, markersC
             {/* Booking Form Card */}
             <div className={styles.bookingCard}>
               <h3 className={styles.bookingTitle}>
-                <span role="img" aria-label="dna">🧬</span> {lang === "bn" ? "ডিএনএ বিশ্লেষণ অনুরোধ" : "Request DNA Analysis"}
+                <Icon name="dna" /> {lang === "bn" ? "ডিএনএ বিশ্লেষণ অনুরোধ" : "Request DNA Analysis"}
               </h3>
               <p className={styles.bookingDesc}>
                 {lang === "bn"
@@ -358,7 +358,7 @@ export function ClientDashboard({ firstName, filesCount, analysesCount, markersC
             {/* List Card */}
             <div className={styles.requestsCard}>
               <h3 className={styles.requestsTitle}>
-                <span role="img" aria-label="clipboard">📋</span> {lang === "bn" ? "অনুরোধকৃত ডিএনএ বিশ্লেষণসমূহ" : "Requested DNA Analyses"}
+                <Icon name="clipboard" /> {lang === "bn" ? "অনুরোধকৃত ডিএনএ বিশ্লেষণসমূহ" : "Requested DNA Analyses"}
               </h3>
               {dnaAppointments.length === 0 ? (
                 <p className={styles.requestsEmpty}>
@@ -402,7 +402,7 @@ export function ClientDashboard({ firstName, filesCount, analysesCount, markersC
         <div className={styles.actionsGrid}>
           {isCoordinator && (
             <Link href="/user/upload-dna" className={styles.actionCard} id="action-upload">
-              <span className={styles.actionEmoji}>📤</span>
+              <span className={styles.actionEmoji}><Icon name="upload" /></span>
               <p className={styles.actionTitle}>{d.uploadTitle}</p>
               <p className={styles.actionDesc}>
                 {d.uploadDesc}
@@ -412,7 +412,7 @@ export function ClientDashboard({ firstName, filesCount, analysesCount, markersC
           )}
 
           <Link href="/user/results" className={styles.actionCard} id="action-results">
-            <span className={styles.actionEmoji}>📋</span>
+            <span className={styles.actionEmoji}><Icon name="clipboard" /></span>
             <p className={styles.actionTitle}>{d.resultsTitle}</p>
             <p className={styles.actionDesc}>
               {d.resultsDesc}
@@ -421,7 +421,7 @@ export function ClientDashboard({ firstName, filesCount, analysesCount, markersC
           </Link>
 
           <Link href="/user/profile" className={styles.actionCard} id="action-profile">
-            <span className={styles.actionEmoji}>👤</span>
+            <span className={styles.actionEmoji}><Icon name="user" /></span>
             <p className={styles.actionTitle}>{d.profileTitle}</p>
             <p className={styles.actionDesc}>
               {d.profileDesc}
@@ -468,7 +468,7 @@ export function ClientDashboard({ firstName, filesCount, analysesCount, markersC
 
       {/* ── Privacy Notice ────────────────────────────────────────────── */}
       <div className={styles.privacyBanner} role="note">
-        <span className={styles.privacyIcon}>🔐</span>
+        <span className={styles.privacyIcon}><Icon name="lock-key" /></span>
         <p className={styles.privacyText}>
           <strong>{d.privacyTitle}</strong> {d.privacyDesc}
         </p>

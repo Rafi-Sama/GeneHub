@@ -35,18 +35,18 @@
   text-transform: uppercase;
   color: var(--gn-primary);
   background: var(--gn-primary-glow);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 25%, transparent);
   border-radius: 999px;
   padding: 0.28rem 0.75rem;
   width: fit-content;
 }
 
 .title {
-  font-size: 1.85rem;
-  font-weight: 700;
-  color: var(--gn-white);
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  font-weight: 650;
+  color: var(--gn-text-primary);
   margin: 0;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
 }
 
 .subtitle {
@@ -112,7 +112,7 @@
 
 .formatExt {
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 700;
   font-family: monospace;
 }
 
@@ -124,7 +124,7 @@
 
 .maxSizeCard { align-items: center; justify-content: center; text-align: center; }
 .maxSizeLabel { font-size: 0.8rem; color: var(--gn-text-secondary); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
-.maxSizeValue { font-size: 1.25rem; font-weight: 800; color: var(--gn-white); }
+.maxSizeValue { font-size: 1.25rem; font-weight: 700; color: var(--gn-white); }
 
 /* ── Dropzone ──────────────────────────────────────────────────── */
 .dropzone {
@@ -155,7 +155,7 @@
 
 .dropzoneActive {
   border-color: var(--gn-primary);
-  background: rgba(16, 185, 129, 0.04);
+  background: color-mix(in srgb, var(--gn-primary) 4%, transparent);
   transform: scale(1.01);
 }
 
@@ -174,7 +174,7 @@
   width: 64px;
   height: 64px;
   background: var(--gn-primary-glow);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 25%, transparent);
   border-radius: 16px;
   display: flex;
   align-items: center;
@@ -220,7 +220,7 @@
 
 .browseButton {
   background: var(--gn-primary);
-  color: #fff;
+  color: var(--gn-primary-ink);
   padding: 0.6rem 1.5rem;
   border-radius: 999px;
   font-weight: 600;
@@ -304,13 +304,13 @@
 }
 
 .status_success {
-  border-color: rgba(16, 185, 129, 0.25);
-  background: linear-gradient(to right, rgba(16, 185, 129, 0.04), var(--gn-bg-glass));
+  border-color: color-mix(in srgb, var(--gn-primary) 25%, transparent);
+  background: linear-gradient(to right, color-mix(in srgb, var(--gn-primary) 4%, transparent), var(--gn-bg-glass));
 }
 
 .status_error {
-  border-color: rgba(244, 63, 94, 0.25);
-  background: linear-gradient(to right, rgba(244, 63, 94, 0.04), var(--gn-bg-glass));
+  border-color: color-mix(in srgb, var(--gn-danger) 25%, transparent);
+  background: linear-gradient(to right, color-mix(in srgb, var(--gn-danger) 4%, transparent), var(--gn-bg-glass));
 }
 
 .fileIconCol { flex-shrink: 0; }
@@ -390,9 +390,9 @@
 .nextStep p { margin: 0; color: var(--gn-text-secondary); font-size: 0.82rem; }
 
 .nextStepButton {
-  background: rgba(16, 185, 129, 0.1);
+  background: color-mix(in srgb, var(--gn-primary) 10%, transparent);
   color: var(--gn-success);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 25%, transparent);
   padding: 0.45rem 1rem;
   border-radius: 999px;
   font-size: 0.82rem;
@@ -403,7 +403,7 @@
 }
 
 .nextStepButton:hover {
-  background: rgba(16, 185, 129, 0.2);
+  background: color-mix(in srgb, var(--gn-primary) 20%, transparent);
   transform: translateX(3px);
 }
 

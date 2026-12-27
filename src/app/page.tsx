@@ -210,10 +210,8 @@ export default function HomePage() {
 
         <div className={`pageShell ${styles.heroGrid}`}>
           <div className={`${styles.heroContent} animate-fade-in-up`}>
-            <p className="eyebrow">Genomics intelligence, made visual</p>
-
             <div className={styles.heroCopy}>
-              <h1>See GeneHub as a live platform, not a wall of copy.</h1>
+              <h1>Genomic data, read clearly and acted on safely.</h1>
               <p className={styles.heroDescription}>
                 Secure intake, signal-rich interpretation, clinician-ready reporting, and
                 governance controls inside one modern workspace.
@@ -230,23 +228,11 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className={`${styles.heroVisual} animate-fade-in-scale delay-200`}>
+          <div className={styles.heroVisual}>
             <div className={styles.visualHalo} />
             <div className={styles.visualFrame}>
               <DnaHelix />
             </div>
-
-            <article className={`${styles.floatCard} ${styles.floatCardTop}`}>
-              <span className={styles.floatLabel}>GeneHub workspace</span>
-              <strong>Medication safety lane</strong>
-              <p>Patient intake, DNA normalization, and review routing stay on one platform surface.</p>
-            </article>
-
-            <article className={`${styles.floatCard} ${styles.floatCardBottom}`}>
-              <span className={styles.floatLabel}>Governance vault</span>
-              <strong>Consent, access + audit</strong>
-              <p>Ownership states stay visible beside signal review instead of hidden in settings.</p>
-            </article>
           </div>
         </div>
 
@@ -290,11 +276,10 @@ export default function HomePage() {
           <div className={styles.platformShell}>
             <div className={styles.platformHeader}>
               <div className={styles.sectionIntro}>
-                <p className="eyebrow">Platform map</p>
                 <h2>One core workspace with four visible signal layers.</h2>
                 <p>
-                  The page now explains GeneHub in a cleaner order: what enters the platform,
-                  how signal is generated, and where trust stays visible.
+                  What enters the platform, how signal is generated, and where trust stays
+                  visible, in one connected workspace.
                 </p>
               </div>
 
@@ -336,11 +321,10 @@ export default function HomePage() {
         <div className="pageShell">
           <div className={styles.workflowStack}>
             <div className={styles.workflowIntro}>
-              <p className="eyebrow">Workflow</p>
               <h2>Short journey. Clear states.</h2>
               <p>
-                The workflow section now reads in one sequence: guided steps first, interactive
-                workspace second.
+                Four guided steps take a raw DNA export to a clinician-ready report, with every
+                state visible along the way.
               </p>
             </div>
 
@@ -363,8 +347,7 @@ export default function HomePage() {
               <article className={styles.workspacePanel}>
                 <div className={styles.workspaceHeader}>
                   <div>
-                    <p className={styles.panelEyebrow}>Interactive surfaces</p>
-                    <h2>Show the product through motion, states, and data cues.</h2>
+                    <h2>One workspace from upload to handoff.</h2>
                   </div>
                   <span className={styles.workspaceStatus}>Guided mode</span>
                 </div>
@@ -429,7 +412,6 @@ export default function HomePage() {
             <article className={styles.reportCard}>
               <div className={styles.reportHeader}>
                 <div>
-                  <p className={styles.reportMeta}>Clinical preview</p>
                   <h2>Medication safety dossier</h2>
                 </div>
                 <span className={styles.reportPill}>Priority review</span>
@@ -461,7 +443,7 @@ export default function HomePage() {
               </div>
 
               <div className={styles.reportNote}>
-                <p className={styles.reportNoteLabel}>Design goal</p>
+                <p className={styles.reportNoteLabel}>Reading order</p>
                 <p>
                   High-priority signals lead the report, and the recommended action stays readable
                   at a glance.
@@ -471,11 +453,10 @@ export default function HomePage() {
 
             <aside className={styles.trustStack}>
               <div className={styles.trustIntro}>
-                <p className="eyebrow">Trust layer</p>
-                <h2>Less marketing noise, more usable confidence.</h2>
+                <h2>Evidence you can check, controls you can see.</h2>
                 <p>
-                  Clear evidence, visible governance, and calmer hierarchy make the platform feel
-                  credible faster.
+                  Clear evidence, visible governance, and a calm hierarchy keep clinical review
+                  grounded.
                 </p>
               </div>
 
@@ -508,11 +489,10 @@ export default function HomePage() {
         <div className="pageShell">
           <div className={styles.ctaCard}>
             <div>
-              <p className="eyebrow">Workspace access</p>
               <h2>Open the secure workspace and start with the first real flow.</h2>
               <p>
-                The landing page now leads directly into onboarding instead of stopping at a
-                marketing shell.
+                Create an account, upload a DNA export, and get a readable report in the same
+                session.
               </p>
             </div>
 

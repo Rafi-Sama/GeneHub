@@ -59,7 +59,7 @@ export function VirusTracker() {
       {/* Map */}
       <div className={styles.mapArea}>
         <div className={styles.mapHeader}>
-          <span className={styles.mapTitle}>🌍 Global Outbreak Map</span>
+          <span className={styles.mapTitle}>Global Outbreak Map</span>
           <span className={styles.liveTag}><span className={styles.liveDot} />Live Tracking</span>
         </div>
         <div className={styles.mapContainer}>
@@ -67,26 +67,26 @@ export function VirusTracker() {
           <svg className={styles.worldMap} viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg">
             {/* Grid lines */}
             {Array.from({ length: 9 }).map((_, i) => (
-              <line key={`h${i}`} x1="0" y1={i * 50} x2="900" y2={i * 50} stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
+              <line key={`h${i}`} x1="0" y1={i * 50} x2="900" y2={i * 50} stroke="color-mix(in srgb, var(--gn-text-primary) 4%, transparent)" strokeWidth="1" />
             ))}
             {Array.from({ length: 19 }).map((_, i) => (
-              <line key={`v${i}`} x1={i * 50} y1="0" x2={i * 50} y2="450" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
+              <line key={`v${i}`} x1={i * 50} y1="0" x2={i * 50} y2="450" stroke="color-mix(in srgb, var(--gn-text-primary) 4%, transparent)" strokeWidth="1" />
             ))}
             {/* Continents - stylized polygons */}
             {/* North America */}
-            <path d="M80,60 L200,50 L230,120 L200,200 L150,220 L100,180 L60,140 Z" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.3)" strokeWidth="1" />
+            <path d="M80,60 L200,50 L230,120 L200,200 L150,220 L100,180 L60,140 Z" fill="color-mix(in srgb, var(--gn-primary) 8%, transparent)" stroke="color-mix(in srgb, var(--gn-primary) 30%, transparent)" strokeWidth="1" />
             {/* South America */}
-            <path d="M160,240 L230,230 L250,320 L220,390 L170,400 L140,340 L130,270 Z" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.3)" strokeWidth="1" />
+            <path d="M160,240 L230,230 L250,320 L220,390 L170,400 L140,340 L130,270 Z" fill="color-mix(in srgb, var(--gn-primary) 8%, transparent)" stroke="color-mix(in srgb, var(--gn-primary) 30%, transparent)" strokeWidth="1" />
             {/* Europe */}
-            <path d="M370,40 L460,35 L480,80 L450,120 L400,130 L360,100 Z" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.3)" strokeWidth="1" />
+            <path d="M370,40 L460,35 L480,80 L450,120 L400,130 L360,100 Z" fill="color-mix(in srgb, var(--gn-primary) 8%, transparent)" stroke="color-mix(in srgb, var(--gn-primary) 30%, transparent)" strokeWidth="1" />
             {/* Africa */}
-            <path d="M380,140 L460,130 L490,230 L460,340 L400,350 L360,260 L350,180 Z" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.3)" strokeWidth="1" />
+            <path d="M380,140 L460,130 L490,230 L460,340 L400,350 L360,260 L350,180 Z" fill="color-mix(in srgb, var(--gn-primary) 8%, transparent)" stroke="color-mix(in srgb, var(--gn-primary) 30%, transparent)" strokeWidth="1" />
             {/* Middle East / Asia */}
-            <path d="M480,80 L620,70 L680,120 L700,180 L650,200 L580,190 L500,160 L470,120 Z" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.3)" strokeWidth="1" />
+            <path d="M480,80 L620,70 L680,120 L700,180 L650,200 L580,190 L500,160 L470,120 Z" fill="color-mix(in srgb, var(--gn-primary) 8%, transparent)" stroke="color-mix(in srgb, var(--gn-primary) 30%, transparent)" strokeWidth="1" />
             {/* SE Asia */}
-            <path d="M620,180 L700,160 L740,220 L720,280 L670,270 L630,240 Z" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.3)" strokeWidth="1" />
+            <path d="M620,180 L700,160 L740,220 L720,280 L670,270 L630,240 Z" fill="color-mix(in srgb, var(--gn-primary) 8%, transparent)" stroke="color-mix(in srgb, var(--gn-primary) 30%, transparent)" strokeWidth="1" />
             {/* Australia */}
-            <path d="M680,290 L780,280 L800,350 L760,390 L700,380 L670,340 Z" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.3)" strokeWidth="1" />
+            <path d="M680,290 L780,280 L800,350 L760,390 L700,380 L670,340 Z" fill="color-mix(in srgb, var(--gn-primary) 8%, transparent)" stroke="color-mix(in srgb, var(--gn-primary) 30%, transparent)" strokeWidth="1" />
           </svg>
 
           {/* Outbreak markers */}
@@ -112,7 +112,7 @@ export function VirusTracker() {
               <p className={styles.popupCases}>{selected.cases.toLocaleString()} active cases</p>
               <div className={styles.popupSeverity}>
                 Severity: {Array.from({ length: 5 }).map((_, i) => (
-                  <span key={i} className={styles.severityDot} style={{ background: i < selected.severity ? severityColor(selected.severity) : "rgba(255,255,255,0.1)" }} />
+                  <span key={i} className={styles.severityDot} style={{ background: i < selected.severity ? severityColor(selected.severity) : "color-mix(in srgb, var(--gn-text-primary) 10%, transparent)" }} />
                 ))}
               </div>
             </div>
@@ -125,7 +125,7 @@ export function VirusTracker() {
         {/* Chart */}
         <div className={styles.chartPanel}>
           <div className={styles.panelHeader}>
-            <span className={styles.panelTitle}>📈 Cases Over Time — {CHART_MONTHS[timeIdx]}</span>
+            <span className={styles.panelTitle}>Cases Over Time — {CHART_MONTHS[timeIdx]}</span>
           </div>
           <div className={styles.chartArea}>
             {CHART_DATA.slice(0, timeIdx + 1).map((val, i) => (
@@ -141,7 +141,7 @@ export function VirusTracker() {
         {/* Mutation Feed */}
         <div className={styles.feedPanel}>
           <div className={styles.panelHeader}>
-            <span className={styles.panelTitle}>⚡ Live Mutation Feed</span>
+            <span className={styles.panelTitle}>Live Mutation Feed</span>
             <span className={styles.liveDot} />
           </div>
           <div className={styles.feedList}>

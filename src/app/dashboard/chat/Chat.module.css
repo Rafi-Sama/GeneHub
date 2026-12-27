@@ -7,7 +7,7 @@
   height: calc(100vh - 120px);
   background: rgba(10, 12, 22, 0.45);
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid color-mix(in srgb, var(--gn-text-primary) 7%, transparent);
   overflow: hidden;
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
@@ -19,7 +19,7 @@
 .sidebar {
   width: 320px;
   background: rgba(8, 10, 16, 0.7);
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid color-mix(in srgb, var(--gn-text-primary) 6%, transparent);
   display: flex;
   flex-direction: column;
   backdrop-filter: blur(10px);
@@ -27,7 +27,7 @@
 
 .sidebarHeader {
   padding: 24px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid color-mix(in srgb, var(--gn-text-primary) 6%, transparent);
 }
 
 .sidebarHeader h2 {
@@ -35,9 +35,7 @@
   font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--gn-text-primary);
 }
 
 .userList {
@@ -59,13 +57,13 @@
 
 .userList::-webkit-scrollbar-thumb,
 .messagesList::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--gn-text-primary) 8%, transparent);
   border-radius: 4px;
 }
 
 .userList::-webkit-scrollbar-thumb:hover,
 .messagesList::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: color-mix(in srgb, var(--gn-text-primary) 18%, transparent);
 }
 
 /* ─── User Item ──────────────────────────────────────────────────────────── */
@@ -78,13 +76,13 @@
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.65);
+  color: color-mix(in srgb, var(--gn-text-primary) 65%, transparent);
   margin-bottom: 4px;
   border: 1px solid transparent;
 }
 
 .userItem:hover {
-  background: rgba(255, 255, 255, 0.03);
+  background: color-mix(in srgb, var(--gn-text-primary) 3%, transparent);
   color: #fff;
 }
 
@@ -100,7 +98,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, color-mix(in srgb, var(--gn-purple) 15%, transparent) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -114,7 +112,7 @@
 }
 
 .userItem.active .avatar {
-  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  background: linear-gradient(135deg, #6366f1 0%, var(--gn-purple) 100%);
   color: #fff;
   border-color: transparent;
   box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
@@ -141,23 +139,23 @@
 }
 
 .unreadBadge {
-  background: #ef4444;
+  background: var(--gn-danger);
   color: #fff;
   font-size: 0.7rem;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 10px;
   margin-left: auto;
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--gn-danger) 40%, transparent);
   animation: pulse 2s infinite;
 }
 
 .statusOnline {
-  color: #10b981;
+  color: var(--gn-primary);
 }
 
 .statusOffline {
-  color: rgba(255, 255, 255, 0.35);
+  color: color-mix(in srgb, var(--gn-text-primary) 35%, transparent);
 }
 
 /* Green dot pulse animation for online users */
@@ -169,20 +167,20 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--gn-primary);
   border: 2px solid #080a10;
   animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--gn-primary) 60%, transparent);
   }
   70% {
-    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--gn-primary) 0%, transparent);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--gn-primary) 0%, transparent);
   }
 }
 
@@ -193,7 +191,7 @@
   flex-direction: column;
   position: relative;
   background-image: radial-gradient(circle at 80% 10%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
-                    radial-gradient(circle at 10% 90%, rgba(168, 85, 247, 0.03) 0%, transparent 45%);
+                    radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--gn-purple) 3%, transparent) 0%, transparent 45%);
 }
 
 .emptyState {
@@ -201,7 +199,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.35);
+  color: color-mix(in srgb, var(--gn-text-primary) 35%, transparent);
   font-size: 1.05rem;
   font-weight: 400;
 }
@@ -209,7 +207,7 @@
 /* ─── Chat Header ───────────────────────────────────────────────────────── */
 .chatHeader {
   padding: 18px 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid color-mix(in srgb, var(--gn-text-primary) 6%, transparent);
   display: flex;
   align-items: center;
   gap: 15px;
@@ -299,21 +297,21 @@
 }
 
 .received .messageBubble {
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--gn-text-primary) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gn-text-primary) 8%, transparent);
   color: #f1f5f9;
   border-bottom-left-radius: 4px;
 }
 
 .received .messageBubble:hover {
-  background: rgba(255, 255, 255, 0.055);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: color-mix(in srgb, var(--gn-text-primary) 6%, transparent);
+  border-color: color-mix(in srgb, var(--gn-text-primary) 14%, transparent);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
 .messageTime {
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.35);
+  color: color-mix(in srgb, var(--gn-text-primary) 35%, transparent);
   margin-top: 5px;
   align-self: flex-end;
   font-weight: 500;
@@ -328,7 +326,7 @@
 .inputArea {
   margin: 10px 90px 18px 20px;
   background: rgba(15, 17, 26, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid color-mix(in srgb, var(--gn-text-primary) 8%, transparent);
   border-radius: 28px;
   padding: 6px 10px;
   display: flex;
@@ -351,7 +349,7 @@
 .attachBtn {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.45);
+  color: color-mix(in srgb, var(--gn-text-primary) 45%, transparent);
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -363,7 +361,7 @@
 }
 
 .attachBtn:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--gn-text-primary) 7%, transparent);
   color: #fff;
   transform: rotate(15deg);
 }
@@ -379,7 +377,7 @@
 }
 
 .inputField::placeholder {
-  color: rgba(255, 255, 255, 0.3);
+  color: color-mix(in srgb, var(--gn-text-primary) 30%, transparent);
 }
 
 .sendBtn {
@@ -418,7 +416,7 @@
 .attachmentPreview {
   margin: 0 90px 6px 20px;
   background: rgba(15, 17, 26, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid color-mix(in srgb, var(--gn-text-primary) 5%, transparent);
   border-radius: 14px;
   padding: 12px 18px;
   display: flex;
@@ -432,7 +430,7 @@
 
 .attachmentPreview span {
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: color-mix(in srgb, var(--gn-text-primary) 60%, transparent);
   font-weight: 500;
   word-break: break-all;
 }
@@ -440,7 +438,7 @@
 .cancelAttachBtn {
   background: none;
   border: none;
-  color: #ef4444;
+  color: var(--gn-danger);
   cursor: pointer;
   font-size: 0.95rem;
   padding: 6px;
@@ -453,7 +451,7 @@
 }
 
 .cancelAttachBtn:hover {
-  background: rgba(239, 68, 68, 0.1);
+  background: color-mix(in srgb, var(--gn-danger) 10%, transparent);
   transform: scale(1.1);
 }
 
@@ -463,14 +461,14 @@
   border-radius: 12px;
   overflow: hidden;
   max-width: 100%;
-  border: 1.5px solid rgba(255, 255, 255, 0.07);
+  border: 1.5px solid color-mix(in srgb, var(--gn-text-primary) 7%, transparent);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
   transition: transform 0.25s ease;
 }
 
 .messageMedia:hover {
   transform: scale(1.01);
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: color-mix(in srgb, var(--gn-text-primary) 15%, transparent);
 }
 
 .messageMedia img, 
@@ -488,7 +486,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.035);
+  background: color-mix(in srgb, var(--gn-text-primary) 4%, transparent);
   border-radius: 10px;
   color: #818cf8;
   text-decoration: none;
@@ -513,7 +511,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.3);
+  color: color-mix(in srgb, var(--gn-text-primary) 30%, transparent);
   font-size: 0.92rem;
   text-align: center;
   padding: 40px 24px;
@@ -527,4 +525,18 @@
 
 .spinIcon {
   animation: spin 0.8s linear infinite;
+}
+
+@media (max-width: 768px) {
+  .chatLayout {
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - 110px);
+  }
+  .sidebar {
+    width: 100%;
+    max-height: 200px;
+    border-right: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--gn-text-primary) 8%, transparent);
+  }
 }

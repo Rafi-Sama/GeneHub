@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import styles from "./ResearchTimeline.module.css";
 import { TimelineEvent } from "../collab-data";
 import { Contributor, ContributionData } from "@/hooks/useCollabStats";
+import { Icon } from "@/components/ui/Icon";
 
 interface Props {
   timeline: TimelineEvent[];
@@ -13,10 +14,10 @@ interface Props {
 }
 
 const EVENT_ICONS: Record<string, string> = {
-  version: "📦",
-  milestone: "🏆",
-  edit: "✏️",
-  access: "🔐",
+  version: "package",
+  milestone: "trophy",
+  edit: "edit",
+  access: "lock-key",
 };
 
 const EVENT_COLORS: Record<string, string> = {
@@ -204,7 +205,7 @@ export default function ResearchTimeline({ timeline, contributors, contributions
             />
             <div className={styles.timelineEventCard}>
               <div className={styles.timelineEventTop}>
-                <span className={styles.timelineEventIcon}>{EVENT_ICONS[event.type]}</span>
+                <span className={styles.timelineEventIcon}><Icon name={EVENT_ICONS[event.type]} size={14} /></span>
                 <span className={styles.timelineEventTitle}>{event.title}</span>
                 <span
                   className={styles.timelineEventType}

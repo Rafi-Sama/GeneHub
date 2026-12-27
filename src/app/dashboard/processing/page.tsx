@@ -47,12 +47,11 @@ export default function ProcessingPage() {
         <div className={styles.completeState}>
           <div className={styles.successRing}>
             <svg viewBox="0 0 80 80" className={styles.successSvg}>
-              <circle cx="40" cy="40" r="35" fill="none" stroke="rgba(16,185,129,0.15)" strokeWidth="6"/>
+              <circle cx="40" cy="40" r="35" fill="none" stroke="color-mix(in srgb, var(--gn-primary) 15%, transparent)" strokeWidth="6"/>
               <circle cx="40" cy="40" r="35" fill="none" stroke="var(--gn-success)" strokeWidth="6" strokeLinecap="round" strokeDasharray="220 220" strokeDashoffset="0"/>
               <polyline points="24,40 36,52 56,30" fill="none" stroke="var(--gn-success)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
-          <div className={styles.eyebrow}>✓ Pipeline Finished</div>
           <h1 className={styles.title}>Processing Complete</h1>
           <p className={styles.subtitle}>All 4 AI stages completed successfully. Your genomic results are ready for review.</p>
           <div className={styles.completeCards}>
@@ -67,7 +66,6 @@ export default function ProcessingPage() {
         </div>
       ) : (
         <div className={styles.processingState}>
-          <div className={styles.eyebrow}>🔄 AI Pipeline · Running</div>
           <h1 className={styles.title}>Analyzing Genome</h1>
           <p className={styles.subtitle}>Estimated time remaining: <strong>{eta}</strong></p>
 

@@ -29,16 +29,16 @@
   display: inline-flex; align-items: center; gap: 0.4rem;
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--gn-primary); background: var(--gn-primary-glow);
-  border: 1px solid rgba(16,185,129,0.25); border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gn-primary) 25%, transparent); border-radius: 999px;
   padding: 0.28rem 0.75rem; width: fit-content;
 }
 
-.title { font-size: 1.85rem; font-weight: 700; color: var(--gn-white); margin: 0; letter-spacing: -0.03em; }
+.title { font-size: clamp(1.6rem, 2.6vw, 2.15rem); font-weight: 650; color: var(--gn-text-primary); margin: 0; letter-spacing: -0.035em; }
 .subtitle { color: var(--gn-text-secondary); font-size: 0.88rem; margin: 0; line-height: 1.5; }
 
 .generateBtn {
   display: inline-flex; align-items: center; gap: 0.45rem;
-  background: var(--gn-primary); color: #fff;
+  background: var(--gn-primary); color: var(--gn-primary-ink);
   padding: 0.55rem 1.1rem; border-radius: 8px;
   font-size: 0.875rem; font-weight: 600; border: none; cursor: pointer;
   transition: all 0.18s ease; white-space: nowrap; flex-shrink: 0;
@@ -84,7 +84,7 @@
 
 .downloadBtn {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  background: var(--gn-primary); color: #fff; padding: 0.4rem 0.85rem;
+  background: var(--gn-primary); color: var(--gn-primary-ink); padding: 0.4rem 0.85rem;
   border-radius: 7px; font-size: 0.8rem; font-weight: 600; border: none; cursor: pointer;
   transition: all 0.18s ease;
 }
@@ -105,7 +105,7 @@
 
 .docMeta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--gn-text-secondary); flex-wrap: wrap; }
 .metaDivider { color: var(--gn-border-light-strong); }
-.signedBadge { color: var(--gn-success); font-weight: 600; font-size: 0.75rem; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); padding: 0.15rem 0.5rem; border-radius: 999px; }
+.signedBadge { color: var(--gn-success); font-weight: 600; font-size: 0.75rem; background: color-mix(in srgb, var(--gn-primary) 10%, transparent); border: 1px solid color-mix(in srgb, var(--gn-primary) 20%, transparent); padding: 0.15rem 0.5rem; border-radius: 999px; }
 
 .docTitle { color: var(--gn-white); font-size: 1.4rem; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
 
@@ -127,12 +127,12 @@
 .docTable code { color: var(--gn-primary); background: var(--gn-bg-glass-light); padding: 0.1rem 0.35rem; border-radius: 4px; }
 
 .tierBadge { padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid transparent; }
-.tier1 { background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: rgba(239, 68, 68, 0.2); }
-.tier2 { background: rgba(245, 158, 11, 0.1); color: #f59e0b; border-color: rgba(245, 158, 11, 0.2); }
-.tier3 { background: rgba(100, 116, 139, 0.1); color: #94a3b8; border-color: rgba(100, 116, 139, 0.2); }
+.tier1 { background: color-mix(in srgb, var(--gn-danger) 10%, transparent); color: var(--gn-danger); border-color: color-mix(in srgb, var(--gn-danger) 20%, transparent); }
+.tier2 { background: color-mix(in srgb, var(--gn-warning) 10%, transparent); color: var(--gn-warning); border-color: color-mix(in srgb, var(--gn-warning) 20%, transparent); }
+.tier3 { background: rgba(100, 116, 139, 0.1); color: var(--gn-text-secondary); border-color: rgba(100, 116, 139, 0.2); }
 
-.statusIndicated { color: var(--gn-success); font-weight: 700; font-size: 0.75rem; background: rgba(16,185,129,0.1); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid rgba(16,185,129,0.2); }
-.statusContra { color: var(--gn-danger); font-weight: 700; font-size: 0.75rem; background: rgba(239,68,68,0.1); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid rgba(239,68,68,0.2); }
+.statusIndicated { color: var(--gn-success); font-weight: 700; font-size: 0.75rem; background: color-mix(in srgb, var(--gn-primary) 10%, transparent); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--gn-primary) 20%, transparent); }
+.statusContra { color: var(--gn-danger); font-weight: 700; font-size: 0.75rem; background: color-mix(in srgb, var(--gn-danger) 10%, transparent); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--gn-danger) 20%, transparent); }
 
 .demographicsBox {
   display: grid;
@@ -174,8 +174,8 @@
 .archiveFooter { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; }
 .archiveSize { font-size: 0.7rem; color: var(--gn-text-muted); }
 .archiveStatus { font-size: 0.68rem; font-weight: 700; padding: 0.12rem 0.45rem; border-radius: 999px; }
-.statusSigned { background: rgba(16,185,129,0.1); color: var(--gn-success); border: 1px solid rgba(16,185,129,0.2); }
-.statusDraft  { background: rgba(234,179,8,0.1);  color: var(--gn-warning);  border: 1px solid rgba(234,179,8,0.2); }
+.statusSigned { background: color-mix(in srgb, var(--gn-primary) 10%, transparent); color: var(--gn-success); border: 1px solid color-mix(in srgb, var(--gn-primary) 20%, transparent); }
+.statusDraft  { background: color-mix(in srgb, var(--gn-warning) 10%, transparent);  color: var(--gn-warning);  border: 1px solid color-mix(in srgb, var(--gn-warning) 20%, transparent); }
 
 .dlBtn {
   width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--gn-border-light-strong);
@@ -231,14 +231,13 @@
   background: var(--gn-bg-glass-light);
   border: 1px solid var(--gn-border-light-strong);
   padding: 1rem;
-  border-left: 3px solid #3b82f6;
   border-radius: 6px;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
 .trialHeader { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; color: var(--gn-white); }
-.trialPhase { background: rgba(59, 130, 246, 0.15); color: #60a5fa; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; border: 1px solid rgba(59, 130, 246, 0.2); }
+.trialPhase { background: color-mix(in srgb, var(--gn-blue) 15%, transparent); color: #60a5fa; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; border: 1px solid color-mix(in srgb, var(--gn-blue) 20%, transparent); }
 .trialTitle { font-size: 0.82rem; color: var(--gn-text-secondary); line-height: 1.5; }
 
 /* Methodology */
@@ -246,10 +245,10 @@
   font-size: 0.75rem;
   color: var(--gn-text-muted);
   line-height: 1.5;
-  background: rgba(0,0,0,0.1);
+  background: var(--gn-bg-glass-light);
   padding: 1rem;
   border-radius: 8px;
-  border-left: 3px solid var(--gn-border-light-strong);
+  border: 1px solid var(--gn-border-light);
 }
 
 @media (max-width: 1024px) {

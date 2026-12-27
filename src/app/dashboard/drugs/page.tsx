@@ -271,25 +271,19 @@ export default function DrugsPage() {
       <header className={styles.header}>
         <div className={styles.headerContent}>
           <div className={styles.headerMeta}>
-            <div className={styles.eyebrow}>
-              <span className={styles.iconSm}>
-                <FlaskIcon />
-              </span>
-              Precision Prescribing Engine
-            </div>
+            <h1 className={styles.title}>Pharmacogenomics</h1>
             <span className={`${styles.statusPill} ${statusTone(activeProfile.mode)}`}>
               <span className={styles.statusDot} />
               {statusLabel(activeProfile.mode)}
             </span>
           </div>
-          <h1 className={styles.title}>Pharmacogenomics</h1>
           <p className={styles.subtitle}>
             Evidence-based prescribing support from the latest completed genome comparison, with transparent coverage,
             guideline source, and variant evidence for each recommendation.
           </p>
         </div>
         <button className={styles.actionBtn} onClick={() => window.print()}>
-          📑 Generate Clinical Report
+          Generate Clinical Report
         </button>
       </header>
 

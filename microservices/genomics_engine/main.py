@@ -13,6 +13,7 @@ FastAPI microservice that performs:
 """
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
 import requests
 import os
@@ -68,6 +69,19 @@ from virus_classifier import predict_severity, predict_severity_batch, predict_s
 from canrisk_client import PatientProfile, FamilyHistory, calculate_boadicea_risk
 
 app = FastAPI(title="GeneHub Engine v2", version="2.0.0")
+
+_allowed_origins = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+    if origin.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_allowed_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Global in-memory cache for alignment results
 _ALIGNMENT_CACHE = {}

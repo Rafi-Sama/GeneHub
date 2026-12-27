@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import styles from "./page.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 export default function ReportsPage() {
   const [reports, setReports] = useState<any[]>([]);
@@ -99,7 +100,6 @@ export default function ReportsPage() {
       {/* ── Header ── */}
       <header className={styles.header}>
         <div className={styles.headerContent}>
-          <div className={styles.eyebrow}>📄 Clinical Reporting Suite</div>
           <h1 className={styles.title}>Clinical Reports</h1>
           <p className={styles.subtitle}>Generate, review, and export AI-synthesized patient genomic dossiers with a single click.</p>
         </div>
@@ -110,7 +110,7 @@ export default function ReportsPage() {
           style={{ opacity: isGenerating ? 0.7 : 1, cursor: isGenerating ? 'not-allowed' : 'pointer' }}
         >
           {isGenerating ? (
-            <div style={{width: 14, height: 14, border: '2px solid rgba(0,0,0,0.2)', borderLeftColor: '#000', borderRadius: '50%', animation: 'spin 1s linear infinite'}} />
+            <div style={{width: 14, height: 14, border: '2px solid color-mix(in srgb, var(--gn-primary-ink) 25%, transparent)', borderLeftColor: 'var(--gn-primary-ink)', borderRadius: '50%', animation: 'spin 1s linear infinite'}} />
           ) : (
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
@@ -147,7 +147,7 @@ export default function ReportsPage() {
           <div className={styles.documentPreview}>
             {loadingReport ? (
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'var(--gn-text-muted)' }}>
-                <div style={{width: 40, height: 40, border: '3px solid rgba(16, 185, 129, 0.1)', borderLeftColor: '#10b981', borderRadius: '50%', animation: 'spin 1s linear infinite', marginBottom: '1rem'}} />
+                <div style={{width: 40, height: 40, border: '3px solid color-mix(in srgb, var(--gn-primary) 14%, transparent)', borderLeftColor: 'var(--gn-primary)', borderRadius: '50%', animation: 'spin 1s linear infinite', marginBottom: '1rem'}} />
                 Loading report data...
               </div>
             ) : !reportData ? (
@@ -158,7 +158,7 @@ export default function ReportsPage() {
               <div className={`${styles.documentPage} gn-print-target`}>
                 <div className={styles.docHeader}>
                   <div className={styles.docBrand}>
-                    <span className={styles.docBrandIcon}>🧬</span> GeneHub Clinical
+                    <span className={styles.docBrandIcon}><Icon name="dna" /></span> GeneHub Clinical
                   </div>
                   <div className={styles.docMeta}>
                     <span><strong>Report Date:</strong> {formatDate(reportData.created_at)}</span>
@@ -311,10 +311,10 @@ export default function ReportsPage() {
                   style={{ 
                     cursor: 'pointer', 
                     borderColor: selectedReportId === rep.id ? 'var(--gn-primary)' : 'var(--gn-border-light-strong)',
-                    background: selectedReportId === rep.id ? 'rgba(16, 185, 129, 0.05)' : 'var(--gn-bg-glass)'
+                    background: selectedReportId === rep.id ? 'color-mix(in srgb, var(--gn-primary) 5%, transparent)' : 'var(--gn-bg-glass)'
                   }}
                 >
-                  <div className={styles.archiveIconBox}>📄</div>
+                  <div className={styles.archiveIconBox}><Icon name="doc" /></div>
                   <div className={styles.archiveInfo}>
                     <strong className={styles.archiveName}>{rep.name}</strong>
                     <span className={styles.archiveMeta}>{rep.patient_id} · {formatDate(rep.created_at)}</span>

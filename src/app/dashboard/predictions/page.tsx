@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import styles from "./page.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 const RISK_COLOR: Record<string, string> = {
   high:   "var(--gn-danger)",
@@ -179,7 +180,7 @@ export default function PredictionsPage() {
       return [
         { title: "Immediate Action", content: "Isolate immediately to prevent transmission. Contact healthcare provider for diagnostic confirmation." },
         { title: "Medical Intervention", content: hasDrugResistance 
-            ? "⚠️ WARNING: Drug resistance detected. Standard antivirals like Paxlovid may be ineffective. Alternative treatments must be carefully evaluated by your doctor based on this mutation profile."
+            ? "WARNING: Drug resistance detected. Standard antivirals like Paxlovid may be ineffective. Alternative treatments must be carefully evaluated by your doctor based on this mutation profile."
             : "No known resistance markers detected. Standard antiviral treatments like Paxlovid may be highly effective if prescribed early. Monitor oxygen saturation." },
         { title: "Prevention Protocol", content: "Wear N95 masks indoors, ensure proper ventilation, and inform recent close contacts." }
       ];
@@ -187,7 +188,7 @@ export default function PredictionsPage() {
       return [
         { title: "Immediate Action", content: "Schedule an appointment with an infectious disease specialist immediately for confirmatory viral load testing." },
         { title: "Medical Intervention", content: hasDrugResistance
-            ? "⚠️ WARNING: Drug resistance detected. Standard first-line Antiretroviral Therapy (ART) may fail. A customized ART regimen must be constructed based on this exact resistance profile."
+            ? "WARNING: Drug resistance detected. Standard first-line Antiretroviral Therapy (ART) may fail. A customized ART regimen must be constructed based on this exact resistance profile."
             : "No major resistance markers detected. Initiate standard first-line Antiretroviral Therapy (ART) as soon as possible for maximum efficacy." },
         { title: "Prevention Protocol", content: "Practice safe sex, do not share needles, and inform partners so they can seek testing and PEP/PrEP if necessary." }
       ];
@@ -226,9 +227,9 @@ export default function PredictionsPage() {
   if (loading) {
     return (
       <div className={styles.container} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '80vh'}}>
-        <div style={{width: 60, height: 60, border: '4px solid rgba(16, 185, 129, 0.1)', borderLeftColor: '#10b981', borderRadius: '50%', animation: 'spin 1s linear infinite'}} />
-        <h2 style={{marginTop: '2rem', color: '#10b981', letterSpacing: '0.1em'}}>COMPUTING AI RISK SCORES...</h2>
-        <p style={{color: '#888', marginTop: '0.5rem'}}>Running variants against heuristic neural network models</p>
+        <div style={{width: 60, height: 60, border: '4px solid color-mix(in srgb, var(--gn-primary) 14%, transparent)', borderLeftColor: 'var(--gn-primary)', borderRadius: '50%', animation: 'spin 1s linear infinite'}} />
+        <h2 style={{marginTop: '2rem', color: 'var(--gn-primary)', letterSpacing: '0.06em'}}>COMPUTING AI RISK SCORES...</h2>
+        <p style={{color: 'var(--gn-text-muted)', marginTop: '0.5rem'}}>Running variants against heuristic neural network models</p>
         <style>{`@keyframes spin { 100% { transform: rotate(360deg); } }`}</style>
       </div>
     );
@@ -236,14 +237,15 @@ export default function PredictionsPage() {
 
   if (error || predictions.length === 0) {
     return (
-      <div className={styles.container} style={{padding: '5rem', textAlign: 'center'}}>
-        <h2 style={{color: 'var(--gn-warning)'}}>No Predictions Available</h2>
-        <p style={{color: '#888', marginTop: '1rem', marginBottom: '2rem'}}>
+      <div className="emptyState">
+        <span className="emptyIcon"><Icon name="activity" size={24} /></span>
+        <h2>No predictions yet</h2>
+        <p>
           {error || "We need a completed genome analysis to generate disease predictions. Please upload and analyze DNA first."}
         </p>
-        <a href="/dashboard/upload" style={{display: 'inline-block', padding: '1rem 2rem', background: 'var(--gn-primary)', color: 'black', fontWeight: 'bold', borderRadius: '8px', textDecoration: 'none'}}>
-          Go to Upload Station
-        </a>
+        <div className="emptyActions">
+          <a href="/dashboard/upload" className="buttonPrimary">Go to Upload Station</a>
+        </div>
       </div>
     );
   }
@@ -256,16 +258,15 @@ export default function PredictionsPage() {
       {/* ── Header ── */}
       <header className={styles.header}>
         <div className={styles.headerContent}>
-          <div className={styles.eyebrow}>🤖 AI Copilot · Pathogenic Modelling</div>
           <h1 className={styles.title}>AI Disease Predictions</h1>
           <p className={styles.subtitle}>Pathogenic risk modelling based on sequence analysis and multi-cohort benchmarking. Click any card to view a detailed explanation.</p>
           {meta && (
-            <div style={{ marginTop: '1rem', display: 'inline-flex', alignItems: 'center', gap: '1.5rem', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.25)', borderRadius: '8px', padding: '0.6rem 1.2rem', fontSize: '0.85rem' }}>
-              <span>📄 <strong style={{ color: 'var(--gn-primary)' }}>{meta.fileName}</strong></span>
+            <div style={{ marginTop: '1rem', display: 'inline-flex', alignItems: 'center', gap: '1.5rem', background: 'color-mix(in srgb, var(--gn-primary) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--gn-primary) 25%, transparent)', borderRadius: '8px', padding: '0.6rem 1.2rem', fontSize: '0.85rem' }}>
+              <span><strong style={{ color: 'var(--gn-primary)' }}>{meta.fileName}</strong></span>
               <span style={{ color: '#888' }}>·</span>
-              <span>🔗 <strong style={{ color: 'var(--gn-blue)' }}>{meta.matchPct}% match</strong> to reference</span>
+              <span><strong style={{ color: 'var(--gn-blue)' }}>{meta.matchPct}% match</strong> to reference</span>
               <span style={{ color: '#888' }}>·</span>
-              <span>🧬 <strong style={{ color: 'var(--gn-warning)' }}>{meta.mutationCount}</strong> variants analysed</span>
+              <span><strong style={{ color: 'var(--gn-warning)' }}>{meta.mutationCount}</strong> variants analysed</span>
             </div>
           )}
         </div>
@@ -348,7 +349,7 @@ export default function PredictionsPage() {
             </div>
             <div className={styles.metaChip}>
               <span style={{ color: selected.confidence >= 90 ? "var(--gn-success)" : "var(--gn-warning)" }}>
-                🎯 {selected.confidence}% Confidence
+                {selected.confidence}% Confidence
               </span>
             </div>
             <div className={styles.metaChip}>
@@ -404,7 +405,7 @@ export default function PredictionsPage() {
             <div style={{ maxHeight: "60vh", overflowY: "auto", paddingRight: "0.5rem" }}>
               {loadingPlan && (
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "2rem 0" }}>
-                  <div style={{ width: 40, height: 40, border: '3px solid rgba(16, 185, 129, 0.1)', borderLeftColor: '#10b981', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
+                  <div style={{ width: 40, height: 40, border: '3px solid color-mix(in srgb, var(--gn-primary) 10%, transparent)', borderLeftColor: '#10b981', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
                   <p style={{ color: "var(--gn-text-secondary)", marginTop: "1rem", fontSize: "0.9rem", textAlign: "center" }}>
                     Querying Genome Copilot for clinical recommendations...
                   </p>

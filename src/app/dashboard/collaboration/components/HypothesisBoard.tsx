@@ -5,6 +5,7 @@ import { useState, useRef } from "react";
 import styles from "./HypothesisBoard.module.css";
 import { useHypotheses } from "@/hooks/useHypotheses";
 import { TEAM } from "../collab-data";
+import { Icon } from "@/components/ui/Icon";
 
 interface Props {
   onSelectHypothesis: (id: string | null) => void;
@@ -105,20 +106,20 @@ export default function HypothesisBoard({ onSelectHypothesis, activeHypothesis }
           Array.from({ length: 3 }).map((_, i) => (
             <div key={i} className={styles.hypoCard} style={{ opacity: 0.4, pointerEvents: "none" }}>
               <div className={styles.hypoCardTop}>
-                <span className={styles.hypoId} style={{ background: "rgba(255,255,255,0.1)", color: "transparent" }}>H-000</span>
+                <span className={styles.hypoId} style={{ background: "color-mix(in srgb, var(--gn-text-primary) 10%, transparent)", color: "transparent" }}>H-000</span>
               </div>
-              <div style={{ height: "14px", background: "rgba(255,255,255,0.07)", borderRadius: "4px", marginBottom: "0.5rem" }} />
-              <div style={{ height: "10px", width: "60%", background: "rgba(255,255,255,0.05)", borderRadius: "4px" }} />
+              <div style={{ height: "14px", background: "color-mix(in srgb, var(--gn-text-primary) 7%, transparent)", borderRadius: "4px", marginBottom: "0.5rem" }} />
+              <div style={{ height: "10px", width: "60%", background: "color-mix(in srgb, var(--gn-text-primary) 5%, transparent)", borderRadius: "4px" }} />
             </div>
           ))
         ) : hypotheses.length === 0 ? (
           <div style={{ padding: "2rem 1rem", textAlign: "center", color: "#475569", fontSize: "0.82rem" }}>
-            <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🧬</div>
+            <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}><Icon name="dna" /></div>
             No hypotheses yet.
             <br />
             <button
               onClick={() => setShowModal(true)}
-              style={{ marginTop: "0.75rem", background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.3)", color: "#10b981", padding: "0.4rem 0.9rem", borderRadius: "8px", cursor: "pointer", fontSize: "0.78rem", fontWeight: 600 }}
+              style={{ marginTop: "0.75rem", background: "color-mix(in srgb, var(--gn-primary) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--gn-primary) 30%, transparent)", color: "#10b981", padding: "0.4rem 0.9rem", borderRadius: "8px", cursor: "pointer", fontSize: "0.78rem", fontWeight: 600 }}
             >
               + Start First Hypothesis
             </button>
@@ -152,14 +153,14 @@ export default function HypothesisBoard({ onSelectHypothesis, activeHypothesis }
                       className={styles.microAvatar}
                       style={av !== "AI" ? { borderColor: getMemberColor(av), color: getMemberColor(av) } : {}}
                     >
-                      {av === "AI" ? "🤖" : av}
+                      {av === "AI" ? <Icon name="bot" size={14} /> : av}
                     </span>
                   ))}
                 </div>
               </div>
               <div className={styles.hypoMeta}>
-                <span>💬 {hypo.comments}</span>
-                <span>✏️ {hypo.lastEdited}</span>
+                <span>{hypo.comments}</span>
+                <span>{hypo.lastEdited}</span>
               </div>
             </div>
           ))

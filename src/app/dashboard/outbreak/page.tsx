@@ -77,7 +77,7 @@ export default function OutbreakPage() {
         body: JSON.stringify({ region: country, pathogen: disease })
       });
       if (res.ok) {
-        alert("🚨 Response Protocol Deployed! All relevant teams have been notified.");
+        alert("Response Protocol Deployed! All relevant teams have been notified.");
       } else {
         alert("Failed to deploy protocol. Please try again.");
       }
@@ -156,12 +156,11 @@ export default function OutbreakPage() {
       {/* Header */}
       <header className={styles.header}>
         <div className={styles.headerContent}>
-          <div className={styles.eyebrow}>🗺️ Epidemiological Intelligence</div>
           <h1 className={styles.title}>Global Outbreak Prediction</h1>
           <p className={styles.subtitle}>Machine Learning-driven transmission forecasting based on genomic surveillance, mobility patterns, and variant tracking.</p>
         </div>
         <button className={styles.deployBtn} onClick={handleDeployProtocol} disabled={deploying}>
-          {deploying ? "Deploying..." : "🚨 Deploy Response Protocol"}
+          {deploying ? "Deploying..." : "Deploy Response Protocol"}
         </button>
       </header>
 
@@ -213,7 +212,7 @@ export default function OutbreakPage() {
             <span className={styles.legendItem}><span className={styles.dotPast} /> Historical</span>
             <span className={styles.legendItem}><span className={styles.dotFuture} /> ML Forecast</span>
             <span className={styles.legendItem}>
-              <span style={{ display: "inline-block", width: 12, height: 12, borderRadius: 3, background: "rgba(244,63,94,0.25)", border: "1px solid rgba(244,63,94,0.5)", marginRight: 4, verticalAlign: "middle" }} />
+              <span style={{ display: "inline-block", width: 12, height: 12, borderRadius: 3, background: "color-mix(in srgb, var(--gn-danger) 25%, transparent)", border: "1px solid color-mix(in srgb, var(--gn-danger) 50%, transparent)", marginRight: 4, verticalAlign: "middle" }} />
               95% CI
             </span>
           </div>
@@ -239,20 +238,20 @@ export default function OutbreakPage() {
 
             {/* Grid lines */}
             {[0, 0.25, 0.5, 0.75, 1].map((p, i) => (
-              <line key={i} x1={20} y1={H - 20 - (H - 40) * p} x2={W - 20} y2={H - 20 - (H - 40) * p} stroke="rgba(255,255,255,0.04)" strokeWidth="1"/>
+              <line key={i} x1={20} y1={H - 20 - (H - 40) * p} x2={W - 20} y2={H - 20 - (H - 40) * p} stroke="color-mix(in srgb, var(--gn-text-primary) 4%, transparent)" strokeWidth="1"/>
             ))}
 
             {/* Forecast zone (subtle background tint) */}
             {pastPts.length > 0 && (
-              <rect x={pastPts[pastPts.length - 1].x} y={20} width={W - 20 - pastPts[pastPts.length - 1].x} height={H - 40} fill="rgba(244,63,94,0.02)" rx="4"/>
+              <rect x={pastPts[pastPts.length - 1].x} y={20} width={W - 20 - pastPts[pastPts.length - 1].x} height={H - 40} fill="color-mix(in srgb, var(--gn-danger) 2%, transparent)" rx="4"/>
             )}
 
             {/* 95% Bootstrap Confidence Interval shaded band */}
             {ciPolygonPoints && (
               <polygon
                 points={ciPolygonPoints}
-                fill="rgba(244,63,94,0.12)"
-                stroke="rgba(244,63,94,0.25)"
+                fill="color-mix(in srgb, var(--gn-danger) 12%, transparent)"
+                stroke="color-mix(in srgb, var(--gn-danger) 25%, transparent)"
                 strokeWidth="0.5"
                 strokeDasharray="4 3"
               />

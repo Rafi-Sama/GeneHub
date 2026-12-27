@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import styles from "./page.module.css";
+import { Icon } from "@/components/ui/Icon";
 
 type UploadStatus = "idle" | "uploading" | "validating" | "success" | "error";
 
@@ -26,10 +27,10 @@ const FORMAT_INFO = [
 
 const STATUS_ICON: Record<UploadStatus, string> = {
   idle: "⬆️",
-  uploading: "⏳",
-  validating: "🔎",
-  success: "✅",
-  error: "❌",
+  uploading: "hourglass",
+  validating: "search",
+  success: "check",
+  error: "x",
 };
 
 export default function UploadPage() {
@@ -283,10 +284,6 @@ export default function UploadPage() {
       {/* ── Header ── */}
       <header className={styles.header}>
         <div className={styles.headerContent}>
-          <div className={styles.eyebrow}>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
-            Secure Ingest Pipeline
-          </div>
           <h1 className={styles.title}>Upload Genomic Data</h1>
           <p className={styles.subtitle}>
             Securely ingest FASTA, FASTQ, VCF, or BAM files into the AI analysis pipeline. All data is encrypted in transit and at rest.
@@ -348,7 +345,7 @@ export default function UploadPage() {
               gap: '0.5rem' 
             }}
           >
-            <span style={{ fontSize: '1.1rem' }}>🔒</span> Private Dataset
+            <span style={{ fontSize: '1.1rem' }}><Icon name="lock" /></span> Private Dataset
           </button>
           <button
             onClick={() => setVisibility("public")}
@@ -407,7 +404,7 @@ export default function UploadPage() {
         <div style={{ marginTop: "1.5rem", background: "#090e17", border: "1px solid #1e293b", borderRadius: "12px", padding: "1.5rem", boxShadow: "0 10px 25px -5px rgba(0,0,0,0.3)" }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
             <h3 style={{ fontSize: "1.1rem", fontWeight: "600", color: "#10b981", display: 'flex', alignItems: 'center', gap: '0.75rem', margin: 0 }}>
-              <span style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '6px 8px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🧬</span>
+              <span style={{ background: 'color-mix(in srgb, var(--gn-primary) 10%, transparent)', padding: '6px 8px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="dna" /></span>
               Launch Sequence Alignment
             </h3>
           </div>
@@ -431,7 +428,7 @@ export default function UploadPage() {
                     padding: '1rem 1.25rem',
                     borderRadius: '8px',
                     border: `1px solid ${linkUrl === opt.url ? '#10b981' : '#1e293b'}`,
-                    background: linkUrl === opt.url ? 'rgba(16, 185, 129, 0.05)' : '#05080d',
+                    background: linkUrl === opt.url ? 'color-mix(in srgb, var(--gn-primary) 5%, transparent)' : '#05080d',
                     cursor: 'pointer',
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -463,9 +460,9 @@ export default function UploadPage() {
           <div style={{ marginTop: "1.5rem", background: "#090e17", border: patientFormSubmitted ? '1px solid rgba(129, 140, 248, 0.5)' : '1px solid rgba(248, 113, 113, 0.5)', borderRadius: "16px", padding: "1.5rem", boxShadow: "0 10px 25px -5px rgba(0,0,0,0.4)", animation: 'fadeIn 0.4s ease' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <h3 style={{ fontSize: "1.05rem", fontWeight: "700", color: "#818cf8", display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
-                <span style={{ background: 'rgba(129, 140, 248, 0.15)', padding: '6px', borderRadius: '8px' }}>🧬</span>
+                <span style={{ background: 'rgba(129, 140, 248, 0.15)', padding: '6px', borderRadius: '8px' }}><Icon name="dna" /></span>
                 Patient Profile Required
-                {!patientFormSubmitted && <span style={{ fontSize: '0.7rem', background: 'rgba(248,113,113,0.15)', color: '#f87171', padding: '2px 8px', borderRadius: '999px', border: '1px solid rgba(248,113,113,0.3)', marginLeft: '0.4rem' }}>⚠ Required for BRCA Analysis</span>}
+                {!patientFormSubmitted && <span style={{ fontSize: '0.7rem', background: 'rgba(248,113,113,0.15)', color: '#f87171', padding: '2px 8px', borderRadius: '999px', border: '1px solid rgba(248,113,113,0.3)', marginLeft: '0.4rem' }}>Required for BRCA Analysis</span>}
                 {patientFormSubmitted && <span style={{ fontSize: '0.7rem', background: 'rgba(129,140,248,0.15)', color: '#818cf8', padding: '2px 8px', borderRadius: '999px', border: '1px solid rgba(129,140,248,0.3)', marginLeft: '0.4rem' }}>✓ Submitted</span>}
               </h3>
             </div>
@@ -532,11 +529,11 @@ export default function UploadPage() {
                 >
                   ✓ Confirm Patient Profile
                 </button>
-                <p style={{ color: 'var(--gn-text-muted)', fontSize: '0.75rem', margin: 0 }}>🔒 Stored only for clinical risk modelling. Required before proceeding to predictions.</p>
+                <p style={{ color: 'var(--gn-text-muted)', fontSize: '0.75rem', margin: 0 }}>Stored only for clinical risk modelling. Required before proceeding to predictions.</p>
               </div>
             ) : (
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', color: '#818cf8' }}>
-                <span style={{ fontSize: '1.5rem' }}>✅</span>
+                <span style={{ fontSize: '1.5rem' }}><Icon name="check" /></span>
                 <div>
                   <p style={{ margin: 0, fontWeight: 600 }}>Profile saved: Age {patientAge}, {patientSex === 'female' ? '♀ Female' : '♂ Male'}, {fhBreast} breast / {fhOvarian} ovarian relatives</p>
                   <button onClick={() => setPatientFormSubmitted(false)} style={{ marginTop: '0.3rem', background: 'transparent', border: 'none', color: 'var(--gn-text-muted)', cursor: 'pointer', fontSize: '0.8rem', padding: 0 }}>Edit profile</button>
@@ -558,7 +555,7 @@ export default function UploadPage() {
 
         {files.length === 0 ? (
           <div className={styles.emptyState}>
-            <div className={styles.emptyIcon}>🧬</div>
+            <div className={styles.emptyIcon}><Icon name="dna" /></div>
             <p>No files uploaded yet. Drag a genomic file above to get started.</p>
           </div>
         ) : (
@@ -566,7 +563,7 @@ export default function UploadPage() {
             {files.map((file) => (
               <div key={file.id} className={`${styles.fileCard} ${styles[`status_${file.status}`]}`}>
                 <div className={styles.fileIconCol}>
-                  <div className={styles.fileTypeIcon}>{STATUS_ICON[file.status]}</div>
+                  <div className={styles.fileTypeIcon}><Icon name={STATUS_ICON[file.status]} /></div>
                 </div>
                 <div className={styles.fileMain}>
                   <div className={styles.fileHeader}>
@@ -595,17 +592,17 @@ export default function UploadPage() {
                     const brcaBlocked = hasOncologyFile && !patientFormSubmitted;
                     return (
                       <div className={styles.nextStep}>
-                        <p style={{marginBottom: "1rem"}}>✅ AI validation passed — sequence is ready for processing.</p>
+                        <p style={{marginBottom: "1rem"}}>AI validation passed — sequence is ready for processing.</p>
 
                         {!hasRef && (
                           <div style={{ marginBottom: '1rem', padding: '0.75rem 1rem', background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.3)', borderRadius: '8px', color: '#f87171', fontSize: '0.85rem', fontWeight: 600 }}>
-                            ⚠ A reference genome is required. Please select an <strong>NCBI link</strong> in the "Launch Sequence Alignment" section above before proceeding.
+                            A reference genome is required. Please select an <strong>NCBI link</strong> in the "Launch Sequence Alignment" section above before proceeding.
                           </div>
                         )}
 
                         {hasRef && brcaBlocked && (
                           <div style={{ marginBottom: '1rem', padding: '0.75rem 1rem', background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.3)', borderRadius: '8px', color: '#f87171', fontSize: '0.85rem', fontWeight: 600 }}>
-                            ⚠ Please complete and confirm the <strong>Patient Profile</strong> above before proceeding to predictions.
+                            Please complete and confirm the <strong>Patient Profile</strong> above before proceeding to predictions.
                           </div>
                         )}
 
@@ -615,7 +612,7 @@ export default function UploadPage() {
                               if (!hasRef) { alert("Please provide a reference genome link first."); return; }
                               handleLinkSubmit(e, "/dashboard/analysis");
                             }}
-                            style={{ background: hasRef ? "rgba(16, 185, 129, 0.15)" : 'rgba(100,116,139,0.1)', color: hasRef ? "var(--gn-primary)" : 'var(--gn-text-muted)', border: `1px solid ${hasRef ? 'rgba(16, 185, 129, 0.3)' : '#1e293b'}`, cursor: hasRef ? "pointer" : "not-allowed", padding: "0.6rem 1.2rem", borderRadius: "8px", fontWeight: "600", fontSize: "0.9rem", transition: "all 0.2s" }}
+                            style={{ background: hasRef ? "color-mix(in srgb, var(--gn-primary) 15%, transparent)" : 'rgba(100,116,139,0.1)', color: hasRef ? "var(--gn-primary)" : 'var(--gn-text-muted)', border: `1px solid ${hasRef ? 'color-mix(in srgb, var(--gn-primary) 30%, transparent)' : '#1e293b'}`, cursor: hasRef ? "pointer" : "not-allowed", padding: "0.6rem 1.2rem", borderRadius: "8px", fontWeight: "600", fontSize: "0.9rem", transition: "all 0.2s" }}
                           >
                             View Mutation Analysis →
                           </button>
@@ -630,7 +627,7 @@ export default function UploadPage() {
                                 alert("Could not resolve file IDs. Please try again.");
                               }
                             }}
-                            style={{ background: (!hasRef || brcaBlocked) ? 'rgba(100,116,139,0.1)' : "rgba(59, 130, 246, 0.15)", color: (!hasRef || brcaBlocked) ? 'var(--gn-text-muted)' : "var(--gn-blue)", border: `1px solid ${(!hasRef || brcaBlocked) ? '#1e293b' : 'rgba(59, 130, 246, 0.3)'}`, cursor: (!hasRef || brcaBlocked) ? 'not-allowed' : "pointer", padding: "0.6rem 1.2rem", borderRadius: "8px", fontWeight: "600", fontSize: "0.9rem", transition: "all 0.2s" }}
+                            style={{ background: (!hasRef || brcaBlocked) ? 'rgba(100,116,139,0.1)' : "color-mix(in srgb, var(--gn-blue) 15%, transparent)", color: (!hasRef || brcaBlocked) ? 'var(--gn-text-muted)' : "var(--gn-blue)", border: `1px solid ${(!hasRef || brcaBlocked) ? '#1e293b' : 'color-mix(in srgb, var(--gn-blue) 30%, transparent)'}`, cursor: (!hasRef || brcaBlocked) ? 'not-allowed' : "pointer", padding: "0.6rem 1.2rem", borderRadius: "8px", fontWeight: "600", fontSize: "0.9rem", transition: "all 0.2s" }}
                           >
                             View Disease Predictions →
                           </button>
@@ -652,7 +649,7 @@ export default function UploadPage() {
       {/* ── Analysis Loading Overlay ── */}
       {isAnalysing && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(5, 8, 13, 0.92)', zIndex: 9999, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1.5rem' }}>
-          <div style={{ width: 64, height: 64, border: '4px solid rgba(59,130,246,0.15)', borderLeftColor: '#3b82f6', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
+          <div style={{ width: 64, height: 64, border: '4px solid color-mix(in srgb, var(--gn-blue) 15%, transparent)', borderLeftColor: '#3b82f6', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
           <div style={{ textAlign: 'center' }}>
             <h2 style={{ color: '#3b82f6', fontSize: '1.3rem', fontWeight: 700, margin: 0 }}>Running Genomic Analysis</h2>
             <p style={{ color: 'var(--gn-text-muted)', marginTop: '0.5rem', fontSize: '0.9rem' }}>{analysingStatus}</p>

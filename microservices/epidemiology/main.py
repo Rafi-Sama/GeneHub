@@ -13,7 +13,11 @@ load_dotenv()
 app = FastAPI(title="Epidemiology Engine", description="Outbreak prediction service")
 
 # Configure CORS
-allowed_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+    if origin.strip()
+]
 
 app.add_middleware(
     CORSMiddleware,
@@ -376,6 +380,10 @@ async def forecast(request: ForecastRequest):
         )
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok", "service": "epidemiology"}
 
 if __name__ == '__main__':
     import uvicorn

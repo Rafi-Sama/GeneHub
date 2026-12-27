@@ -1,68 +1,76 @@
 .list {
   display: grid;
-  gap: 1rem;
-  max-width: 800px;
+  gap: 0.75rem;
+  max-width: 780px;
   margin: 0 auto;
 }
 
 .item {
   overflow: hidden;
   border: 1px solid var(--gn-surface-border);
-  border-radius: 20px;
-  background: var(--gn-surface);
-  backdrop-filter: blur(12px);
-  box-shadow: var(--shadow-card);
-  transition: border-color 0.3s ease;
+  border-radius: var(--border-radius-lg);
+  background: var(--gn-bg-glass);
+  backdrop-filter: var(--gn-blur-md);
+  -webkit-backdrop-filter: var(--gn-blur-md);
+  box-shadow: var(--gn-shadow-glass);
+  transition: border-color var(--dur-base) ease, background-color var(--dur-base) ease;
 }
 
 .item:hover {
-  border-color: rgba(14, 165, 233, 0.2);
+  border-color: var(--gn-surface-border-strong);
+  background: var(--gn-bg-glass-hover);
 }
 
 .trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   width: 100%;
-  padding: 1.25rem 1.5rem;
+  padding: 1.2rem 1.4rem;
   border: 0;
   background: transparent;
   color: var(--gn-text-primary);
   text-align: left;
-  font-weight: 600;
-  font-size: 1.05rem;
+  font-weight: 550;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color var(--dur-fast) ease;
 }
 
 .trigger:hover {
-  color: var(--gn-primary);
+  color: var(--gn-primary-strong);
 }
 
 .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: rgba(14, 165, 233, 0.1);
-  border: 1px solid rgba(14, 165, 233, 0.2);
-  color: var(--gn-primary);
-  font-size: 1.25rem;
-  font-weight: 300;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--gn-chip);
+  border: 1px solid var(--gn-chip-border);
+  color: var(--gn-text-primary);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
 .open {
   transform: rotate(45deg);
-  background: rgba(14, 165, 233, 0.2);
+  background: var(--gn-primary-glow);
+  border-color: color-mix(in srgb, var(--gn-primary) 34%, transparent);
+  color: var(--gn-primary-strong);
 }
 
 .content {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: grid-template-rows 0.28s var(--ease-out);
 }
 
 .contentOpen {
@@ -75,8 +83,8 @@
 
 .inner p {
   margin: 0;
-  padding: 0 1.5rem 1.5rem;
+  padding: 0 1.4rem 1.35rem;
   color: var(--gn-text-secondary);
-  line-height: 1.75;
-  font-size: 1rem;
+  line-height: 1.68;
+  font-size: 0.95rem;
 }

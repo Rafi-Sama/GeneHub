@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { SciAlert } from "../collab-data";
+import { Icon } from "@/components/ui/Icon";
 
 interface Props {
   alerts: SciAlert[];
@@ -14,26 +15,26 @@ interface Props {
 type Filter = "all" | "critical" | "warning" | "info";
 
 const ICONS: Record<string, string> = {
-  pathogenic: "🧬",
-  outbreak: "🦠",
-  analysis_failed: "⚠️",
-  drug_gene: "💊",
-  pipeline: "⚡",
+  pathogenic: "dna",
+  outbreak: "virus",
+  analysis_failed: "alert",
+  drug_gene: "pill",
+  pipeline: "zap",
 };
 
 const TYPE_COLORS: Record<string, { bar: string; bg: string; border: string; badge: string; text: string }> = {
   critical: {
     bar:    "#f43f5e",
-    bg:     "rgba(244,63,94,0.07)",
-    border: "rgba(244,63,94,0.22)",
-    badge:  "rgba(244,63,94,0.18)",
+    bg:     "color-mix(in srgb, var(--gn-danger) 7%, transparent)",
+    border: "color-mix(in srgb, var(--gn-danger) 22%, transparent)",
+    badge:  "color-mix(in srgb, var(--gn-danger) 18%, transparent)",
     text:   "#fda4af",
   },
   warning: {
     bar:    "#f59e0b",
-    bg:     "rgba(245,158,11,0.07)",
-    border: "rgba(245,158,11,0.22)",
-    badge:  "rgba(245,158,11,0.18)",
+    bg:     "color-mix(in srgb, var(--gn-warning) 7%, transparent)",
+    border: "color-mix(in srgb, var(--gn-warning) 22%, transparent)",
+    badge:  "color-mix(in srgb, var(--gn-warning) 18%, transparent)",
     text:   "#fcd34d",
   },
   info: {
@@ -98,7 +99,7 @@ function Drawer({ alerts, onDismiss, visible, onClose }: Props) {
       display:       "flex",
       flexDirection: "column",
       background:    "linear-gradient(160deg,#0d1117 0%,#0c1424 100%)",
-      borderLeft:    "1px solid rgba(255,255,255,0.08)",
+      borderLeft:    "1px solid color-mix(in srgb, var(--gn-text-primary) 8%, transparent)",
       boxShadow:     "-28px 0 80px rgba(0,0,0,0.85)",
       animation:     "gnSlideIn 0.32s cubic-bezier(0.16,1,0.3,1) both",
       overflow:      "hidden",
@@ -109,8 +110,8 @@ function Drawer({ alerts, onDismiss, visible, onClose }: Props) {
       alignItems:     "center",
       gap:            "0.85rem",
       padding:        "1.2rem 1.4rem",
-      borderBottom:   "1px solid rgba(255,255,255,0.07)",
-      background:     "rgba(255,255,255,0.02)",
+      borderBottom:   "1px solid color-mix(in srgb, var(--gn-text-primary) 7%, transparent)",
+      background:     "color-mix(in srgb, var(--gn-text-primary) 2%, transparent)",
       flexShrink:     0,
     } as React.CSSProperties,
 
@@ -118,8 +119,8 @@ function Drawer({ alerts, onDismiss, visible, onClose }: Props) {
       width:          "38px",
       height:         "38px",
       borderRadius:   "10px",
-      background:     "rgba(245,158,11,0.1)",
-      border:         "1px solid rgba(245,158,11,0.25)",
+      background:     "color-mix(in srgb, var(--gn-warning) 10%, transparent)",
+      border:         "1px solid color-mix(in srgb, var(--gn-warning) 25%, transparent)",
       display:        "flex",
       alignItems:     "center",
       justifyContent: "center",
@@ -144,13 +145,13 @@ function Drawer({ alerts, onDismiss, visible, onClose }: Props) {
     } as React.CSSProperties,
 
     badge: {
-      background:   "rgba(244,63,94,0.18)",
+      background:   "color-mix(in srgb, var(--gn-danger) 18%, transparent)",
       color:        "#fda4af",
       fontSize:     "0.68rem",
       fontWeight:   800,
       padding:      "0.2rem 0.65rem",
       borderRadius: "999px",
-      border:       "1px solid rgba(244,63,94,0.3)",
+      border:       "1px solid color-mix(in srgb, var(--gn-danger) 30%, transparent)",
       flexShrink:   0,
     } as React.CSSProperties,
 
@@ -158,8 +159,8 @@ function Drawer({ alerts, onDismiss, visible, onClose }: Props) {
       width:          "34px",
       height:         "34px",
       borderRadius:   "8px",
-      background:     "rgba(255,255,255,0.04)",
-      border:         "1px solid rgba(255,255,255,0.08)",
+      background:     "color-mix(in srgb, var(--gn-text-primary) 4%, transparent)",
+      border:         "1px solid color-mix(in srgb, var(--gn-text-primary) 8%, transparent)",
       color:          "#64748b",
       fontSize:       "1rem",
       cursor:         "pointer",
@@ -174,7 +175,7 @@ function Drawer({ alerts, onDismiss, visible, onClose }: Props) {
       display:      "flex",
       gap:          "0.25rem",
       padding:      "0.6rem 1rem",
-      borderBottom: "1px solid rgba(255,255,255,0.06)",
+      borderBottom: "1px solid color-mix(in srgb, var(--gn-text-primary) 6%, transparent)",
       flexShrink:   0,
       overflowX:    "auto",
     } as React.CSSProperties,
@@ -204,9 +205,9 @@ function Drawer({ alerts, onDismiss, visible, onClose }: Props) {
       alignItems:     "center",
       justifyContent: "space-between",
       padding:        "0.85rem 1.25rem",
-      borderTop:      "1px solid rgba(255,255,255,0.06)",
+      borderTop:      "1px solid color-mix(in srgb, var(--gn-text-primary) 6%, transparent)",
       flexShrink:     0,
-      background:     "rgba(255,255,255,0.01)",
+      background:     "color-mix(in srgb, var(--gn-text-primary) 1%, transparent)",
     } as React.CSSProperties,
   };
 
@@ -251,14 +252,14 @@ function Drawer({ alerts, onDismiss, visible, onClose }: Props) {
             style={S.closeBtn}
             onClick={onClose}
             onMouseEnter={e => {
-              (e.currentTarget as HTMLButtonElement).style.background = "rgba(244,63,94,0.12)";
+              (e.currentTarget as HTMLButtonElement).style.background = "color-mix(in srgb, var(--gn-danger) 12%, transparent)";
               (e.currentTarget as HTMLButtonElement).style.color = "#f43f5e";
-              (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(244,63,94,0.35)";
+              (e.currentTarget as HTMLButtonElement).style.borderColor = "color-mix(in srgb, var(--gn-danger) 35%, transparent)";
             }}
             onMouseLeave={e => {
-              (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.04)";
+              (e.currentTarget as HTMLButtonElement).style.background = "color-mix(in srgb, var(--gn-text-primary) 4%, transparent)";
               (e.currentTarget as HTMLButtonElement).style.color = "#64748b";
-              (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.08)";
+              (e.currentTarget as HTMLButtonElement).style.borderColor = "color-mix(in srgb, var(--gn-text-primary) 8%, transparent)";
             }}
           >✕</button>
         </div>
@@ -275,8 +276,8 @@ function Drawer({ alerts, onDismiss, visible, onClose }: Props) {
                 fontSize:     "0.68rem",
                 fontWeight:   600,
                 cursor:       "pointer",
-                border:       filter === t.key ? "1px solid rgba(255,255,255,0.12)" : "1px solid transparent",
-                background:   filter === t.key ? "rgba(255,255,255,0.09)" : "transparent",
+                border:       filter === t.key ? "1px solid color-mix(in srgb, var(--gn-text-primary) 12%, transparent)" : "1px solid transparent",
+                background:   filter === t.key ? "color-mix(in srgb, var(--gn-text-primary) 9%, transparent)" : "transparent",
                 color:        filter === t.key ? "#e2e8f0" : "#475569",
                 transition:   "all 0.15s",
                 whiteSpace:   "nowrap",
@@ -328,7 +329,7 @@ function Drawer({ alerts, onDismiss, visible, onClose }: Props) {
                   {/* Top row */}
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.55rem" }}>
                     <span style={{ fontSize: "1rem", lineHeight: 1 }}>
-                      {ICONS[alert.category] ?? "🔔"}
+                      <Icon name={ICONS[alert.category] ?? "bell"} />
                     </span>
                     <span style={{
                       fontSize:     "0.6rem",
@@ -374,8 +375,8 @@ function Drawer({ alerts, onDismiss, visible, onClose }: Props) {
                       onClick={() => onDismiss(alert.id)}
                       style={{
                         padding:      "0.32rem 0.8rem",
-                        background:   "rgba(16,185,129,0.1)",
-                        border:       "1px solid rgba(16,185,129,0.3)",
+                        background:   "color-mix(in srgb, var(--gn-primary) 10%, transparent)",
+                        border:       "1px solid color-mix(in srgb, var(--gn-primary) 30%, transparent)",
                         color:        "#34d399",
                         fontSize:     "0.7rem",
                         fontWeight:   600,
@@ -388,8 +389,8 @@ function Drawer({ alerts, onDismiss, visible, onClose }: Props) {
                     <button
                       style={{
                         padding:      "0.32rem 0.8rem",
-                        background:   "rgba(255,255,255,0.04)",
-                        border:       "1px solid rgba(255,255,255,0.09)",
+                        background:   "color-mix(in srgb, var(--gn-text-primary) 4%, transparent)",
+                        border:       "1px solid color-mix(in srgb, var(--gn-text-primary) 9%, transparent)",
                         color:        "#64748b",
                         fontSize:     "0.7rem",
                         fontWeight:   600,
