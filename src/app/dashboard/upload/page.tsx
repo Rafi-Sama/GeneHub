@@ -16,6 +16,7 @@ interface FileEntry {
   type: string;
   status: UploadStatus;
   progress: number;
+  errorMessage?: string;
 }
 
 const FORMAT_INFO = [
@@ -244,14 +245,19 @@ export default function UploadPage() {
         }, 500);
       } else {
         console.error("Upload backend failed:", xhr.responseText);
-        setFiles((prev) => prev.map((f) => (f.id === id ? { ...f, status: "error" } : f)));
+        let errMsg = `Upload failed (HTTP ${xhr.status}). Please try again.`;
+        try {
+          const parsed = JSON.parse(xhr.responseText);
+          if (parsed?.error) errMsg = parsed.error;
+        } catch {}
+        setFiles((prev) => prev.map((f) => (f.id === id ? { ...f, status: "error", errorMessage: errMsg } : f)));
         fetchStats();
       }
     };
 
     xhr.onerror = () => {
       console.error("Request failed during upload.");
-      setFiles((prev) => prev.map((f) => (f.id === id ? { ...f, status: "error" } : f)));
+      setFiles((prev) => prev.map((f) => (f.id === id ? { ...f, status: "error", errorMessage: "Network error during upload. Please try again." } : f)));
       fetchStats();
     };
 
@@ -452,6 +458,27 @@ export default function UploadPage() {
                 </div>
               ))}
             </div>
+
+            {linkUrl && (
+              <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
+                <button
+                  type="submit"
+                  disabled={isLinking}
+                  style={{
+                    background: "color-mix(in srgb, var(--gn-primary) 15%, transparent)",
+                    color: "var(--gn-primary)",
+                    border: "1px solid color-mix(in srgb, var(--gn-primary) 35%, transparent)",
+                    borderRadius: "8px",
+                    padding: "0.65rem 1.25rem",
+                    fontWeight: 600,
+                    fontSize: "0.9rem",
+                    cursor: isLinking ? "wait" : "pointer",
+                  }}
+                >
+                  {isLinking ? "Linking Reference…" : "Link Reference & Open Analysis →"}
+                </button>
+              </div>
+            )}
           </form>
         </div>
 
@@ -576,7 +603,7 @@ export default function UploadPage() {
                       {file.status === "uploading" && <span className={styles.statusText}>Uploading {file.progress}%</span>}
                       {file.status === "validating" && <span className={styles.statusValidating}>Validating sequence…</span>}
                       {file.status === "success" && <span className={styles.statusSuccess}>Validation Passed</span>}
-                      {file.status === "error" && <span className={styles.statusError}>Invalid Format</span>}
+                      {file.status === "error" && <span className={styles.statusError}>{file.errorMessage ? "Upload Failed" : "Invalid Format"}</span>}
                     </div>
                   </div>
 
@@ -636,7 +663,7 @@ export default function UploadPage() {
                     );
                   })()}
                   {file.status === "error" && (
-                    <p className={styles.errorHint}>Unsupported file format. Please use .vcf, .fastq, .fasta, .fna, or .bam</p>
+                    <p className={styles.errorHint}>{file.errorMessage || "Unsupported file format. Please use .vcf, .fastq, .fasta, .fna, or .bam"}</p>
                   )}
                 </div>
               </div>

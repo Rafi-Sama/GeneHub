@@ -182,7 +182,9 @@ export function ClientDashboard({ firstName, filesCount, analysesCount, markersC
   }, []);
 
   useEffect(() => {
-    if (firstName) setPatientName(firstName);
+    if (firstName) {
+      setPatientName((prev) => prev || firstName);
+    }
   }, [firstName]);
 
   const isCoordinator = userRole === "caregiver";

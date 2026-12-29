@@ -208,6 +208,7 @@ export async function askGeminiCopilot(options: AskGeminiCopilotOptions) {
           "Content-Type": "application/json",
           "x-goog-api-key": env.geminiApiKey,
         },
+        signal: AbortSignal.timeout(12000),
         body: JSON.stringify({
           system_instruction: {
             parts: [{ text: options.systemInstruction || buildSystemInstruction() }],

@@ -107,23 +107,41 @@ export async function GET() {
     const context = await getCopilotContext(user.id, db);
     const greeting = buildGreeting(context);
 
-    let initialMessage = "Give the user a concise opening summary of the latest GeneHub analysis. If no completed analysis exists, explain what is missing.";
-    
+    // Return instant context-aware greeting when no completed analysis exists
+    // so opening the Copilot drawer never stalls on a cold LLM request.
+    if (!context.latestCompleted) {
+      return NextResponse.json({
+        success: true,
+        reply: greeting.reply,
+        suggestions: greeting.suggestions,
+        meta: greeting.meta,
+        provider: "local",
+      });
+    }
+
+    let initialMessage = "Give the user a concise opening summary of the latest GeneHub analysis.";
     if (isNormalUserCategory(user.accountCategory)) {
       initialMessage = "Generate a full, easy-to-understand simplified report of the patient's latest genomic analysis. Explain what the findings mean. At the end, explicitly list the specific specialists they should consult based on their condition (e.g. Cardiologist, Pulmonologist, Infectious Disease Specialist, General Medicine). Provide the entire response in both English and Bangla translations.";
     }
 
-    const reply = await askGeminiCopilot({
-      context,
-      message: initialMessage,
-    });
+    let reply = greeting.reply;
+    let provider: "gemini" | "local" = "gemini";
+    try {
+      reply = await askGeminiCopilot({
+        context,
+        message: initialMessage,
+      });
+    } catch (geminiErr) {
+      console.warn("GET /api/copilot Gemini greeting fallback:", geminiErr);
+      provider = "local";
+    }
 
     return NextResponse.json({
       success: true,
       reply,
       suggestions: greeting.suggestions,
       meta: greeting.meta,
-      provider: "gemini",
+      provider,
       model: env.geminiModel,
     });
   } catch (error) {

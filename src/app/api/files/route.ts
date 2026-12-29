@@ -63,26 +63,45 @@ export async function POST(req: NextRequest) {
 
     const fileName = file.name;
     const fileSize = file.size;
+    const ext = fileName.split(".").pop()?.toLowerCase() ?? "";
+    const TEXT_EXTS = new Set(["fasta", "fa", "fna", "fastq", "fq", "vcf"]);
+    const MAX_DB_CONTENT_BYTES = 10 * 1024 * 1024; // 10 MB text storage in Postgres
 
-    // Create uploads directory if it doesn't exist
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const fileContent =
+      TEXT_EXTS.has(ext) && buffer.byteLength <= MAX_DB_CONTENT_BYTES
+        ? buffer.toString("utf-8")
+        : null;
 
     const storagePath = `uploads/${fileId}_${fileName}`;
-    const filePath = path.join(process.cwd(), "public", storagePath);
 
-    // Save file locally
-    const buffer = Buffer.from(await file.arrayBuffer());
-    await fs.promises.writeFile(filePath, buffer);
+    // Write to local disk when writable (dev/Docker); skip gracefully on read-only serverless (Vercel)
+    let wroteLocalFile = false;
+    try {
+      const uploadDir = path.join(process.cwd(), "public", "uploads");
+      if (!fs.existsSync(uploadDir)) {
+        fs.mkdirSync(uploadDir, { recursive: true });
+      }
+      const filePath = path.join(process.cwd(), "public", storagePath);
+      await fs.promises.writeFile(filePath, buffer);
+      wroteLocalFile = true;
+    } catch (fsErr) {
+      console.warn("Local upload write skipped (read-only filesystem):", fsErr);
+    }
+
+    if (!wroteLocalFile && fileContent === null) {
+      return NextResponse.json(
+        { error: "File cannot be stored on this serverless host. Upload a text-based FASTA, FNA, FASTQ, or VCF file under 10 MB." },
+        { status: 415 }
+      );
+    }
 
     await db.query(`
       INSERT INTO dna_files
-        (id, user_id, file_name, file_size, file_type, storage_path, status, patient_metadata, visibility)
+        (id, user_id, file_name, file_size, file_type, storage_path, status, patient_metadata, visibility, file_content)
       VALUES
-        ($1, $2, $3, $4, $5, $6, 'processing', $7, $8)
-    `, [fileId, user.id, fileName, fileSize, fileType, storagePath, patientMetadata ? JSON.stringify(patientMetadata) : null, visibility]);
+        ($1, $2, $3, $4, $5, $6, 'processing', $7, $8, $9)
+    `, [fileId, user.id, fileName, fileSize, fileType, storagePath, patientMetadata ? JSON.stringify(patientMetadata) : null, visibility, fileContent]);
 
     await db.query(`
       INSERT INTO user_notifications (user_id, title, message, type, link)

@@ -28,9 +28,15 @@ export async function GET(_req: NextRequest, { params }: RouteParams) {
     const [hypoRes, msgRes] = await Promise.all([
       db.query("SELECT * FROM hypotheses WHERE id = $1 AND active = TRUE", [id]),
       db.query(
-        `SELECT id, author, text, is_ai, created_at
-         FROM hypothesis_messages WHERE hypothesis_id = $1
-         ORDER BY created_at ASC`,
+        `SELECT hm.id,
+                COALESCE(NULLIF(hm.author, ''), CONCAT(LEFT(u.first_name, 1), LEFT(u.last_name, 1)), 'AU') AS author,
+                COALESCE(hm.text, hm.content, '') AS text,
+                COALESCE(hm.is_ai, FALSE) AS is_ai,
+                hm.created_at
+         FROM hypothesis_messages hm
+         LEFT JOIN users u ON u.id = hm.user_id
+         WHERE hm.hypothesis_id = $1
+         ORDER BY hm.created_at ASC`,
         [id]
       ),
     ]);
@@ -41,7 +47,7 @@ export async function GET(_req: NextRequest, { params }: RouteParams) {
 
     const row = hypoRes.rows[0];
     const chatMessages = msgRes.rows.map((m: {
-      id: number; author: string; text: string; is_ai: boolean; created_at: string;
+      id: string | number; author: string; text: string; is_ai: boolean; created_at: string;
     }) => ({
       id:     m.id,
       author: m.author,
@@ -102,9 +108,9 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
     if (body.message) {
       const { author, text, isAI = false } = body.message;
       await db.query(
-        `INSERT INTO hypothesis_messages (hypothesis_id, author, text, is_ai)
-         VALUES ($1, $2, $3, $4)`,
-        [id, author, text, isAI]
+        `INSERT INTO hypothesis_messages (hypothesis_id, user_id, content, author, text, is_ai)
+         VALUES ($1, $2, $3, $4, $5, $6)`,
+        [id, isAI ? null : user.id, text, author, text, isAI]
       );
 
       // Trigger AI reply if user message starts with /
@@ -133,16 +139,17 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
             });
 
             await db.query(
-              `INSERT INTO hypothesis_messages (hypothesis_id, author, text, is_ai)
-               VALUES ($1, $2, $3, $4)`,
-              [id, "AI", replyText, true]
+              `INSERT INTO hypothesis_messages (hypothesis_id, user_id, content, author, text, is_ai)
+               VALUES ($1, NULL, $2, $3, $4, $5)`,
+              [id, replyText, "AI", replyText, true]
             );
           } catch (geminiErr) {
             console.error("Gemini copilot reply error in hypothesis chat:", geminiErr);
+            const fallbackErr = `I encountered an issue processing that command: ${geminiErr instanceof Error ? geminiErr.message : String(geminiErr)}`;
             await db.query(
-              `INSERT INTO hypothesis_messages (hypothesis_id, author, text, is_ai)
-               VALUES ($1, $2, $3, $4)`,
-              [id, "AI", `I encountered an issue processing that command: ${geminiErr instanceof Error ? geminiErr.message : String(geminiErr)}`, true]
+              `INSERT INTO hypothesis_messages (hypothesis_id, user_id, content, author, text, is_ai)
+               VALUES ($1, NULL, $2, $3, $4, $5)`,
+              [id, fallbackErr, "AI", fallbackErr, true]
             );
           }
         }
@@ -158,9 +165,15 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
 
       // Fetch updated messages list and return
       const msgRes = await db.query(
-        `SELECT id, author, text, is_ai, created_at
-         FROM hypothesis_messages WHERE hypothesis_id = $1
-         ORDER BY created_at ASC`,
+        `SELECT hm.id,
+                COALESCE(NULLIF(hm.author, ''), CONCAT(LEFT(u.first_name, 1), LEFT(u.last_name, 1)), 'AU') AS author,
+                COALESCE(hm.text, hm.content, '') AS text,
+                COALESCE(hm.is_ai, FALSE) AS is_ai,
+                hm.created_at
+         FROM hypothesis_messages hm
+         LEFT JOIN users u ON u.id = hm.user_id
+         WHERE hm.hypothesis_id = $1
+         ORDER BY hm.created_at ASC`,
         [id]
       );
       const chatMessages = msgRes.rows.map((m: any) => ({

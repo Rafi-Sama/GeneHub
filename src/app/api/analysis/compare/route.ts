@@ -41,32 +41,40 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, comparisonId: existing.rows[0].id, cached: true });
     }
 
-    // Fetch paths from DB
-    const queryFileRes = await db.query(`SELECT storage_path FROM dna_files WHERE id = $1 AND user_id = $2`, [queryFileId, user.id]);
-    const refFileRes = await db.query(`SELECT storage_path FROM dna_files WHERE id = $1 AND user_id = $2`, [referenceFileId, user.id]);
+    // Fetch paths and DB-stored sequence content
+    const queryFileRes = await db.query(`SELECT storage_path, file_content FROM dna_files WHERE id = $1 AND user_id = $2`, [queryFileId, user.id]);
+    const refFileRes = await db.query(`SELECT storage_path, file_content FROM dna_files WHERE id = $1 AND user_id = $2`, [referenceFileId, user.id]);
 
     if (queryFileRes.rowCount === 0 || refFileRes.rowCount === 0) {
       return NextResponse.json({ error: "Files not found or unauthorized" }, { status: 404 });
     }
 
-    const queryDbPath = queryFileRes.rows[0].storage_path;
-    const refPathOrUrl = refFileRes.rows[0].storage_path;
+    const queryDbPath: string = queryFileRes.rows[0].storage_path;
+    const queryFileContent: string | null = queryFileRes.rows[0].file_content ?? null;
+    const refPathOrUrl: string = refFileRes.rows[0].storage_path;
+    const refFileContent: string | null = refFileRes.rows[0].file_content ?? null;
 
-    const absoluteQueryPath = path.join(process.cwd(), "public", queryDbPath);
     let querySequence = "";
-    try {
-      querySequence = fs.readFileSync(absoluteQueryPath, "utf-8");
-    } catch (err) {
-      console.error("Failed to read query sequence from disk:", err);
-      return NextResponse.json({ error: "Failed to read query file. It may have been deleted during a server restart." }, { status: 404 });
+    if (queryFileContent) {
+      querySequence = queryFileContent;
+    } else if (!queryDbPath.startsWith("http")) {
+      const absoluteQueryPath = path.join(process.cwd(), "public", queryDbPath);
+      try {
+        querySequence = fs.readFileSync(absoluteQueryPath, "utf-8");
+      } catch (err) {
+        console.error("Failed to read query sequence from disk:", err);
+        return NextResponse.json({ error: "Failed to read query file. Please re-upload the sequence." }, { status: 404 });
+      }
     }
-    
-    let pythonReqBody: any = {
-      query_sequence: querySequence
-    };
+
+    let pythonReqBody: any = querySequence
+      ? { query_sequence: querySequence }
+      : { query_url: queryDbPath };
 
     if (refPathOrUrl.startsWith("http")) {
       pythonReqBody.reference_url = refPathOrUrl;
+    } else if (refFileContent) {
+      pythonReqBody.reference_sequence = refFileContent;
     } else {
       const absoluteRefPath = path.join(process.cwd(), "public", refPathOrUrl);
       try {
@@ -74,7 +82,7 @@ export async function POST(req: NextRequest) {
         pythonReqBody.reference_sequence = refSequence;
       } catch (err) {
         console.error("Failed to read reference sequence from disk:", err);
-        return NextResponse.json({ error: "Failed to read reference file." }, { status: 404 });
+        return NextResponse.json({ error: "Failed to read reference file. Please re-upload the sequence." }, { status: 404 });
       }
     }
 

@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
 
     // 1. Get the user's latest locally uploaded file
     const queryRes = await db.query(`
-      SELECT id, storage_path, file_name FROM dna_files
+      SELECT id, storage_path, file_name, file_content FROM dna_files
       WHERE user_id = $1 AND storage_path NOT LIKE 'http%'
       ORDER BY created_at DESC LIMIT 1
     `, [user.id]);
@@ -70,10 +70,11 @@ export async function POST(req: NextRequest) {
     const queryFileId = queryFile.id;
     const absoluteQueryPath = path.join(process.cwd(), "public", queryFile.storage_path);
 
-    // 2. Read the FASTA header from the file to detect the organism
+    // 2. Read the FASTA header from DB content (preferred on serverless) or local disk
+    let fileContent = "";
     let detectedOrganism = "Unknown";
     try {
-      const fileContent = fs.readFileSync(absoluteQueryPath, "utf-8");
+      fileContent = queryFile.file_content || fs.readFileSync(absoluteQueryPath, "utf-8");
       const firstLine = fileContent.split(/\r?\n/)[0] || "";
       detectedOrganism = detectOrganism(firstLine);
     } catch {
@@ -126,11 +127,15 @@ export async function POST(req: NextRequest) {
       VALUES ($1, $2, $3, 'processing')
     `, [resultId, queryFileId, refFileId]);
 
-    // Fire-and-forget to Python engine
+    // Fire-and-forget to Python engine (send sequence text so remote microservices work cleanly)
     fetch(`${process.env.PYTHON_API_URL || "http://127.0.0.1:8000"}/compare`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query_path: absoluteQueryPath, reference_url: referenceUrl }),
+      body: JSON.stringify(
+        fileContent
+          ? { query_sequence: fileContent, reference_url: referenceUrl }
+          : { query_path: absoluteQueryPath, reference_url: referenceUrl }
+      ),
     })
     .then(async res => {
       if (!res.ok) throw new Error("FastAPI returned error");

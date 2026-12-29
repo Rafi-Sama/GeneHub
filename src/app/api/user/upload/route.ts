@@ -80,17 +80,36 @@ export async function POST(request: NextRequest) {
 
   // ── Process Upload ──────────────────────────────────────────────────────
   try {
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
+    const TEXT_EXTS = new Set(["fasta", "fa", "fna", "fastq", "fq", "vcf"]);
+    const MAX_DB_CONTENT_BYTES = 10 * 1024 * 1024; // 10 MB text storage in Postgres
 
     const storagePath = `uploads/${fileId}_${file.name}`;
-    const filePath = path.join(process.cwd(), "public", storagePath);
-
-    // Save file locally
     const buffer = Buffer.from(await file.arrayBuffer());
-    await fs.promises.writeFile(filePath, buffer);
+    const fileContent =
+      TEXT_EXTS.has(ext) && buffer.byteLength <= MAX_DB_CONTENT_BYTES
+        ? buffer.toString("utf-8")
+        : null;
+
+    // Write to local disk when writable (dev/Docker); skip gracefully on read-only serverless (Vercel)
+    let wroteLocalFile = false;
+    try {
+      const uploadDir = path.join(process.cwd(), "public", "uploads");
+      if (!fs.existsSync(uploadDir)) {
+        fs.mkdirSync(uploadDir, { recursive: true });
+      }
+      const filePath = path.join(process.cwd(), "public", storagePath);
+      await fs.promises.writeFile(filePath, buffer);
+      wroteLocalFile = true;
+    } catch (fsErr) {
+      console.warn("Local upload write skipped (read-only filesystem):", fsErr);
+    }
+
+    if (!wroteLocalFile && fileContent === null) {
+      return NextResponse.json(
+        { error: "File cannot be stored on this serverless host. Please upload a FASTA, FNA, or VCF file under 10 MB." },
+        { status: 415 }
+      );
+    }
 
     const db = assertDatabase();
 
@@ -104,10 +123,10 @@ export async function POST(request: NextRequest) {
 
     await db.query(`
       INSERT INTO dna_files
-        (id, user_id, patient_user_id, file_name, file_size, file_type, storage_path, status, patient_metadata)
+        (id, user_id, patient_user_id, file_name, file_size, file_type, storage_path, status, patient_metadata, file_content)
       VALUES
-        ($1, $2, $3, $4, $5, $6, $7, 'success', $8)
-    `, [fileId, user.id, patientUserId, file.name, file.size, ext, storagePath, patientMetadata]);
+        ($1, $2, $3, $4, $5, $6, $7, 'success', $8, $9)
+    `, [fileId, user.id, patientUserId, file.name, file.size, ext, storagePath, patientMetadata, fileContent]);
 
     if (dnaAppointmentId) {
       await db.query(`

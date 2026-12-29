@@ -20,14 +20,14 @@ export async function POST(req: NextRequest) {
 
     // 1. Automatically find the latest local upload
     const queryRes = await db.query(`
-      SELECT id, storage_path FROM dna_files 
+      SELECT id, storage_path, file_content FROM dna_files 
       WHERE user_id = $1 AND storage_path NOT LIKE 'http%' 
       ORDER BY created_at DESC LIMIT 1
     `, [user.id]);
 
     // 2. Automatically find the latest reference (URL or local file)
     const refRes = await db.query(`
-      SELECT id, storage_path FROM dna_files 
+      SELECT id, storage_path, file_content FROM dna_files 
       WHERE user_id = $1
       ORDER BY created_at DESC LIMIT 2
     `, [user.id]);
@@ -65,9 +65,13 @@ export async function POST(req: NextRequest) {
     const absoluteQueryPath = path.join(process.cwd(), "public", queryDbPath);
     const resultId = randomUUID();
 
-    let pythonReqBody: any = { query_path: absoluteQueryPath };
+    let pythonReqBody: any = queryFile.file_content
+      ? { query_sequence: queryFile.file_content }
+      : { query_path: absoluteQueryPath };
     if (refPathOrUrl.startsWith("http")) {
       pythonReqBody.reference_url = refPathOrUrl;
+    } else if (refFile.file_content) {
+      pythonReqBody.reference_sequence = refFile.file_content;
     } else {
       pythonReqBody.reference_path = path.join(process.cwd(), "public", refPathOrUrl);
     }

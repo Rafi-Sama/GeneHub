@@ -66,40 +66,46 @@ def solve_seir(S0: float, E0: float, I0: float, R0: float, beta: float, sigma: f
         dr = gamma * i
         return ds, de, di, dr
         
+    # Sub-step explicit RK4 so large monthly rate constants (e.g. sigma=6, gamma=3) stay numerically stable
+    max_rate = max(abs(beta), abs(sigma), abs(gamma), 1e-6)
+    substeps = max(1, int(np.ceil(max_rate * dt / 0.25)))
+    sub_dt = dt / substeps
+
     for _ in range(int(steps)):
-        k1_s, k1_e, k1_i, k1_r = derivatives(S, E, I, R)
-        
-        k2_s, k2_e, k2_i, k2_r = derivatives(
-            S + 0.5 * dt * k1_s,
-            E + 0.5 * dt * k1_e,
-            I + 0.5 * dt * k1_i,
-            R + 0.5 * dt * k1_r
-        )
-        
-        k3_s, k3_e, k3_i, k3_r = derivatives(
-            S + 0.5 * dt * k2_s,
-            E + 0.5 * dt * k2_e,
-            I + 0.5 * dt * k2_i,
-            R + 0.5 * dt * k2_r
-        )
-        
-        k4_s, k4_e, k4_i, k4_r = derivatives(
-            S + dt * k3_s,
-            E + dt * k3_e,
-            I + dt * k3_i,
-            R + dt * k3_r
-        )
-        
-        S += (dt / 6.0) * (k1_s + 2 * k2_s + 2 * k3_s + k4_s)
-        E += (dt / 6.0) * (k1_e + 2 * k2_e + 2 * k3_e + k4_e)
-        I += (dt / 6.0) * (k1_i + 2 * k2_i + 2 * k3_i + k4_i)
-        R += (dt / 6.0) * (k1_r + 2 * k2_r + 2 * k3_r + k4_r)
-        
-        S = max(0.0, S)
-        E = max(0.0, E)
-        I = max(0.0, I)
-        R = max(0.0, R)
-        
+        for _ in range(substeps):
+            k1_s, k1_e, k1_i, k1_r = derivatives(S, E, I, R)
+
+            k2_s, k2_e, k2_i, k2_r = derivatives(
+                S + 0.5 * sub_dt * k1_s,
+                E + 0.5 * sub_dt * k1_e,
+                I + 0.5 * sub_dt * k1_i,
+                R + 0.5 * sub_dt * k1_r
+            )
+
+            k3_s, k3_e, k3_i, k3_r = derivatives(
+                S + 0.5 * sub_dt * k2_s,
+                E + 0.5 * sub_dt * k2_e,
+                I + 0.5 * sub_dt * k2_i,
+                R + 0.5 * sub_dt * k2_r
+            )
+
+            k4_s, k4_e, k4_i, k4_r = derivatives(
+                S + sub_dt * k3_s,
+                E + sub_dt * k3_e,
+                I + sub_dt * k3_i,
+                R + sub_dt * k3_r
+            )
+
+            S += (sub_dt / 6.0) * (k1_s + 2 * k2_s + 2 * k3_s + k4_s)
+            E += (sub_dt / 6.0) * (k1_e + 2 * k2_e + 2 * k3_e + k4_e)
+            I += (sub_dt / 6.0) * (k1_i + 2 * k2_i + 2 * k3_i + k4_i)
+            R += (sub_dt / 6.0) * (k1_r + 2 * k2_r + 2 * k3_r + k4_r)
+
+            S = max(0.0, S)
+            E = max(0.0, E)
+            I = max(0.0, I)
+            R = max(0.0, R)
+
         S_list.append(S)
         E_list.append(E)
         I_list.append(I)
@@ -331,12 +337,24 @@ def generate_alert_stats(historical_points: List[float], future_points: List[int
     growth_ratio = latest_hist / max(1.0, ref_hist)
     calculated_r0 = max(0.5, min(3.5, 1.25 * growth_ratio))
 
-    # 4. Format and return results
-    trend_pct = 0
-    if latest_hist > 0:
-        trend_pct = ((mean_fut - latest_hist) / latest_hist) * 100
-        
-    trend_str = f"+{trend_pct:.1f}%" if trend_pct > 0 else f"{trend_pct:.1f}%"
+    # 4. Format and return results (guard against tiny trailing denominators causing extreme %)
+    trend_pct = 0.0
+    baseline = latest_hist
+    if len(historical_points) >= 3 and latest_hist < (mean_hist * 0.1):
+        recent_avg = float(np.mean(historical_points[-3:]))
+        if recent_avg > baseline:
+            baseline = recent_avg
+    if baseline > 0:
+        trend_pct = ((mean_fut - baseline) / baseline) * 100
+
+    if trend_pct > 500:
+        trend_str = ">+500%"
+    elif trend_pct < -99.9:
+        trend_str = "-99.9%"
+    elif trend_pct > 0:
+        trend_str = f"+{trend_pct:.1f}%"
+    else:
+        trend_str = f"{trend_pct:.1f}%"
     trend_color = "var(--gn-danger)" if trend_pct > 10 else ("var(--gn-warning)" if trend_pct > 0 else "var(--gn-primary)")
     
     hotspot_str = "High" if predicted_hotspot == 1 else "Low"
