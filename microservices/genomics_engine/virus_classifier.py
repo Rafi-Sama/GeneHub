@@ -119,6 +119,8 @@ def predict_severity_batch(features_list: List[Tuple[bool, bool, float, int, boo
         
     return results
 
+_EXPLAIN_CACHE: dict = {}
+
 def explain_prediction_path(
     features: Tuple[bool, bool, float, int, bool, bool], 
     esm_score: Optional[float] = None
@@ -131,6 +133,18 @@ def explain_prediction_path(
     
     Features: (is_transition, is_indel, gc_context, codon_position, in_domain, is_dr)
     """
+    cache_key = (
+        bool(features[0]),
+        bool(features[1]),
+        round(float(features[2]), 2),
+        int(features[3]),
+        bool(features[4]),
+        bool(features[5]),
+        round(float(esm_score), 3) if esm_score is not None else None,
+    )
+    if cache_key in _EXPLAIN_CACHE:
+        return _EXPLAIN_CACHE[cache_key]
+
     feat_arr = np.array([features]).astype(float)
     
     # Get overall predicted probabilities and final class
@@ -277,8 +291,11 @@ def explain_prediction_path(
 
     summary_text = " ".join(reasons)
     
-    return {
+    result = {
         "summary": summary_text,
         "feature_attributions": formatted_attributions
     }
+    if len(_EXPLAIN_CACHE) < 2048:
+        _EXPLAIN_CACHE[cache_key] = result
+    return result
 
