@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { cookies } from "next/headers";
 import { getUserFromSessionToken } from "@/lib/auth/sessions";
 import { env } from "@/lib/env";
@@ -6,6 +6,8 @@ import { assertDatabase } from "@/lib/db";
 import { randomUUID } from "node:crypto";
 import path from "path";
 import fs from "fs";
+
+export const maxDuration = 60;
 
 // NCBI reference accessions for each organism — mirrors the Python engine's BUILTIN_REFERENCES
 const ORGANISM_NCBI_URLS: Record<string, string> = {
@@ -127,56 +129,54 @@ export async function POST(req: NextRequest) {
       VALUES ($1, $2, $3, 'processing')
     `, [resultId, queryFileId, refFileId]);
 
-    // Fire-and-forget to Python engine (send sequence text so remote microservices work cleanly)
-    fetch(`${process.env.PYTHON_API_URL || "http://127.0.0.1:8000"}/compare`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(
-        fileContent
-          ? { query_sequence: fileContent, reference_url: referenceUrl }
-          : { query_path: absoluteQueryPath, reference_url: referenceUrl }
-      ),
-    })
-    .then(async res => {
-      if (!res.ok) throw new Error("FastAPI returned error");
-      return res.json();
-    })
-    .then(async data => {
-      if (data.match_percentage !== undefined) {
-        await db.query(`
-          UPDATE comparison_results
-          SET status = 'completed',
-              match_percentage = $1,
-              mutations_found  = $2,
-              detected_organism = $3,
-              alignment_score  = $4,
-              indels_found     = $5,
-              analysis_metadata = $6
-          WHERE id = $7
-        `, [
-          data.match_percentage,
-          JSON.stringify(data.mutations_found),
-          data.detected_organism ?? null,
-          data.alignment_score ?? null,
-          JSON.stringify(data.indels_found ?? []),
-          JSON.stringify(data.analysis_metadata ?? {}),
-          resultId,
-        ]);
-        // Update the file status to success
-        await db.query(`UPDATE dna_files SET status = 'success', progress = 100 WHERE id = $1`, [queryFileId]);
+    // Run comparison inside after() so Vercel keeps the serverless function alive until completion
+    after(async () => {
+      try {
+        const res = await fetch(`${process.env.PYTHON_API_URL || "http://127.0.0.1:8000"}/compare`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(
+            fileContent
+              ? { query_sequence: fileContent, reference_url: referenceUrl }
+              : { query_path: absoluteQueryPath, reference_url: referenceUrl }
+          ),
+          signal: AbortSignal.timeout(55000),
+        });
+        if (!res.ok) throw new Error(`FastAPI returned status ${res.status}`);
+        const data = await res.json();
 
-        // Send Notification
-        await db.query(`
-          INSERT INTO user_notifications (user_id, title, message, type, link)
-          VALUES ($1, $2, $3, $4, $5)
-        `, [user.id, "Analysis Complete", "Your DNA analysis has finished processing. You can view your insights now.", "success", "/user/results"]);
-      } else {
+        if (data.match_percentage !== undefined) {
+          await db.query(`
+            UPDATE comparison_results
+            SET status = 'completed',
+                match_percentage = $1,
+                mutations_found  = $2,
+                detected_organism = $3,
+                alignment_score  = $4,
+                indels_found     = $5,
+                analysis_metadata = $6
+            WHERE id = $7
+          `, [
+            data.match_percentage,
+            JSON.stringify(data.mutations_found),
+            data.detected_organism ?? null,
+            data.alignment_score ?? null,
+            JSON.stringify(data.indels_found ?? []),
+            JSON.stringify(data.analysis_metadata ?? {}),
+            resultId,
+          ]);
+          await db.query(`UPDATE dna_files SET status = 'success', progress = 100 WHERE id = $1`, [queryFileId]);
+          await db.query(`
+            INSERT INTO user_notifications (user_id, title, message, type, link)
+            VALUES ($1, $2, $3, $4, $5)
+          `, [user.id, "Analysis Complete", "Your DNA analysis has finished processing. You can view your insights now.", "success", "/user/results"]);
+        } else {
+          await db.query(`UPDATE comparison_results SET status = 'failed' WHERE id = $1`, [resultId]);
+        }
+      } catch (err) {
+        console.error("Patient analysis failed:", err);
         await db.query(`UPDATE comparison_results SET status = 'failed' WHERE id = $1`, [resultId]);
       }
-    })
-    .catch(async err => {
-      console.error("Patient analysis failed:", err);
-      await db.query(`UPDATE comparison_results SET status = 'failed' WHERE id = $1`, [resultId]);
     });
 
     return NextResponse.json({ success: true, comparisonId: resultId, organism: detectedOrganism });

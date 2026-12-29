@@ -1084,9 +1084,10 @@ async def compare_sequences(req: CompareRequest):
             if isinstance(coords, (list, tuple)) and len(coords) == 2:
                 gene_map[gene] = (int(coords[0]), int(coords[1]))
 
-        # ── 4. Needleman-Wunsch global gapped alignment ────────────────────
-        # Window to 15,000 bp to avoid OOM on massive genomes
+        # ── 4. Needleman-Wunsch global gapped alignment (chunked for low memory) ──
+        # Align in 1,500 bp windows so Render free-tier (512 MB RAM) never OOMs on full viral/gene sequences
         MAX_BP = 15_000
+        CHUNK_BP = 1_500
         ref_aln = ref_seq[:MAX_BP]
         qry_aln = query_seq[:MAX_BP]
 
@@ -1101,14 +1102,41 @@ async def compare_sequences(req: CompareRequest):
 
         await _update_pipeline_progress(pipe_id, "Running Needleman-Wunsch global alignment...", 50)
 
-        alignments = aligner.align(ref_aln, qry_aln)
-        best = alignments[0]
-        alignment_score = float(best.score)
-
-        # Extract the two aligned strings (with gap characters)
-        lines = format(best, "fasta").splitlines()
-        aligned_ref = lines[1].strip()
-        aligned_qry = lines[3].strip()
+        if max(len(ref_aln), len(qry_aln)) <= CHUNK_BP:
+            alignments = aligner.align(ref_aln, qry_aln)
+            best = alignments[0]
+            alignment_score = float(best.score)
+            lines = format(best, "fasta").splitlines()
+            aligned_ref = lines[1].strip()
+            aligned_qry = lines[3].strip()
+        else:
+            ref_parts: list[str] = []
+            qry_parts: list[str] = []
+            alignment_score = 0.0
+            n_chunks = max(
+                (len(ref_aln) + CHUNK_BP - 1) // CHUNK_BP,
+                (len(qry_aln) + CHUNK_BP - 1) // CHUNK_BP,
+            )
+            for idx in range(n_chunks):
+                r_chunk = ref_aln[idx * CHUNK_BP : (idx + 1) * CHUNK_BP]
+                q_chunk = qry_aln[idx * CHUNK_BP : (idx + 1) * CHUNK_BP]
+                if not r_chunk and not q_chunk:
+                    continue
+                if not r_chunk:
+                    ref_parts.append("-" * len(q_chunk))
+                    qry_parts.append(q_chunk)
+                    continue
+                if not q_chunk:
+                    ref_parts.append(r_chunk)
+                    qry_parts.append("-" * len(r_chunk))
+                    continue
+                best_chunk = next(iter(aligner.align(r_chunk, q_chunk)))
+                alignment_score += float(best_chunk.score)
+                c_lines = format(best_chunk, "fasta").splitlines()
+                ref_parts.append(c_lines[1].strip())
+                qry_parts.append(c_lines[3].strip())
+            aligned_ref = "".join(ref_parts)
+            aligned_qry = "".join(qry_parts)
 
         await _update_pipeline_progress(pipe_id, f"Alignment complete. Score: {alignment_score}. Call mutations stage active...", 70)
 
